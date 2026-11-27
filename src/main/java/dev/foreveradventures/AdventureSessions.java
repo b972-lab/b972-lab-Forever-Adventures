@@ -181,9 +181,11 @@ final class AdventureSessions {
         UUID id = player.getUUID();
         for (var chapter : chapters().values()) {
             var m = chapter.manifest();
+            var resumable = resumable(id, m.id());
+            if (catalog.hidden().contains(m.id()) && resumable == null) continue;
             var profile = state().profiles.get(id);
             BookNetwork.Status status = !unlocked(id, chapter) ? BookNetwork.Status.LOCKED :
-                resumable(id, m.id()) != null ? BookNetwork.Status.ACTIVE :
+                resumable != null ? BookNetwork.Status.ACTIVE :
                 profile != null && profile.completed.contains(m.id()) ? BookNetwork.Status.COMPLETED : BookNetwork.Status.AVAILABLE;
             entries.add(new BookNetwork.Entry(m.id(), m.title(), m.summary(), chapter.artwork(), status));
         }
@@ -218,6 +220,7 @@ final class AdventureSessions {
         var chapter = chapters().get(request.chapter());
         if (chapter == null || !unlocked(player.getUUID(), chapter)) return;
         var existing = resumable(player.getUUID(), request.chapter());
+        if (existing == null && catalog.hidden().contains(request.chapter())) return;
         if (existing != null) chapter = compatible(existing);
         if (chapter == null) {
             say(player, "This session needs its original chapter revision. Contact a server administrator.");
@@ -302,9 +305,8 @@ final class AdventureSessions {
             return false;
         }
         reservations.remove(session.slot);
+        sendAtmosphere(player, chapter);
         say(player, chapter.manifest().title() + " | " + session.difficulty.label + " | /fa leave to pause your visit.");
-        var objective = chapter.scenario().goals().get(session.objective);
-        say(player, objective.title() + " · " + objective.hint());
         return player.level().dimension().equals(DIMENSION);
     }
 
@@ -367,7 +369,18 @@ final class AdventureSessions {
         commit();
     }
 
+    private void sendAtmosphere(ServerPlayer player, AdventureCatalog.Chapter chapter) {
+        if (!player.connection.hasChannel(BookNetwork.Atmosphere.TYPE)) return;
+        var atmosphere = chapter.manifest().atmosphere();
+        net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(player, atmosphere == null
+            ? new BookNetwork.Atmosphere(0, 0, 0)
+            : new BookNetwork.Atmosphere(atmosphere.color(), atmosphere.near(), atmosphere.far()));
+    }
+
     void login(ServerPlayer player) {
+        var visit = current(player);
+        var active = visit == null ? null : compatible(visit);
+        if (active != null) sendAtmosphere(player, active);
         if (!player.level().dimension().equals(DIMENSION)) {
             AdventureInventory.restore(player, equipment);
             return;

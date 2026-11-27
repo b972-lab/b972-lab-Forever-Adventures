@@ -43,12 +43,16 @@ final class AdventureCatalog {
         }
     }
 
-    record Portal(String npc, String look, String invitation, String particle, String sound, int seconds, Scenario.Line voice) {}
+    record Portal(String npc, String look, String invitation, String particle, String sound, int seconds, Scenario.Line voice, Portals.Style style) {}
 
     record Manifest(int schema, String id, String title, String summary, String requires, int maxPlayers,
                     Point size, Point start, Portal portal, String inventory, List<AdventureInventory.Equipment> equipment,
-                    Scaling scaling) {
+                    Scaling scaling, Atmosphere atmosphere) {
         Scaling encounterScaling() { return scaling == null ? Scaling.DEFAULT : scaling; }
+    }
+
+    record Atmosphere(String fog, float near, float far) {
+        int color() { return Integer.parseInt(fog.substring(1), 16); }
     }
 
     record Scaling(double easy, double normal, double hard, double perExtraPlayer) {
@@ -88,7 +92,7 @@ final class AdventureCatalog {
 
     record Revision(String chapter, String digest) {}
 
-    record Catalog(Map<String, Chapter> latest, Map<Revision, Chapter> archived) {
+    record Catalog(Map<String, Chapter> latest, Map<Revision, Chapter> archived, java.util.Set<String> hidden) {
         Chapter resolve(String id, String digest) {
             var current = latest.get(id);
             if (current != null && current.revision().equals(digest)) return current;
@@ -126,7 +130,12 @@ final class AdventureCatalog {
                 require(seen.add(next), "Cyclic chapter prerequisite for " + chapter.manifest.id);
             }
         }
-        return new Catalog(Collections.unmodifiableMap(chapters), Collections.unmodifiableMap(archived));
+        var visibility = ForeverAdventures.id("adventures/visibility.json");
+        var hidden = server.getResourceManager().getResource(visibility).isEmpty() ? new String[0]
+            : decode(read(server, visibility, 8192), String[].class);
+        require(hidden != null && java.util.Arrays.stream(hidden).allMatch(chapters::containsKey), "Unknown hidden chapter");
+        return new Catalog(Collections.unmodifiableMap(chapters), Collections.unmodifiableMap(archived),
+            java.util.Set.copyOf(java.util.Arrays.asList(hidden)));
     }
 
     private static Chapter readChapter(MinecraftServer server, ResourceLocation key, String id) throws IOException {
@@ -162,7 +171,7 @@ final class AdventureCatalog {
         var particle = BuiltInRegistries.PARTICLE_TYPE.getOptional(ResourceLocation.parse(p.particle)).orElseThrow();
         require(particle instanceof SimpleParticleType, "Portal particle requires parameters");
         var sound = BuiltInRegistries.SOUND_EVENT.getOptional(ResourceLocation.parse(p.sound)).orElseThrow();
-        var presentation = new Portals.Presentation(p.npc, p.look, p.invitation, (SimpleParticleType) particle, sound, p.seconds * 20);
+        var presentation = new Portals.Presentation(p.npc, p.look, p.invitation, (SimpleParticleType) particle, sound, p.seconds * 20, p.style == null ? Portals.Style.DEFAULT : p.style);
         MessageDigest digest;
         try { digest = MessageDigest.getInstance("SHA-256"); }
         catch (NoSuchAlgorithmException exception) { throw new IllegalStateException(exception); }
@@ -172,23 +181,21 @@ final class AdventureCatalog {
         digest.update((byte) 0);
         digest.update(storyBytes);
         var chunks = compile(layout);
+        var declared = new java.util.HashSet<BlockPos>();
+        for (var goal : scenario.goals()) if (goal.labels() != null) {
+            for (var point : goal.switches()) require(declared.add(point.offset(BlockPos.ZERO)), "Control declared twice");
+        }
         var controls = new java.util.HashSet<BlockPos>();
         for (var chunk : chunks) for (Cell cell : chunk.cells()) {
-            if (cell.state().getBlock() instanceof AdventureControl) {
+            if (cell.state().getBlock() instanceof AdventureControl
+                || declared.contains(cell.local()) && AdventureControl.supports(cell.state())) {
+                require(!AdventureControl.active(cell.state()), "Labeled controls must start inactive");
                 controls.add(cell.local());
                 alterations.computeIfAbsent(cell.local(), ignored -> new java.util.HashSet<>())
                     .add(AdventureControl.activate(cell.state(), true));
             }
             var allowed = alterations.get(cell.local());
             if (allowed != null) allowed.add(cell.state());
-        }
-        var declared = new java.util.HashSet<BlockPos>();
-        for (var goal : scenario.goals()) {
-            if (goal.labels() == null) continue;
-            for (var point : goal.switches()) {
-                var pos = point.offset(BlockPos.ZERO);
-                require(declared.add(pos) && controls.contains(pos), "Labeled controls must match their own placed block");
-            }
         }
         require(controls.equals(declared), "Every custom control must be assigned to one labeled objective");
         return new Chapter(manifest, HexFormat.of().formatHex(digest.digest()), chunks, presentation, scenario, Map.copyOf(alterations));
@@ -204,9 +211,13 @@ final class AdventureCatalog {
         require(inside(m.start, m.size) && m.start.y > 0 && m.start.y + 2 < m.size.y, "Start outside the environment");
         AdventureInventory.validate(m.inventory, m.equipment);
         require(m.scaling == null || m.scaling.valid(), "Invalid encounter scaling");
+        var atmosphere = m.atmosphere;
+        require(atmosphere == null || atmosphere.fog != null && atmosphere.fog.matches("#[0-9a-fA-F]{6}")
+            && atmosphere.near >= 4 && atmosphere.near < atmosphere.far && atmosphere.far <= 160, "Invalid authored fog");
         require(m.portal != null && text(m.portal.npc, 64) && text(m.portal.invitation, 250) && m.portal.seconds >= 45
             && m.portal.seconds <= 180 && AdventureNpc.validLook(m.portal.look), "Invalid portal presentation");
         Scenario.validate(m.portal.voice);
+        Portals.Style.validate(m.portal.style);
     }
 
     private static List<Placement> parseLayout(MinecraftServer server, Box[] boxes, Point size) throws IOException {

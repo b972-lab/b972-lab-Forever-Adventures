@@ -382,8 +382,53 @@ def enemy(kind,x,z,name,health,y=None,look=None):
     if look: result['look']=look
     return result
 
+VILLAGE_COMBAT = ((56,10,33),(84,18,53))
+COURTYARD_COMBAT = ((73,19,108),(103,29,124))
+
+def soldier(role, position, name, health, area, patrol=(), posts=(), squad=None, **options):
+    def point(p): return dict(zip('xyz',p))
+    combat = dict(area=dict(zip(('from','to'),map(point,area))), **options)
+    if patrol: combat['patrol'] = [point(p) for p in patrol]
+    if posts: combat['posts'] = [point(p) for p in posts]
+    if squad: combat['squad'] = dict(id=squad,range=18,haste=.25)
+    return dict(type=role,at=position,name=name,health=health,combat=combat)
+
 def attack(kind,cooldown,windup,reach,width,damage,warning):
     return dict(kind=kind,cooldown=cooldown,windup=windup,range=reach,width=width,damage=damage,warning=warning)
+
+def royal_fight():
+    introduction = {
+        'speaker':'King Edrin',
+        'text':'Please, stay back. When the crown flares, it can make me strike. Watch the floor. Move as soon as you see the warning.',
+        'voice':'kingdom2_enter_the_throne_hall_outcome',
+        'ticks':157,
+    }
+    return {
+        'managed':True,'leash':17,'recovery':26,
+        'intro':{
+            'ticks':165,'pose':'seated','dialogue':introduction,
+            'camera':{'audienceRadius':20,'letterbox':12,'fade':8,
+                'frames':[
+                    {'tick':0,'x':81.2,'y':23.1,'z':133.7,'yaw':-24,'pitch':0,'fov':72,'track':'boss'},
+                    {'tick':72,'x':82.1,'y':23.3,'z':138.2,'yaw':-30,'pitch':0,'fov':56,'track':'boss','easing':'ease_out'},
+                    {'tick':165,'x':87.1,'y':23.25,'z':139.1,'yaw':48,'pitch':0,'fov':58,'track':'boss','easing':'smooth'},
+                ],
+                'cues':[
+                    {'tick':82,'kind':'pose','actor':'boss','pose':'stand'},
+                    {'tick':110,'kind':'particle','at':{'x':84,'y':22,'z':142},'asset':'minecraft:witch','count':28},
+                ]},
+        },
+        'phases':[
+            {'healthAtMost':1,'attacks':[attack('slam',100,30,6,0,5,'Step back from the ground slam.'),
+                                         attack('sweep',90,30,4.1,60,4,'Circle behind Edrin.'),
+                                         attack('charge',110,40,11,1.4,5,'Step out of the charge lane.')]},
+            {'healthAtMost':.52,'entrance':{'ticks':36,'pose':'cast'},
+             'attacks':[attack('volley',100,40,12,0,4,'Find cover from the arrow volley.'),
+                        attack('beam',90,30,10,1.2,5,'Leave the beam lane.'),
+                        attack('blast',100,40,3.3,0,5,'Leave the marked circle.')]},
+        ],
+    }
+
 
 def story(c):
     c.manifest('The Forgotten Kingdom',
@@ -411,8 +456,10 @@ def story(c):
       outcome=('Mara','The old guards are surrounding the well. Clear them out so the families can reach the forest shelter. Keep your shield up when they get close.'))
     g('Clear the village square','combat',foot(67,43),foot(59,37),
       'Defeat the cursed guards around the square. Use the well and cart to break up the group.',
-      enemies=[enemy('husk',64,39,'Cursed guard',16),enemy('husk',77,39,'Cursed guard',18),
-               enemy('husk',79,44,'Cursed guard',16),enemy('husk',66,48,'Cursed guard',17)],
+      enemies=[soldier('guard',(64,12,39),'Cursed guard',16,VILLAGE_COMBAT,patrol=((63,12,37),(65,12,43)),pursuit=18),
+               soldier('heavy',(77,12,39),'Cursed heavy',20,VILLAGE_COMBAT,posts=((80,12,38),),detection=12,pursuit=19),
+               soldier('assassin',(79,12,44),'Cursed ambusher',14,VILLAGE_COMBAT,posts=((79,12,46),),pursuit=22),
+               soldier('guard',(66,12,48),'Cursed guard',16,VILLAGE_COMBAT,patrol=((62,12,48),(66,12,48)),pursuit=18)],
       outcome=('Mara','Good. There are three purple wardstones. Right-click each one to light it. Look by the mill, beside the well, and outside the chapel. The order does not matter.'))
     g('Light the village wardstones','attune',(74,12,43),foot(67,45),
       'Right-click the purple wardstone by the mill, the well and the chapel. Lit stones turn amber.',
@@ -426,23 +473,18 @@ def story(c):
       switches=[(95,15,76)],labels=['Bridge winch'],open=[gate(96,86,15)],
       outcome=('Oren','There you go. Follow the path to the castle. The archers are inside the gate, so cross the yard from cover to cover.'))
     g('Clear the castle courtyard','combat',(84,21,119),foot(84,112),
-      'Defeat the archers in the courtyard. Use the stone screens for cover, and take the wooden steps to their platform.',
-      enemies=[enemy('skeleton',81,118,'Cursed archer',17,y=21),
-               enemy('skeleton',88,122,'Cursed archer',17,y=21),
-               enemy('skeleton',96,123,'Cursed archer',18,y=23)],
+      'Defeat the courtyard squad. Use the stone screens for cover. Look for the archer on the raised platform.',
+      enemies=[soldier('archer',(81,21,118),'Cursed archer',16,COURTYARD_COMBAT,posts=((78,21,117),(80,21,122)),squad='castle_watch'),
+               soldier('mage',(88,21,122),'Cursed mage',16,COURTYARD_COMBAT,posts=((87,21,120),),squad='castle_watch'),
+               soldier('archer',(96,23,123),'Cursed archer',16,COURTYARD_COMBAT,posts=((96,23,121),(97,23,123)),squad='castle_watch'),
+               soldier('commander',(90,21,119),'Cursed captain',20,COURTYARD_COMBAT,posts=((93,21,120),),squad='castle_watch')],
       open=[gate(84,124,21)],outcome=('Sir Aldren','The hall is open. Edrin is still in there. Break the crown’s hold on him, and we can bring him home.'))
     g('Enter the throne hall','reach',(84,21,130),(84,21,127),
-      'Walk under the carved arch and into the hall. Watch for orange attack outlines on the floor.',
-      outcome=('King Edrin','Please, stay back. When the crown flares, it can make me strike. Watch the floor. Move as soon as you see the warning.'))
+      'Walk under the carved arch and approach the throne.')
     g('Break the crown’s hold','boss',(84,21,139),(84,21,130),
-      'Fight Edrin. Move out of the marked areas, then attack. The boss bar shows how close you are.',
+      'Dodge Edrin’s attacks, then strike while he recovers.',
       enemies=[enemy('duelist',84,142,'King Edrin · Cursed Crown',70,y=21,look='kingdom_cursed')],
-      boss={'phases':[
-          {'healthAtMost':1,'attacks':[attack('burst',140,40,4.7,0,4,'Move outside the marked circle.'),
-                                      attack('fan',130,40,9,36,4,'Move sideways or behind the king.')]},
-          {'healthAtMost':.52,'attacks':[attack('mark',120,40,3.3,0,5,'Leave the circle at your feet.'),
-                                        attack('lane',120,40,11,1.9,5,'Step sideways out of the marked lane.'),
-                                        attack('burst',120,40,5.3,0,5,'Move outside the marked circle.')]}]},
+      boss=royal_fight(),
       outcome=('King Edrin','It is gone. I can hear my own voice again. Come to the steps. Please tell me the village is safe.'))
     g('Speak to the king','talk',(84,22,150),(84,21,144),
       'Right-click King Edrin on the lower throne steps.',actor='king',

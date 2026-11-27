@@ -11,6 +11,7 @@
     "break_the_crown_s_hold",
     "speak_to_the_king"
   ],
+  "expectedEnemyRoles": ["guard", "archer", "heavy", "assassin", "mage", "commander"],
   "minimumSecrets": 2,
   "expectedTrophy": "The Dawn Seal"
 }

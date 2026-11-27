@@ -45,7 +45,7 @@ tasks.register('validateChapters', Exec) {
 tasks.named('check') { dependsOn tasks.named('validateChapters') }
 
 tasks.register('testAuthoring', Exec) {
-    inputs.files('tools/author_chapter.py', 'tools/validate_chapters.py', 'tools/test_authoring.py', 'tools/structure_import.py')
+    inputs.files('tools/author_chapter.py', 'tools/validate_chapters.py', 'tools/test_authoring.py', 'tools/structure_import.py', 'tools/map_composer.py')
     commandLine 'python3', 'tools/test_authoring.py'
 }
 tasks.named('check') { dependsOn tasks.named('testAuthoring') }

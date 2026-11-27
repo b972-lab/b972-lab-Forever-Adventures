@@ -153,44 +153,143 @@
       "hint": "Defeat the cursed guards around the square. Use the well and cart to break up the group.",
       "enemies": [
         {
-          "type": "husk",
+          "type": "guard",
           "at": {
             "x": 64,
             "y": 12,
             "z": 39
           },
+          "name": "Cursed guard",
           "health": 16,
-          "name": "Cursed guard"
+          "combat": {
+            "area": {
+              "from": {
+                "x": 56,
+                "y": 10,
+                "z": 33
+              },
+              "to": {
+                "x": 84,
+                "y": 18,
+                "z": 53
+              }
+            },
+            "pursuit": 18,
+            "patrol": [
+              {
+                "x": 63,
+                "y": 12,
+                "z": 37
+              },
+              {
+                "x": 65,
+                "y": 12,
+                "z": 43
+              }
+            ]
+          }
         },
         {
-          "type": "husk",
+          "type": "heavy",
           "at": {
             "x": 77,
             "y": 12,
             "z": 39
           },
-          "health": 18,
-          "name": "Cursed guard"
+          "name": "Cursed heavy",
+          "health": 20,
+          "combat": {
+            "area": {
+              "from": {
+                "x": 56,
+                "y": 10,
+                "z": 33
+              },
+              "to": {
+                "x": 84,
+                "y": 18,
+                "z": 53
+              }
+            },
+            "detection": 12,
+            "pursuit": 19,
+            "posts": [
+              {
+                "x": 80,
+                "y": 12,
+                "z": 38
+              }
+            ]
+          }
         },
         {
-          "type": "husk",
+          "type": "assassin",
           "at": {
             "x": 79,
             "y": 12,
             "z": 44
           },
-          "health": 16,
-          "name": "Cursed guard"
+          "name": "Cursed ambusher",
+          "health": 14,
+          "combat": {
+            "area": {
+              "from": {
+                "x": 56,
+                "y": 10,
+                "z": 33
+              },
+              "to": {
+                "x": 84,
+                "y": 18,
+                "z": 53
+              }
+            },
+            "pursuit": 22,
+            "posts": [
+              {
+                "x": 79,
+                "y": 12,
+                "z": 46
+              }
+            ]
+          }
         },
         {
-          "type": "husk",
+          "type": "guard",
           "at": {
             "x": 66,
             "y": 12,
             "z": 48
           },
-          "health": 17,
-          "name": "Cursed guard"
+          "name": "Cursed guard",
+          "health": 16,
+          "combat": {
+            "area": {
+              "from": {
+                "x": 56,
+                "y": 10,
+                "z": 33
+              },
+              "to": {
+                "x": 84,
+                "y": 18,
+                "z": 53
+              }
+            },
+            "pursuit": 18,
+            "patrol": [
+              {
+                "x": 62,
+                "y": 12,
+                "z": 48
+              },
+              {
+                "x": 66,
+                "y": 12,
+                "z": 48
+              }
+            ]
+          }
         }
       ],
       "outcome": {
@@ -343,37 +442,161 @@
         "y": 21,
         "z": 112
       },
-      "hint": "Defeat the archers in the courtyard. Use the stone screens for cover, and take the wooden steps to their platform.",
+      "hint": "Defeat the courtyard squad. Use the stone screens for cover. Look for the archer on the raised platform.",
       "enemies": [
         {
-          "type": "skeleton",
+          "type": "archer",
           "at": {
             "x": 81,
             "y": 21,
             "z": 118
           },
-          "health": 17,
-          "name": "Cursed archer"
+          "name": "Cursed archer",
+          "health": 16,
+          "combat": {
+            "area": {
+              "from": {
+                "x": 73,
+                "y": 19,
+                "z": 108
+              },
+              "to": {
+                "x": 103,
+                "y": 29,
+                "z": 124
+              }
+            },
+            "posts": [
+              {
+                "x": 78,
+                "y": 21,
+                "z": 117
+              },
+              {
+                "x": 80,
+                "y": 21,
+                "z": 122
+              }
+            ],
+            "squad": {
+              "id": "castle_watch",
+              "range": 18,
+              "haste": 0.25
+            }
+          }
         },
         {
-          "type": "skeleton",
+          "type": "mage",
           "at": {
             "x": 88,
             "y": 21,
             "z": 122
           },
-          "health": 17,
-          "name": "Cursed archer"
+          "name": "Cursed mage",
+          "health": 16,
+          "combat": {
+            "area": {
+              "from": {
+                "x": 73,
+                "y": 19,
+                "z": 108
+              },
+              "to": {
+                "x": 103,
+                "y": 29,
+                "z": 124
+              }
+            },
+            "posts": [
+              {
+                "x": 87,
+                "y": 21,
+                "z": 120
+              }
+            ],
+            "squad": {
+              "id": "castle_watch",
+              "range": 18,
+              "haste": 0.25
+            }
+          }
         },
         {
-          "type": "skeleton",
+          "type": "archer",
           "at": {
             "x": 96,
             "y": 23,
             "z": 123
           },
-          "health": 18,
-          "name": "Cursed archer"
+          "name": "Cursed archer",
+          "health": 16,
+          "combat": {
+            "area": {
+              "from": {
+                "x": 73,
+                "y": 19,
+                "z": 108
+              },
+              "to": {
+                "x": 103,
+                "y": 29,
+                "z": 124
+              }
+            },
+            "posts": [
+              {
+                "x": 96,
+                "y": 23,
+                "z": 121
+              },
+              {
+                "x": 97,
+                "y": 23,
+                "z": 123
+              }
+            ],
+            "squad": {
+              "id": "castle_watch",
+              "range": 18,
+              "haste": 0.25
+            }
+          }
+        },
+        {
+          "type": "commander",
+          "at": {
+            "x": 90,
+            "y": 21,
+            "z": 119
+          },
+          "name": "Cursed captain",
+          "health": 20,
+          "combat": {
+            "area": {
+              "from": {
+                "x": 73,
+                "y": 19,
+                "z": 108
+              },
+              "to": {
+                "x": 103,
+                "y": 29,
+                "z": 124
+              }
+            },
+            "posts": [
+              {
+                "x": 93,
+                "y": 21,
+                "z": 120
+              }
+            ],
+            "squad": {
+              "id": "castle_watch",
+              "range": 18,
+              "haste": 0.25
+            }
+          }
         }
       ],
       "open": [
@@ -412,13 +635,7 @@
         "y": 21,
         "z": 127
       },
-      "hint": "Walk under the carved arch and into the hall. Watch for orange attack outlines on the floor.",
-      "outcome": {
-        "speaker": "King Edrin",
-        "text": "Please, stay back. When the crown flares, it can make me strike. Watch the floor. Move as soon as you see the warning.",
-        "voice": "kingdom2_enter_the_throne_hall_outcome",
-        "ticks": 157
-      }
+      "hint": "Walk under the carved arch and approach the throne."
     },
     {
       "id": "break_the_crown_s_hold",
@@ -434,7 +651,7 @@
         "y": 21,
         "z": 130
       },
-      "hint": "Fight Edrin. Move out of the marked areas, then attack. The boss bar shows how close you are.",
+      "hint": "Dodge Edrin’s attacks, then strike while he recovers.",
       "enemies": [
         {
           "type": "duelist",
@@ -449,59 +666,143 @@
         }
       ],
       "boss": {
+        "managed": true,
+        "leash": 17,
+        "recovery": 26,
+        "intro": {
+          "ticks": 165,
+          "pose": "seated",
+          "dialogue": {
+            "speaker": "King Edrin",
+            "text": "Please, stay back. When the crown flares, it can make me strike. Watch the floor. Move as soon as you see the warning.",
+            "voice": "kingdom2_enter_the_throne_hall_outcome",
+            "ticks": 157
+          },
+          "camera": {
+            "audienceRadius": 20,
+            "letterbox": 12,
+            "fade": 8,
+            "frames": [
+              {
+                "tick": 0,
+                "x": 81.2,
+                "y": 23.1,
+                "z": 133.7,
+                "yaw": -24,
+                "pitch": 0,
+                "fov": 72,
+                "track": "boss"
+              },
+              {
+                "tick": 72,
+                "x": 82.1,
+                "y": 23.3,
+                "z": 138.2,
+                "yaw": -30,
+                "pitch": 0,
+                "fov": 56,
+                "track": "boss",
+                "easing": "ease_out"
+              },
+              {
+                "tick": 165,
+                "x": 87.1,
+                "y": 23.25,
+                "z": 139.1,
+                "yaw": 48,
+                "pitch": 0,
+                "fov": 58,
+                "track": "boss",
+                "easing": "smooth"
+              }
+            ],
+            "cues": [
+              {
+                "tick": 82,
+                "kind": "pose",
+                "actor": "boss",
+                "pose": "stand"
+              },
+              {
+                "tick": 110,
+                "kind": "particle",
+                "at": {
+                  "x": 84,
+                  "y": 22,
+                  "z": 142
+                },
+                "asset": "minecraft:witch",
+                "count": 28
+              }
+            ]
+          }
+        },
         "phases": [
           {
             "healthAtMost": 1,
             "attacks": [
               {
-                "kind": "burst",
-                "cooldown": 140,
-                "windup": 40,
-                "range": 4.7,
+                "kind": "slam",
+                "cooldown": 100,
+                "windup": 30,
+                "range": 6,
                 "width": 0,
-                "damage": 4,
-                "warning": "Move outside the marked circle."
+                "damage": 5,
+                "warning": "Step back from the ground slam."
               },
               {
-                "kind": "fan",
-                "cooldown": 130,
-                "windup": 40,
-                "range": 9,
-                "width": 36,
+                "kind": "sweep",
+                "cooldown": 90,
+                "windup": 30,
+                "range": 4.1,
+                "width": 60,
                 "damage": 4,
-                "warning": "Move sideways or behind the king."
+                "warning": "Circle behind Edrin."
+              },
+              {
+                "kind": "charge",
+                "cooldown": 110,
+                "windup": 40,
+                "range": 11,
+                "width": 1.4,
+                "damage": 5,
+                "warning": "Step out of the charge lane."
               }
             ]
           },
           {
             "healthAtMost": 0.52,
+            "entrance": {
+              "ticks": 36,
+              "pose": "cast"
+            },
             "attacks": [
               {
-                "kind": "mark",
-                "cooldown": 120,
+                "kind": "volley",
+                "cooldown": 100,
+                "windup": 40,
+                "range": 12,
+                "width": 0,
+                "damage": 4,
+                "warning": "Find cover from the arrow volley."
+              },
+              {
+                "kind": "beam",
+                "cooldown": 90,
+                "windup": 30,
+                "range": 10,
+                "width": 1.2,
+                "damage": 5,
+                "warning": "Leave the beam lane."
+              },
+              {
+                "kind": "blast",
+                "cooldown": 100,
                 "windup": 40,
                 "range": 3.3,
                 "width": 0,
                 "damage": 5,
-                "warning": "Leave the circle at your feet."
-              },
-              {
-                "kind": "lane",
-                "cooldown": 120,
-                "windup": 40,
-                "range": 11,
-                "width": 1.9,
-                "damage": 5,
-                "warning": "Step sideways out of the marked lane."
-              },
-              {
-                "kind": "burst",
-                "cooldown": 120,
-                "windup": 40,
-                "range": 5.3,
-                "width": 0,
-                "damage": 5,
-                "warning": "Move outside the marked circle."
+                "warning": "Leave the marked circle."
               }
             ]
           }

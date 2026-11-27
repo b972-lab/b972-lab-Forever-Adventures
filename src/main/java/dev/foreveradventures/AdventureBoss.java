@@ -6,6 +6,16 @@ import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.UUID;
+import java.util.function.Consumer;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.SimpleParticleType;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.entity.projectile.Arrow;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerBossEvent;
@@ -18,40 +28,66 @@ import net.minecraft.world.phys.Vec3;
 
 final class AdventureBoss {
     record Pattern(String kind, int cooldown, int windup, double range, double width, float damage, String warning) {}
-    record Phase(double healthAtMost, List<Pattern> attacks) {}
-    record Moves(List<Phase> phases) {}
+    record Moment(int ticks, Scenario.Line dialogue, AdventureCinematics.Cut camera, String look, String pose) {}
+    record Phase(double healthAtMost, List<Pattern> attacks, Moment entrance) {
+        Phase(double healthAtMost, List<Pattern> attacks) { this(healthAtMost, attacks, null); }
+    }
+    record Moves(List<Phase> phases, Boolean managed, Moment intro, Integer recovery, Integer leash) {
+        Moves(List<Phase> phases) { this(phases, null, null, null, null); }
+        boolean choreographed() { return Boolean.TRUE.equals(managed); }
+    }
 
     private static final Moves CLASSIC = new Moves(List.of(
         new Phase(1, List.of(new Pattern("burst", 150, 20, 4, 0, 5, "The floor trembles. Back away from the king!"))),
         new Phase(.5, List.of(new Pattern("burst", 100, 20, 6, 0, 5, "The floor trembles. Back away from the king!")))
     ));
-    private static final Set<String> KINDS = Set.of("burst", "mark", "fan", "lane");
+    private static final Set<String> KINDS = Set.of("burst", "mark", "fan", "lane", "sweep", "slam", "shockwave", "charge", "leap", "volley", "beam", "blast");
+    private static final boolean TRACE = Boolean.getBoolean("forever_adventures.traceBoss");
     private static final double HEIGHT_BAND = 3.2;
     private static final double TARGET_RANGE = 18;
 
-    static void validate(Moves moves) throws IOException {
+    static void validate(Moves moves) throws IOException { validate(moves, null); }
+
+    static void validate(Moves moves, AdventureCatalog.Point size) throws IOException {
         if (moves == null) return;
         AdventureCatalog.require(moves.phases != null && !moves.phases.isEmpty() && moves.phases.size() <= 5,
             "Boss requires one to five phases");
+        AdventureCatalog.require(moves.recovery == null || moves.recovery >= 10 && moves.recovery <= 100,
+            "Boss recovery must be ten to one hundred ticks");
+        AdventureCatalog.require(moves.leash == null || moves.leash >= 6 && moves.leash <= 24, "Invalid boss arena radius");
+        validateMoment(moves.intro, moves.choreographed(), size);
         double upper = 2;
         for (Phase phase : moves.phases) {
             AdventureCatalog.require(phase != null && Double.isFinite(phase.healthAtMost) && phase.healthAtMost > 0
                 && phase.healthAtMost <= 1 && phase.healthAtMost < upper && (upper != 2 || phase.healthAtMost == 1)
                 && phase.attacks != null && !phase.attacks.isEmpty() && phase.attacks.size() <= 8, "Invalid boss phase");
             upper = phase.healthAtMost;
+            validateMoment(phase.entrance, moves.choreographed(), size);
             for (Pattern pattern : phase.attacks) {
                 AdventureCatalog.require(pattern != null && pattern.kind != null && KINDS.contains(pattern.kind)
+                    && (moves.choreographed() || Set.of("burst", "mark", "fan", "lane").contains(pattern.kind))
                     && pattern.cooldown >= 40 && pattern.cooldown <= 600 && pattern.cooldown % 10 == 0
                     && pattern.windup >= 20 && pattern.windup < pattern.cooldown && pattern.windup % 10 == 0
                     && pattern.range >= 2 && pattern.range <= 16 && pattern.damage > 0 && pattern.damage <= 20
                     && AdventureCatalog.text(pattern.warning, 130), "Invalid boss attack");
                 AdventureCatalog.require(switch (pattern.kind) {
-                    case "fan" -> pattern.width >= 15 && pattern.width <= 67;
-                    case "lane" -> pattern.width >= 1 && pattern.width <= 5;
+                    case "fan", "sweep" -> pattern.width >= 15 && pattern.width <= 67;
+                    case "lane", "charge", "beam", "leap" -> pattern.width >= 1 && pattern.width <= 5;
                     default -> pattern.width == 0;
                 }, "Invalid boss attack width");
             }
         }
+    }
+
+    private static void validateMoment(Moment moment, boolean managed, AdventureCatalog.Point size) throws IOException {
+        if (moment == null) return;
+        AdventureCatalog.require(managed && moment.ticks >= 20 && moment.ticks <= AdventureCinematics.MAX_TICKS
+            && (moment.look == null || AdventureNpc.validLook(moment.look))
+            && (moment.pose == null || Set.of("idle", "signal", "cast", "guard", "seated").contains(moment.pose)), "Invalid boss entrance");
+        Scenario.validate(moment.dialogue);
+        if (size != null) AdventureCinematics.validate(moment.camera, size);
+        AdventureCatalog.require(moment.camera == null || moment.ticks >= moment.camera.frames().getLast().tick(),
+            "Boss can resume before entrance camera finishes");
     }
 
     record Strike(Pattern pattern, Vec3 origin, Vec3 forward, int end) {
@@ -60,7 +96,7 @@ final class AdventureBoss {
         static Strike aim(Pattern pattern, Vec3 source, Vec3 target, int now) {
             Vec3 direction = new Vec3(target.x - source.x, 0, target.z - source.z);
             direction = direction.lengthSqr() < 1e-6 ? FORWARD : direction.normalize();
-            return new Strike(pattern, pattern.kind.equals("mark") ? target : source, direction, now + pattern.windup);
+            return new Strike(pattern, Set.of("mark", "blast").contains(pattern.kind) ? target : source, direction, now + pattern.windup);
         }
 
         boolean contains(Vec3 position) {
@@ -70,8 +106,8 @@ final class AdventureBoss {
             double along = relative.x * forward.x + relative.z * forward.z;
             double cross = relative.x * forward.z - relative.z * forward.x;
             return switch (pattern.kind) {
-                case "fan" -> length <= pattern.range && along >= length * Math.cos(Math.toRadians(pattern.width));
-                case "lane" -> along >= 0 && along <= pattern.range && Math.abs(cross) <= pattern.width;
+                case "fan", "sweep" -> length <= pattern.range && along >= length * Math.cos(Math.toRadians(pattern.width));
+                case "lane", "charge", "beam", "leap" -> along >= 0 && along <= pattern.range && Math.abs(cross) <= pattern.width;
                 default -> length <= pattern.range;
             };
         }
@@ -79,7 +115,7 @@ final class AdventureBoss {
         List<Vec3> outline() {
             List<Vec3> points = new ArrayList<>();
             switch (pattern.kind) {
-                case "fan" -> {
+                case "fan", "sweep" -> {
                     double heading = Math.atan2(forward.z, forward.x);
                     double half = Math.toRadians(pattern.width);
                     for (int index = 0; index <= 16; index++) {
@@ -88,7 +124,7 @@ final class AdventureBoss {
                     }
                     edges(points, heading - half, heading + half);
                 }
-                case "lane" -> {
+                case "lane", "charge", "beam", "leap" -> {
                     double x = -forward.z * pattern.width;
                     double z = forward.x * pattern.width;
                     for (int index = 0; index <= 12; index++) {
@@ -122,8 +158,18 @@ final class AdventureBoss {
         private int sequence;
         private int ready;
         private Strike strike;
+        private final StagedFight staged = new StagedFight();
 
-        void tick(Mob boss, List<ServerPlayer> party, Moves configured, double scale, int now) {
+        void tick(Mob boss, List<ServerPlayer> party, Moves configured, double scale, int now, int slot,
+                  Vec3 anchor, Consumer<Moment> cue) {
+            if (configured != null && configured.choreographed() && boss instanceof AdventureNpc actor) {
+                staged.tick(actor, party, configured, scale, now, slot, anchor, cue);
+            } else {
+                tickClassic(boss, party, configured, scale, now);
+            }
+        }
+
+        private void tickClassic(Mob boss, List<ServerPlayer> party, Moves configured, double scale, int now) {
             List<ServerPlayer> spectators = party.stream().filter(player -> player.distanceToSqr(boss) < 45 * 45).toList();
             if (spectators.isEmpty()) {
                 close();
@@ -192,10 +238,295 @@ final class AdventureBoss {
         }
 
         void close() {
+            staged.close();
             if (bar != null) bar.removeAllPlayers();
             bar = null;
             strike = null;
             phase = -1;
+        }
+    }
+
+    private enum State { WAIT, INTRO, SEEK, WINDUP, WAVE, LUNGE, RECOVER }
+
+    private static final class StagedFight {
+        private AdventureNpc actor;
+        private ServerBossEvent bar;
+        private State state = State.WAIT;
+        private int deadline;
+        private int phase = -1;
+        private int attack;
+        private int nextPath;
+        private int waveStep;
+        private int slot;
+        private Strike aimed;
+        private final Set<UUID> hit = new HashSet<>();
+        private final List<Arrow> arrows = new ArrayList<>();
+        private Vec3 last;
+
+        void tick(AdventureNpc boss, List<ServerPlayer> party, Moves moves, double scale, int now, int session,
+                  Vec3 anchor, Consumer<Moment> cue) {
+            if (actor != boss) {
+                close();
+                actor = boss;
+                slot = session;
+            }
+            int leash = moves.leash == null ? 16 : moves.leash;
+            var audience = party.stream().filter(player -> player.distanceToSqr(anchor) <= 38 * 38).toList();
+            if (audience.isEmpty()) {
+                close();
+                return;
+            }
+            if (boss.distanceToSqr(anchor) > leash * leash || boss.getY() < anchor.y - 4) {
+                if (boss.level().noCollision(boss, boss.getBoundingBox().move(anchor.subtract(boss.position())))) {
+                    boss.teleportTo(anchor.x, anchor.y, anchor.z);
+                    boss.setDeltaMovement(Vec3.ZERO);
+                }
+                stopAttack(now, moves);
+            }
+            if (bar == null) bar = new ServerBossEvent(boss.getName(), BossEvent.BossBarColor.PURPLE, BossEvent.BossBarOverlay.PROGRESS);
+            for (var player : List.copyOf(bar.getPlayers())) if (!audience.contains(player)) bar.removePlayer(player);
+            audience.forEach(bar::addPlayer);
+            float fraction = Math.clamp(boss.getHealth() / boss.getMaxHealth(), 0, 1);
+            bar.setProgress(fraction);
+            arrows.removeIf(arrow -> {
+                if (arrow.isRemoved()) return true;
+                if (arrow.tickCount <= 80 && arrow.distanceToSqr(anchor) <= leash * leash) return false;
+                arrow.discard();
+                return true;
+            });
+            var target = audience.stream().filter(p -> !p.isCreative() && !p.isSpectator()
+                    && p.distanceToSqr(anchor) <= leash * leash)
+                .min(Comparator.comparingDouble(boss::distanceToSqr)).orElse(null);
+            if (state == State.WAIT) {
+                if (target == null) return;
+                intro(moves.intro, now, cue);
+                return;
+            }
+            if (state == State.INTRO) {
+                if (now < deadline) return;
+                boss.setInvulnerable(false);
+                boss.combatPose(AdventureCombat.IDLE);
+                state = State.SEEK;
+            }
+            int current = 0;
+            for (int i = 1; i < moves.phases.size(); i++) if (fraction <= moves.phases.get(i).healthAtMost) current = i;
+            if (phase != current) {
+                phase = current;
+                if (TRACE) ForeverAdventures.LOG.info("Boss slot {} entered phase {}", slot, phase + 1);
+                attack = 0;
+                aimed = null;
+                hit.clear();
+                Moment transition = moves.phases.get(phase).entrance;
+                if (transition != null) {
+                    intro(transition, now, cue);
+                    return;
+                }
+                stopAttack(now, moves);
+            }
+            if (state == State.WAVE) {
+                wave(audience, scale, now, moves);
+                return;
+            }
+            if (state == State.LUNGE) {
+                lunge(audience, scale, now, moves);
+                return;
+            }
+            if (state == State.WINDUP) {
+                if (now >= deadline) execute(audience, scale, now, moves, anchor, leash);
+                else if (now % 20 == 0) Fight.particles(boss, aimed, false);
+                return;
+            }
+            if (state == State.RECOVER && now < deadline) return;
+            state = State.SEEK;
+            boss.combatPose(AdventureCombat.IDLE);
+            if (target == null) return;
+            face(boss, target.position().add(0, 1.3, 0));
+            var patterns = moves.phases.get(phase).attacks;
+            var pattern = patterns.get(attack % patterns.size());
+            double distance = boss.distanceToSqr(target);
+            double startRange = Math.min(18, pattern.range + ("slam".equals(pattern.kind) ? .75 : 2));
+            if (distance > startRange * startRange || !boss.getSensing().hasLineOfSight(target)) {
+                if (now >= nextPath) {
+                    boss.getNavigation().moveTo(target, 1.02);
+                    nextPath = now + 20;
+                }
+                return;
+            }
+            attack++;
+            boss.getNavigation().stop();
+            aimed = Strike.aim(pattern, boss.position(), target.position(), now);
+            state = State.WINDUP;
+            deadline = now + Math.max(20, (int) Math.ceil(pattern.windup / Math.sqrt(scale)));
+            boss.combatPose(switch (pattern.kind) {
+                case "beam", "blast", "volley" -> AdventureCombat.CAST;
+                case "charge", "leap" -> AdventureCombat.GUARD;
+                default -> AdventureCombat.WINDUP;
+            });
+            audience.forEach(p -> p.displayClientMessage(Component.literal(pattern.warning), true));
+            boss.level().playSound(null, boss, SoundEvents.RAVAGER_ROAR, SoundSource.HOSTILE, .65f, .75f);
+            Fight.particles(boss, aimed, false);
+        }
+
+        private void intro(Moment moment, int now, Consumer<Moment> cue) {
+            actor.getNavigation().stop();
+            state = State.INTRO;
+            deadline = now + (moment == null ? 10 : moment.ticks);
+            actor.setInvulnerable(true);
+            if (moment == null) return;
+            if (moment.look != null) actor.look(moment.look);
+            actor.combatPose(switch (moment.pose == null ? "idle" : moment.pose) {
+                case "signal" -> AdventureCombat.SIGNAL;
+                case "cast" -> AdventureCombat.CAST;
+                case "guard" -> AdventureCombat.GUARD;
+                case "seated" -> AdventureNpc.BOSS_SIT;
+                default -> AdventureCombat.IDLE;
+            });
+            cue.accept(moment);
+        }
+
+        private void execute(List<ServerPlayer> audience, double scale, int now, Moves moves, Vec3 anchor, int leash) {
+            actor.swing(InteractionHand.MAIN_HAND, true);
+            hit.clear();
+            if (TRACE) ForeverAdventures.LOG.info("Boss slot {} executed {}", slot, aimed.pattern.kind);
+            switch (aimed.pattern.kind) {
+                case "slam", "shockwave" -> {
+                    actor.combatPose(AdventureNpc.BOSS_IMPACT);
+                    state = State.WAVE;
+                    waveStep = 0;
+                    impact(SoundEvents.IRON_GOLEM_ATTACK, ParticleTypes.CLOUD);
+                    wave(audience, scale, now, moves);
+                }
+                case "charge", "leap" -> {
+                    actor.combatPose(AdventureNpc.BOSS_LUNGE);
+                    state = State.LUNGE;
+                    deadline = now + 20;
+                    last = actor.position();
+                    Vec3 desired = last.add(aimed.forward.scale(Math.min(aimed.pattern.range, 8)));
+                    if (desired.distanceToSqr(anchor) <= leash * leash) {
+                        Vec3 force = aimed.forward.scale("leap".equals(aimed.pattern.kind) ? 1.1 : 1.25);
+                        actor.setDeltaMovement(force.x, "leap".equals(aimed.pattern.kind) ? .54 : .15, force.z);
+                        actor.hasImpulse = true;
+                    }
+                    impact(SoundEvents.RAVAGER_ATTACK, ParticleTypes.POOF);
+                }
+                case "volley" -> {
+                    volley();
+                    impact(SoundEvents.SKELETON_SHOOT, ParticleTypes.CRIT);
+                    stopAttack(now, moves);
+                }
+                case "beam" -> {
+                    ServerLevel level = (ServerLevel) actor.level();
+                    Vec3 start = actor.getEyePosition();
+                    for (int i = 1; i <= 24; i++) {
+                        Vec3 point = start.add(aimed.forward.scale(aimed.pattern.range * i / 24));
+                        if (!level.getBlockState(BlockPos.containing(point)).getCollisionShape(level, BlockPos.containing(point)).isEmpty()) break;
+                        level.sendParticles(ParticleTypes.END_ROD, point.x, point.y, point.z, 2, .1, .12, .1, 0);
+                    }
+                    impact(SoundEvents.WARDEN_SONIC_BOOM, ParticleTypes.ELECTRIC_SPARK);
+                    damage(audience, scale, player -> aimed.contains(player.position()) && actor.getSensing().hasLineOfSight(player));
+                    stopAttack(now, moves);
+                }
+                default -> {
+                    impact("blast".equals(aimed.pattern.kind) ? SoundEvents.GENERIC_EXPLODE.value() : SoundEvents.PLAYER_ATTACK_SWEEP,
+                        "blast".equals(aimed.pattern.kind) ? ParticleTypes.WITCH : ParticleTypes.SWEEP_ATTACK);
+                    if ("blast".equals(aimed.pattern.kind)) {
+                        var level = (ServerLevel) actor.level();
+                        Vec3 origin = aimed.origin;
+                        level.sendParticles(ParticleTypes.EXPLOSION, origin.x, origin.y + .55, origin.z, 1, 0, 0, 0, 0);
+                    }
+                    damage(audience, scale, player -> aimed.contains(player.position()) && actor.getSensing().hasLineOfSight(player));
+                    stopAttack(now, moves);
+                }
+            }
+        }
+
+        private void wave(List<ServerPlayer> audience, double scale, int now, Moves moves) {
+            double outer = aimed.pattern.range * ++waveStep / 4;
+            double inner = Math.max(0, outer - aimed.pattern.range / 4 - .8);
+            var level = (ServerLevel) actor.level();
+            for (int index = 0; index < 36; index++) {
+                double angle = index * Math.TAU / 36;
+                Vec3 p = aimed.origin.add(Math.cos(angle) * outer, .2, Math.sin(angle) * outer);
+                level.sendParticles(ParticleTypes.CLOUD, p.x, p.y, p.z, 1, .08, .12, .08, .025);
+            }
+            damage(audience, scale, player -> {
+                Vec3 delta = player.position().subtract(aimed.origin);
+                double distance = Math.hypot(delta.x, delta.z);
+                return delta.y >= -1.5 && delta.y < .9 && distance >= inner && distance <= outer
+                    && actor.getSensing().hasLineOfSight(player);
+            });
+            if (waveStep >= 4) stopAttack(now, moves);
+        }
+
+        private void lunge(List<ServerPlayer> audience, double scale, int now, Moves moves) {
+            Vec3 current = actor.position();
+            Vec3 length = current.subtract(last);
+            damage(audience, scale, player -> {
+                double portion = Math.clamp(player.position().subtract(last).dot(length) / Math.max(.01, length.lengthSqr()), 0, 1);
+                return player.distanceToSqr(last.add(length.scale(portion))) <= aimed.pattern.width * aimed.pattern.width;
+            });
+            last = current;
+            if (now >= deadline) stopAttack(now, moves);
+        }
+
+        private void volley() {
+            if (arrows.size() > 10) return;
+            for (int ray = -2; ray <= 2; ray++) {
+                Vec3 direction = aimed.forward.yRot(ray * .15f);
+                Arrow arrow = new Arrow(actor.level(), actor, new ItemStack(Items.ARROW), null);
+                arrow.pickup = AbstractArrow.Pickup.DISALLOWED;
+                arrow.setBaseDamage(aimed.pattern.damage / 1.8);
+                arrow.shoot(direction.x, .045, direction.z, 1.8f, 0);
+                AdventurePlay.markProjectile(arrow, slot);
+                if (actor.level().addFreshEntity(arrow)) arrows.add(arrow);
+            }
+        }
+
+        private void damage(List<ServerPlayer> audience, double scale, java.util.function.Predicate<ServerPlayer> within) {
+            for (var player : audience) {
+                if (!player.isCreative() && !player.isSpectator() && within.test(player) && hit.add(player.getUUID())) {
+                    player.hurt(actor.damageSources().mobAttack(actor), (float) (aimed.pattern.damage * scale));
+                }
+            }
+        }
+
+        private void impact(net.minecraft.sounds.SoundEvent sound, SimpleParticleType particle) {
+            var level = (ServerLevel) actor.level();
+            level.playSound(null, actor, sound, SoundSource.HOSTILE, .8f, .9f);
+            level.sendParticles(particle, actor.getX(), actor.getY() + 1, actor.getZ(), 12, .48, .42, .48, .05);
+        }
+
+        private void stopAttack(int now, Moves moves) {
+            var pattern = aimed == null ? null : aimed.pattern;
+            aimed = null;
+            actor.getNavigation().stop();
+            actor.combatPose(AdventureNpc.BOSS_RECOVERY);
+            actor.setInvulnerable(false);
+            state = State.RECOVER;
+            int recovery = moves.recovery == null ? 18 : moves.recovery;
+            deadline = now + Math.max(recovery, pattern == null ? 0 : pattern.cooldown - pattern.windup);
+        }
+
+        private static void face(Mob mob, Vec3 target) {
+            mob.getLookControl().setLookAt(target.x, target.y, target.z, 60, 45);
+        }
+
+        void close() {
+            if (bar != null) bar.removeAllPlayers();
+            if (actor != null && actor.isAlive()) {
+                actor.setInvulnerable(false);
+                actor.combatPose(AdventureCombat.IDLE);
+                actor.getNavigation().stop();
+            }
+            arrows.forEach(Arrow::discard);
+            arrows.clear();
+            hit.clear();
+            bar = null;
+            actor = null;
+            aimed = null;
+            state = State.WAIT;
+            phase = -1;
+            nextPath = 0;
         }
     }
 

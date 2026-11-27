@@ -23,3 +23,11 @@ Build with Java 21, Python 3.10+ and `python3 tools/package_release.py`. Use its
 2. Shut down the server cleanly. Back up the whole world, including its journal, playerdata, and adventure dimension.
 3. Install the earlier matching JAR on servers and clients. Restore the whole corresponding backup when rolling back the world, so its player snapshots, session terrain and journal agree.
 4. Boot a copy first, then validate the catalog and inspect representative player profiles, inventory and return locations. Retain the pre-rollback backup through verification.
+
+## Engine overhaul preview
+
+Use GitHub prerelease `v1.0.0-engine-overhaul-preview.1` for the engine overhaul. The default JAR is `forever-adventures-1.0.0.jar`. Install Java 21, Minecraft Java 1.21.1 and NeoForge 21.1.267. Place the same JAR in each client's and the dedicated server's `mods` directory. Remove any older Forever Adventures JAR from that folder first. Retain the backup and old JAR outside `mods`. Start on a copy of any existing server world. To leave an adventure and keep its session available for resumption, use `/fa leave`.
+
+The earlier rollback target is the GitHub `v1.0.0-combat-playtest` tag. A world snapshot taken before migration is the safest rollback point. Finish or extract active visits on the current candidate first if you need to keep their later player data.
+
+See the [overhaul report](ENGINE_OVERHAUL_REPORT.md) for test scope, compatibility, and limits. The preview has no additional required mod. The authoring-only map demonstration uses `nbtlib`.

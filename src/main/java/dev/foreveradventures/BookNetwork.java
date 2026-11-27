@@ -19,6 +19,10 @@ final class BookNetwork {
     static Consumer<List<Entry>> showCatalog = entries -> {};
     static Consumer<Caption> showCaption = caption -> {};
     static Consumer<Cutscene> showCutscene = message -> {};
+    static Consumer<Timeline> showTimeline = message -> {};
+    static Consumer<Objective> showObjective = message -> {};
+    static Consumer<Atmosphere> showAtmosphere = message -> {};
+    static Consumer<ScoreCue> playScore = message -> {};
     static Consumer<VoiceCue> playVoice = message -> {};
     static Consumer<ShopView> showShop = view -> {};
 
@@ -116,6 +120,81 @@ final class BookNetwork {
         @Override public Type<Cutscene> type() { return TYPE; }
     }
 
+    record Timeline(List<AdventureCinematics.Frame> frames, int bars, int fade,
+                    java.util.Map<String,Integer> actors) implements CustomPacketPayload {
+        static final Type<Timeline> TYPE = new Type<>(ForeverAdventures.id("timeline"));
+        static final StreamCodec<RegistryFriendlyByteBuf, Timeline> CODEC = StreamCodec.of(
+            (buf, packet) -> {
+                Cutscene.CODEC.encode(buf, new Cutscene(packet.frames));
+                buf.writeByte(packet.bars);
+                buf.writeByte(packet.fade);
+                for (var frame : packet.frames) {
+                    buf.writeFloat(frame.fov() == null ? 0 : frame.fov());
+                    buf.writeUtf(frame.easing() == null ? "" : frame.easing(), 12);
+                    buf.writeUtf(frame.track() == null ? "" : frame.track(), 64);
+                }
+                buf.writeByte(packet.actors.size());
+                packet.actors.forEach((key, id) -> {
+                    buf.writeUtf(key, 64);
+                    buf.writeVarInt(id);
+                });
+            },
+            buf -> {
+                var base = Cutscene.CODEC.decode(buf);
+                int bars = buf.readUnsignedByte(), fade = buf.readUnsignedByte();
+                if (bars > 22 || fade > 24) throw new IllegalArgumentException("Invalid timeline presentation");
+                List<AdventureCinematics.Frame> frames = new ArrayList<>();
+                for (var point : base.frames) {
+                    float fov = buf.readFloat();
+                    String easing = buf.readUtf(12), track = buf.readUtf(64);
+                    var frame = new AdventureCinematics.Frame(point.tick(), point.x(), point.y(), point.z(), point.yaw(),
+                        point.pitch(), fov == 0 ? null : fov, easing.isEmpty() ? null : easing, track.isEmpty() ? null : track);
+                    if (!frame.valid()) throw new IllegalArgumentException("Invalid enhanced camera frame");
+                    frames.add(frame);
+                }
+                var actors = new java.util.HashMap<String,Integer>();
+                int count = buf.readUnsignedByte();
+                if (count > AdventureCinematics.MAX_FRAMES) throw new IllegalArgumentException("Too many camera targets");
+                for (int i = 0; i < count; i++) actors.put(buf.readUtf(64), buf.readVarInt());
+                return new Timeline(List.copyOf(frames), bars, fade, java.util.Map.copyOf(actors));
+            }
+        );
+        @Override public Type<Timeline> type() { return TYPE; }
+    }
+
+    record SkipScene() implements CustomPacketPayload {
+        static final Type<SkipScene> TYPE = new Type<>(ForeverAdventures.id("skip_scene"));
+        static final StreamCodec<RegistryFriendlyByteBuf, SkipScene> CODEC = StreamCodec.unit(new SkipScene());
+        @Override public Type<SkipScene> type() { return TYPE; }
+    }
+
+    record Objective(String title, String hint) implements CustomPacketPayload {
+        static final Type<Objective> TYPE = new Type<>(ForeverAdventures.id("objective"));
+        static final StreamCodec<RegistryFriendlyByteBuf, Objective> CODEC = StreamCodec.of(
+            (buf, message) -> { buf.writeUtf(message.title, 180); buf.writeUtf(message.hint, 260); },
+            buf -> new Objective(buf.readUtf(180), buf.readUtf(260))
+        );
+        @Override public Type<Objective> type() { return TYPE; }
+    }
+
+    record Atmosphere(int color, float near, float far) implements CustomPacketPayload {
+        static final Type<Atmosphere> TYPE = new Type<>(ForeverAdventures.id("atmosphere"));
+        static final StreamCodec<RegistryFriendlyByteBuf, Atmosphere> CODEC = StreamCodec.of(
+            (buf, value) -> { buf.writeInt(value.color); buf.writeFloat(value.near); buf.writeFloat(value.far); },
+            buf -> new Atmosphere(buf.readInt(), buf.readFloat(), buf.readFloat())
+        );
+        @Override public Type<Atmosphere> type() { return TYPE; }
+    }
+
+    record ScoreCue(ResourceLocation track, boolean ending) implements CustomPacketPayload {
+        static final Type<ScoreCue> TYPE = new Type<>(ForeverAdventures.id("score_cue"));
+        static final StreamCodec<RegistryFriendlyByteBuf, ScoreCue> CODEC = StreamCodec.of(
+            (buf, value) -> { buf.writeResourceLocation(value.track); buf.writeBoolean(value.ending); },
+            buf -> new ScoreCue(buf.readResourceLocation(), buf.readBoolean())
+        );
+        @Override public Type<ScoreCue> type() { return TYPE; }
+    }
+
     record VoiceCue(ResourceLocation sound, Caption caption) implements CustomPacketPayload {
         static final Type<VoiceCue> TYPE = new Type<>(ForeverAdventures.id("voice_cue"));
         static final StreamCodec<RegistryFriendlyByteBuf, VoiceCue> CODEC = StreamCodec.of(
@@ -187,6 +266,16 @@ final class BookNetwork {
         var registrar = event.registrar("1");
         registrar.optional().playToClient(Caption.TYPE, Caption.CODEC, (message, context) -> showCaption.accept(message));
         registrar.optional().playToClient(Cutscene.TYPE, Cutscene.CODEC, (message, context) -> showCutscene.accept(message));
+        registrar.optional().playToClient(Timeline.TYPE, Timeline.CODEC, (message, context) -> showTimeline.accept(message));
+        registrar.optional().playToClient(Objective.TYPE, Objective.CODEC, (message, context) -> showObjective.accept(message));
+        registrar.optional().playToClient(Atmosphere.TYPE, Atmosphere.CODEC, (message, context) -> showAtmosphere.accept(message));
+        registrar.optional().playToClient(ScoreCue.TYPE, ScoreCue.CODEC, (message, context) -> playScore.accept(message));
+        registrar.optional().playToServer(SkipScene.TYPE, SkipScene.CODEC, (message, context) -> {
+            if (context.player() instanceof ServerPlayer player) {
+                var sessions = AdventureEvents.sessions(player.getServer());
+                if (sessions != null) sessions.cinematics.stop(player);
+            }
+        });
         registrar.optional().playToClient(VoiceCue.TYPE, VoiceCue.CODEC, (message, context) -> playVoice.accept(message));
         registrar.optional().playToClient(ShopView.TYPE, ShopView.CODEC, (message, context) -> showShop.accept(message));
         registrar.optional().playToServer(BuyTrade.TYPE, BuyTrade.CODEC, (message, context) -> {

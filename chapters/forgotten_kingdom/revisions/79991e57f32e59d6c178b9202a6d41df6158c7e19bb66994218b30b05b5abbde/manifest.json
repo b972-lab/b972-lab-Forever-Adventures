@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "id": "forgotten_kingdom",
+  "title": "The Forgotten Kingdom",
+  "summary": "Help a village trapped by a curse. Follow its survivors to the castle and bring their king home. Bring a sword, shield and food.",
+  "requires": null,
+  "maxPlayers": 5,
+  "size": {
+    "x": 156,
+    "y": 70,
+    "z": 160
+  },
+  "start": {
+    "x": 55,
+    "y": 10,
+    "z": 9
+  },
+  "inventory": "keep",
+  "portal": {
+    "npc": "Sir Aldren",
+    "look": "kingdom_aldren",
+    "invitation": "King Edrin shut himself in the castle to save us. Now the curse is using him. Bring a sword and shield, then meet me at the lantern on the other side.",
+    "particle": "minecraft:wax_on",
+    "sound": "minecraft:block.amethyst_block.chime",
+    "seconds": 135,
+    "voice": {
+      "speaker": "Sir Aldren",
+      "text": "King Edrin shut himself in the castle to save us. Now the curse is using him. Bring a sword and shield, then meet me at the lantern on the other side.",
+      "voice": "kingdom2_portal",
+      "ticks": 201
+    }
+  },
+  "scaling": {
+    "easy": 0.6,
+    "normal": 1.0,
+    "hard": 1.35,
+    "perExtraPlayer": 0.22
+  }
+}

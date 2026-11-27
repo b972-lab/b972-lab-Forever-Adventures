@@ -97,6 +97,13 @@ def rotate_state(state, turns):
     return block+'['+','.join(f'{k}={v}' for k,v in sorted(properties.items()))+']'
 
 
+def rotate_offset(coords, rotation):
+    x,y,z = coords
+    for _ in range(rotation//90):
+        x,z = -z,x
+    return x,y,z
+
+
 def load_structure(path, rotation=0, include_air=False):
     import nbtlib
     path = Path(path)
@@ -128,9 +135,7 @@ def load_structure(path, rotation=0, include_air=False):
             if not include_air or block=='minecraft:structure_void':
                 continue
             block='minecraft:air'
-        for _ in range(rotation//90):
-            x,z = -z,x
-        output[x,y,z] = rotate_state(block,rotation//90)
+        output[rotate_offset((x,y,z),rotation)] = rotate_state(block,rotation//90)
     if not output:
         raise ValueError('Structure does not contain any importable blocks')
     return output

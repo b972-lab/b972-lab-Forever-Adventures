@@ -20,6 +20,7 @@
   },
   {
     "id": "skyglass_observatory",
+    "listed": false,
     "title": "The Skyglass Observatory",
     "setting": "Floating copper and quartz decks around an aurora observatory",
     "story": "Repair a stranded observatory and use a living lens to reconnect with the valleys below.",

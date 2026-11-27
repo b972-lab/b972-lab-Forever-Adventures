@@ -15,6 +15,7 @@ IDENTIFIER = re.compile(r'[a-z0-9_]{1,64}')
 PASSABLE = {'air', 'cave_air', 'torch', 'soul_torch', 'lantern', 'soul_lantern', 'fern', 'short_grass', 'tall_grass', 'oxeye_daisy', 'azure_bluet', 'poppy', 'red_carpet', 'brown_carpet'}
 KNOWN_MECHANICS = {'talk', 'reach', 'combat', 'boss', 'sequence', 'attune', 'sustain', 'relay', 'linked_circuit'}
 SWITCH_MECHANICS = {'sequence', 'attune', 'relay', 'linked_circuit'}
+COMBAT_ROLES = {'guard','archer','heavy','assassin','mage','commander'}
 
 
 def check(condition, message):
@@ -42,6 +43,8 @@ class World:
         check(self.inside(start) and self.inside(end) and all(a <= b for a, b in zip(start, end)), f'Invalid layout box {box}')
         check(re.fullmatch(r'minecraft:[a-z0-9_]+(?:\[[a-z0-9_=,]+\])?|forever_adventures:(?:wardstone|gate_winch)', box['block']), f'Invalid block selector {box["block"]}')
         material = box['block'].split(':', 1)[1].split('[', 1)[0]
+        check(material not in {'water','lava','bubble_column'} and 'waterlogged=true' not in box['block'],
+              f'Unsupported fluid state {box["block"]}')
         check(material not in {'sand', 'red_sand', 'gravel', 'anvil', 'chipped_anvil', 'damaged_anvil', 'dragon_egg'} and not material.endswith('_concrete_powder'), f'Unsafe layout block {material}')
         for x in range(start[0], end[0] + 1):
             for y in range(start[1], end[1] + 1):
@@ -56,22 +59,24 @@ class World:
         return (self.inside((x, y, z)) and y >= 1 and not self.passable(x, y - 1, z)
                 and self.passable(x, y, z) and self.passable(x, y + 1, z))
 
-    def reachable(self, start):
+    def neighbors(self, position):
+        x,y,z=position
+        for dx,dz in ((0,1),(0,-1),(1,0),(-1,0)):
+            for dy in (0,1,-1):
+                target=(x+dx,y+dy,z+dz)
+                if not self.stand(*target):
+                    continue
+                if dy == 1 and not self.passable(x,y+2,z) or dy == -1 and not self.passable(x+dx,y+1,z+dz):
+                    continue
+                yield target
+
+    def reachable(self, start, allowed=None):
         check(self.stand(*start), f'Invalid checkpoint floor or headroom at {start}')
-        visited = {start}
-        queue = deque((start,))
+        visited={start}
+        queue=deque((start,))
         while queue:
-            x, y, z = queue.popleft()
-            for dx, dz in ((0, 1), (0, -1), (1, 0), (-1, 0)):
-                for dy in (0, 1, -1):
-                    target = (x + dx, y + dy, z + dz)
-                    if target in visited or not self.stand(*target):
-                        continue
-                    # Head clearance for a one-block rise or drop.
-                    if dy == 1 and not self.passable(x, y + 2, z):
-                        continue
-                    if dy == -1 and not self.passable(x + dx, y + 1, z + dz):
-                        continue
+            for target in self.neighbors(queue.popleft()):
+                if target not in visited and (allowed is None or allowed(target)):
                     visited.add(target)
                     queue.append(target)
         return visited
@@ -112,6 +117,8 @@ def validate_media(folder, manifest, story):
     scores = set()
     for definition, scenario in revisions:
         scores.add(scenario['score'])
+        scores.update((scenario.get('music') or {}).values())
+        scores.discard(None)
         for line in lines([definition, scenario]):
             check(20 <= line['ticks'] <= 600 and len(line['text']) <= 300, f'Invalid line timing in {line["voice"]}')
             voice = line['voice']
@@ -119,7 +126,7 @@ def validate_media(folder, manifest, story):
             check(voice not in clips or clips[voice] == meaning,
                   f'Voice {voice} changed across revisions. Choose a new voice ID for revised dialogue.')
             clips[voice] = meaning
-    check(clips and None not in scores, 'Voices and score are required for full chapters')
+    check(clips and scores, 'Voices and score are required for full chapters')
     expected = set(clips) | scores
     check(set(sounds) == {f'{key}.{sound}' for sound in expected}, 'Sound events differ from chapter references')
     for name in expected:
@@ -135,7 +142,13 @@ def validate_actor_assets(folder, manifest, story):
     chapter_assets = folder / 'assets'
     core = ROOT / 'src' / 'main' / 'resources' / 'assets' / MOD
     looks = {actor['look'] for actor in story['actors']} | {manifest['portal']['look']}
-    looks |= {enemy['look'] for goal in story['goals'] for enemy in goal.get('enemies', []) if 'look' in enemy}
+    looks |= {enemy.get('look') or 'combat_' + enemy['type'] for goal in story['goals'] for enemy in goal.get('enemies', [])
+              if enemy.get('look') or enemy['type'] in COMBAT_ROLES}
+    for goal in story['goals']:
+        moves = goal.get('boss') or {}
+        for moment in [moves.get('intro'),*(phase.get('entrance') for phase in moves.get('phases',[]))]:
+            if moment and moment.get('look'):
+                looks.add(moment['look'])
     for look in looks:
         check(IDENTIFIER.fullmatch(look), f'Invalid look ID {look}')
         relative = Path('textures/entity/actor') / (look + '.png')
@@ -158,21 +171,137 @@ def validate_actor_assets(folder, manifest, story):
                   and 0 <= v <= 64 - h - d, 'Cuboid or UV bounds are invalid')
 
 
-def validate_boss(moves):
+def validate_camera(cut,world,actors):
+    frames=cut['frames']
+    check(2 <= len(frames) <= 12 and frames[0]['tick']==0 and 15<=frames[-1]['tick']<=300,'Invalid camera length')
+    check(all(a['tick']<b['tick'] for a,b in zip(frames,frames[1:])),'Camera keyframes must increase')
+    check(3<=cut['audienceRadius']<=24 and 0<=cut.get('letterbox',11)<=22 and 0<=cut.get('fade',6)<=24,
+          'Invalid camera audience, fade or letterbox')
+    for frame in frames:
+        check(frame.get('track',None) in actors | {None}, 'Unknown camera tracking actor')
+        check(frame.get('easing','smooth') in {'linear','smooth','ease_in','ease_out','cut'},'Unknown camera easing')
+        check(25<=frame.get('fov',70)<=105,'Camera field of view is outside 25 to 105')
+    for a,b in zip(frames,frames[1:]):
+        offsets=(0,16) if b.get('easing')=='cut' else range(17)
+        for step in offsets:
+            x,y,z=(int(a[axis]+step/16*(b[axis]-a[axis])) for axis in 'xyz')
+            check(world.inside((x,y,z)) and world.passable(x,y,z),f'Camera collides at {(x,y,z)}')
+    previous=0
+    cues=cut.get('cues',[])
+    check(len(cues)<=16,'Too many cinematic cues')
+    for cue in cues:
+        kind=cue['kind']
+        check(previous<=cue['tick']<=frames[-1]['tick'],'Invalid cinematic cue order or timing')
+        previous=cue['tick']
+        check(kind in {'pose','move','voice','sound','music','particle'},'Unknown cinematic cue kind')
+        if kind in {'pose','move'}:
+            check(cue.get('actor') in actors,'Unknown cinematic cue actor')
+        if kind=='move':
+            check(world.stand(*point(cue['at'])),'Cinematic movement destination lacks floor or headroom')
+        if kind in {'particle','sound','music'}:
+            check(world.inside(point(cue['at'])),'Cinematic effect outside the map')
+
+
+def validate_boss(moves,world=None,actors=None):
     phases = moves['phases']
     check(1 <= len(phases) <= 5 and phases[0]['healthAtMost'] == 1, 'Invalid boss opening phase')
     upper = 2
+    managed=moves.get('managed',False)
+    moments=[moves.get('intro'),*(phase.get('entrance') for phase in phases)]
+    for moment in (item for item in moments if item):
+        check(managed and 20<=moment['ticks']<=300,'Boss entrance requires managed behavior and 20 to 300 ticks')
+        if moment.get('camera') and world:
+            validate_camera(moment['camera'],world,actors|{'boss'})
+            check(moment['ticks']>=moment['camera']['frames'][-1]['tick'],'Boss becomes active before its entrance ends')
     for phase in phases:
         limit, attacks = phase['healthAtMost'], phase['attacks']
         check(0 < limit < upper and 1 <= len(attacks) <= 8, 'Invalid boss phase')
         upper = limit
         for attack in attacks:
             kind, cooldown, windup, width = (attack[k] for k in ('kind','cooldown','windup','width'))
-            check(kind in ('fan','burst','mark','lane') and 40 <= cooldown <= 600 and cooldown % 10 == 0
+            known={'fan','burst','mark','lane'}
+            if managed:
+                known|={'sweep','slam','shockwave','charge','leap','volley','beam','blast'}
+            check(kind in known and 40 <= cooldown <= 600 and cooldown % 10 == 0
                   and 20 <= windup < cooldown and windup % 10 == 0 and 2 <= attack['range'] <= 16
                   and 0 < attack['damage'] <= 20 and 0 < len(attack['warning']) <= 130, 'Invalid boss attack')
-            check(15 <= width <= 67 if kind == 'fan' else 1 <= width <= 5 if kind == 'lane' else width == 0,
+            check(15 <= width <= 67 if kind in {'fan','sweep'} else 1 <= width <= 5 if kind in {'lane','charge','leap','beam'} else width == 0,
                   'Invalid boss attack width')
+
+
+def validate_combat(world, enemy, goal):
+    role = enemy['type']
+    if role not in COMBAT_ROLES:
+        check('combat' not in enemy, 'Legacy enemies cannot use a combat profile')
+        return set()
+    check(goal['kind'] == 'combat', 'Combat profiles require a combat objective')
+    profile = enemy['combat']
+    start, end = (point(profile['area'][key]) for key in ('from','to'))
+    check(world.inside(start) and world.inside(end)
+          and all(0 <= b-a <= limit for a,b,limit in zip(start,end,(48,20,48),strict=True)), 'Invalid enemy area')
+    home = point(enemy['at'])
+    leash = profile.get('pursuit',22)
+    check(5 <= leash <= 36 and 4 <= profile.get('detection',16) <= 36, 'Invalid detection or pursuit distance')
+    check(.12 <= profile.get('speed',.27) <= .45 and .5 <= profile.get('damage',4) <= 18, 'Invalid combat attributes')
+
+    def allowed(p):
+        return (all(a <= v <= b for a,v,b in zip(start,p,end,strict=True))
+                and (home[0]-p[0])**2+(home[2]-p[2])**2 <= leash**2)
+
+    check(allowed(home), 'Enemy home is outside the encounter area')
+    for key in ('patrol','posts'):
+        route = [point(p) for p in profile.get(key,[])]
+        if route:
+            connected = world.reachable(home,allowed)
+            check(len(route) <= 10 and all(p in connected for p in route), f'{enemy["name"]} has an unreachable {key} waypoint')
+
+    attacks = profile.get('attacks')
+    if attacks is not None:
+        check(1 <= len(attacks) <= 6, 'Invalid enemy attack list')
+        for attack in attacks:
+            kind = attack['kind']
+            check(kind in {'slash','cleave','lunge','arrow','bolt','rally'}, f'Unknown enemy attack {kind}')
+            low,high = (1.7,5) if kind in {'slash','cleave','lunge'} else (4,28)
+            check(low <= attack['range'] <= high and 4 <= attack['windup'] <= 60 and 10 <= attack['cooldown'] <= 200
+                  and .4 <= attack['multiplier'] <= 2.5, 'Invalid attack range, timing or damage')
+        required = {'archer':'arrow','mage':'bolt','commander':'rally'}.get(role)
+        check(required is None or any(attack['kind'] == required for attack in attacks), f'{role} requires its signature attack')
+
+    return {(x,z) for x in range(start[0]//16,end[0]//16+1) for z in range(start[2]//16,end[2]//16+1)}
+
+
+def navigation_graph(folder, goals):
+    path=folder/'navigation.json'
+    if not path.is_file(): return {},[]
+    plan=read(path)
+    nodes={}
+    for entry in plan['landmarks']:
+        key=entry['id']
+        check(IDENTIFIER.fullmatch(key) and key not in nodes,'Duplicate or invalid landmark id')
+        check(entry.get('after') in {None,*goals},f'Unknown unlock stage for landmark {key}')
+        nodes[key]=entry
+    links=plan.get('links',[])
+    for link in links:
+        check(link['from'] in nodes and link['to'] in nodes and link['from']!=link['to']
+              and link.get('after') in {None,*goals},'Invalid landmark link')
+    return nodes,links
+
+
+def validate_landmarks(world,graph,stage,completed,reachable):
+    nodes,links=graph
+    for key,entry in nodes.items():
+        if entry.get('after') == stage:
+            position=point(entry['at'])
+            check(world.stand(*position),f'Landmark {key} lacks floor or headroom')
+            if entry.get('required',True):
+                check(position in reachable,f'Landmark {key} is unreachable after {stage or "entry"}')
+    for link in links:
+        if link.get('after') != stage: continue
+        start,end=(nodes[link[key]] for key in ('from','to'))
+        check(all(node.get('after') is None or node['after'] in completed for node in (start,end)),
+              f'Link {link["from"]} to {link["to"]} opens before its endpoint')
+        check(point(end['at']) in world.reachable(point(start['at'])),
+              f'Broken route from {link["from"]} to {link["to"]} after {stage or "entry"}')
 
 
 def validate_chapter(folder):
@@ -193,11 +322,16 @@ def validate_chapter(folder):
     check(len(set(goals)) == len(goals), 'Duplicate objective ID')
     check(cases['minimumSecrets'] <= len(story['secrets']), 'A hidden discovery was lost')
     check(cases['expectedTrophy'] == story['trophy'], 'Trophy identity changed')
+    graph=navigation_graph(folder,goals)
+    completed=set()
+    stage=None
     labels = set()
+    combat_roles = set()
     for goal in story['goals']:
         kind = goal['kind']
         check(kind in KNOWN_MECHANICS, f'Unknown mechanic in {goal["id"]}')
         reachable = world.reachable(current)
+        validate_landmarks(world,graph,stage,completed,reachable)
         target = point(goal['target'])
         check(next_to(reachable, target, 3), f'{goal["id"]} target is unreachable at {target}')
         checkpoint = point(goal['checkpoint'])
@@ -212,7 +346,7 @@ def validate_chapter(folder):
                 check(kind == 'attune' and len(goal['labels']) == len(switches) and all(0 < len(name) <= 40 for name in goal['labels']),
                       'Labeled controls must match attune switches')
                 for pos in switches:
-                    check(pos not in labels and world.blocks.get(pos) in {'wardstone','gate_winch'}, f'Invalid control block at {pos}')
+                    check(pos not in labels and world.blocks.get(pos) in {'wardstone','gate_winch','lever'}, f'Invalid control block at {pos}')
                     labels.add(pos)
             check(len(set(switches)) == len(switches), f'{goal["id"]} repeats a switch position')
             for x, y, z in switches:
@@ -229,24 +363,28 @@ def validate_chapter(folder):
         for edit in goal.get('decorate', []):
             check(point(edit['at']) in world.blocks, 'Decoration must occupy the authored footprint')
         if goal.get('cutscene'):
-            frames = goal['cutscene']['frames']
-            check(len(frames) >= 2 and frames[0]['tick'] == 0, 'Cutscene requires at least two keyframes starting at 0')
-            check(all(a['tick'] < b['tick'] for a, b in zip(frames, frames[1:])), 'Cutscene keyframes must increase in time')
-            for a, b in zip(frames, frames[1:]):
-                for step in range(17):
-                    x, y, z = (int(a[axis] + step / 16 * (b[axis] - a[axis])) for axis in 'xyz')
-                    check(world.inside((x, y, z)) and world.passable(x, y, z), f'Camera collides at {(x, y, z)}')
+            validate_camera(goal['cutscene'],world,set(actors))
         if goal.get('boss'):
-            validate_boss(goal['boss'])
+            validate_boss(goal['boss'],world,set(actors))
+        combat_chunks = set()
         for enemy in goal.get('enemies', []):
             position = point(enemy['at'])
             check(world.stand(*position) and position in reachable, f'{goal["id"]}: unsafe enemy spawn at {position}')
+            combat_chunks |= validate_combat(world,enemy,goal)
+            if enemy['type'] in COMBAT_ROLES:
+                combat_roles.add(enemy['type'])
+        check(len(combat_chunks) <= 36, 'Combat arenas exceed the encounter chunk budget')
         for change in goal.get('open', []):
             check(change['block'] == 'minecraft:air', 'Door scripts must clear blocks')
             world.apply(change)
         current = checkpoint
-    check(labels == {pos for pos, block in world.blocks.items() if block in {'wardstone','gate_winch'}},
+        stage=goal["id"]
+        completed.add(stage)
+    validate_landmarks(world,graph,stage,completed,world.reachable(current))
+    check({pos for pos, block in world.blocks.items() if block in {'wardstone','gate_winch'}} <= labels,
           'Each custom control needs exactly one labeled objective')
+    if 'expectedEnemyRoles' in cases:
+        check(combat_roles == set(cases['expectedEnemyRoles']), 'Encounter roles changed from the chapter regression fixture')
     reachable = world.reachable(current)
     for secret in story['secrets']:
         check(next_to(reachable, point(secret['at'])), f'Secret {secret["id"]} cannot be found')
