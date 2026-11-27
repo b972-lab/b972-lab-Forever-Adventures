@@ -1,0 +1,6 @@
+db3ad89a430e4c48a2ce2e6605dacb440cf6275a0cf8122d90ffe8c61eed5239  forever-adventures-1.0.0.jar
+19c58b76c1144bf211b3f53e15aa86fee7d9f1e8e6c8e88cce345e450e661a12  forever-adventures-1.0.0-source.zip
+3d1b6bc0321aed25419f8ce383e1dea45fdfa4cc8699112ab3579f5a7b0335ed  forever-adventures-1.0.0-kingdom-media.zip
+52e5c45a420bbbee8dda2ac923f9083ddfa1beef1833610cc4939417f8a9f7c0  dialogue-samples.mp3
+469f37ed62caa54228292e6c66969fb9a48c8a893be01e226875ff2b3c7dc355  aldren-in-game.ogg
+9a5ee07fbc13d547fc75e63b929702d3830e6b5b5eff5d823f3fcb553f0089ba  KINGDOM_OVERHAUL_REPORT.md
