@@ -1,0 +1,55 @@
+{
+  "tideglass_lockhouse.portal": {
+    "sounds": [
+      "forever_adventures:tideglass_lockhouse/portal"
+    ]
+  },
+  "tideglass_lockhouse.brindle_greeting": {
+    "sounds": [
+      "forever_adventures:tideglass_lockhouse/brindle_greeting"
+    ]
+  },
+  "tideglass_lockhouse.brindle_lore": {
+    "sounds": [
+      "forever_adventures:tideglass_lockhouse/brindle_lore"
+    ]
+  },
+  "tideglass_lockhouse.nell_greeting": {
+    "sounds": [
+      "forever_adventures:tideglass_lockhouse/nell_greeting"
+    ]
+  },
+  "tideglass_lockhouse.nell_lore": {
+    "sounds": [
+      "forever_adventures:tideglass_lockhouse/nell_lore"
+    ]
+  },
+  "tideglass_lockhouse.the_night_shift_outcome": {
+    "sounds": [
+      "forever_adventures:tideglass_lockhouse/the_night_shift_outcome"
+    ]
+  },
+  "tideglass_lockhouse.balance_the_lock_outcome": {
+    "sounds": [
+      "forever_adventures:tideglass_lockhouse/balance_the_lock_outcome"
+    ]
+  },
+  "tideglass_lockhouse.freight_home_outcome": {
+    "sounds": [
+      "forever_adventures:tideglass_lockhouse/freight_home_outcome"
+    ]
+  },
+  "tideglass_lockhouse.chalk_tally": {
+    "sounds": [
+      "forever_adventures:tideglass_lockhouse/chalk_tally"
+    ]
+  },
+  "tideglass_lockhouse.lanterns_at_the_lock": {
+    "sounds": [
+      {
+        "name": "forever_adventures:tideglass_lockhouse/lanterns_at_the_lock",
+        "stream": true
+      }
+    ]
+  }
+}

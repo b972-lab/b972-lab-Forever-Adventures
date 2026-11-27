@@ -1,0 +1,16 @@
+{
+  "expectedObjectiveOrder": [
+    "meet_sir_aldren",
+    "find_mara_at_the_inn",
+    "clear_the_village_square",
+    "light_the_village_wardstones",
+    "find_oren_at_the_bridge",
+    "open_the_bridge_gate",
+    "clear_the_castle_courtyard",
+    "enter_the_throne_hall",
+    "break_the_crown_s_hold",
+    "speak_to_the_king"
+  ],
+  "minimumSecrets": 2,
+  "expectedTrophy": "The Dawn Seal"
+}

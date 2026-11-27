@@ -1,0 +1,25 @@
+# Forever Adventures 1.0.0 development candidate
+
+This candidate updates The Forgotten Kingdom with a rebuilt route, custom controls and actors, and new neural narration. Existing Chapter I sessions retain their pinned revision and completed records retain their chapter ID. [Chapter I test report and media](KINGDOM_OVERHAUL_REPORT.md)
+
+The compatibility build adds versioned equipment integrations, phased restricted inventory recovery, a two-session default and configurable layout budgets. Chapter assets and stable IDs are preserved. [Forever World integration](FOREVER_WORLD_INTEGRATION.md) · [Current test report](COMPATIBILITY_TEST_REPORT.md)
+
+Use `forever-adventures-1.0.0.jar` on clients and the dedicated server. The optional `forever-adventures-1.0.0-proof.jar` includes a short verification adventure and uses the same mod ID. Install exactly one variant on each instance and match the variant across the server and clients.
+
+For the Tideglass build, extract `forever-adventures-1.0.0-proof-install.zip` and follow the included guide. [Tideglass installation guide](INSTALL_TIDEGLASS.md)
+
+Build with Java 21, Python 3.10+ and `python3 tools/package_release.py`. Use its `--proof` flag for the verification variant. The authoring command and its audio and image dependencies are documented in [ADVENTURE_AUTHORING.md](ADVENTURE_AUTHORING.md).
+
+## Release procedure
+
+1. Run the Java and Python checks and verify the artifact hashes. Boot the packaged JAR on a clean server and validate the catalog.
+2. Complete fresh solo and three-player playthroughs and measure their normal duration. Verify the shipped mechanics, audio and accessibility on representative hardware.
+3. Exercise concurrent sessions across the configured limit, fault injection around both inventory transfer boundaries, authenticated players, and representative supported or rejected equipment configurations.
+4. Keep the source, artifacts, checksums and test report together. See [development status](DEVELOPMENT_STATUS.md) for the remaining production gates.
+
+## Rollback
+
+1. Pause new admissions. Use the matching JAR to finish or extract active sessions. Retrieve any personal items deliberately dropped in an adventure.
+2. Shut down the server cleanly. Back up the whole world, including its journal, playerdata, and adventure dimension.
+3. Install the earlier matching JAR on servers and clients. Restore the whole corresponding backup when rolling back the world, so its player snapshots, session terrain and journal agree.
+4. Boot a copy first, then validate the catalog and inspect representative player profiles, inventory and return locations. Retain the pre-rollback backup through verification.

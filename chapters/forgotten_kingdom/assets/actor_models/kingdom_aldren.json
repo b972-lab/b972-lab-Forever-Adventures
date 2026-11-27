@@ -1,0 +1,59 @@
+{
+  "boxes": [
+    {
+      "joint": "body",
+      "u": 0,
+      "v": 32,
+      "x": -4,
+      "y": 0,
+      "z": 2,
+      "width": 8,
+      "height": 13,
+      "depth": 1
+    },
+    {
+      "joint": "left_arm",
+      "u": 20,
+      "v": 32,
+      "x": -2,
+      "y": -2,
+      "z": -2,
+      "width": 5,
+      "height": 3,
+      "depth": 5
+    },
+    {
+      "joint": "right_arm",
+      "u": 20,
+      "v": 32,
+      "x": -3,
+      "y": -2,
+      "z": -2,
+      "width": 5,
+      "height": 3,
+      "depth": 5
+    },
+    {
+      "joint": "head",
+      "u": 20,
+      "v": 32,
+      "x": -5,
+      "y": -9,
+      "z": -4,
+      "width": 10,
+      "height": 2,
+      "depth": 8
+    },
+    {
+      "joint": "head",
+      "u": 20,
+      "v": 32,
+      "x": -5,
+      "y": -7,
+      "z": 2,
+      "width": 10,
+      "height": 4,
+      "depth": 3
+    }
+  ]
+}

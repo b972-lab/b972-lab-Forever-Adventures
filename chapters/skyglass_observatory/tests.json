@@ -1,0 +1,16 @@
+{
+  "expectedObjectiveOrder": [
+    "the_missing_dawn",
+    "night_into_light",
+    "the_keeper_s_message",
+    "carry_the_signal",
+    "the_drift_deck",
+    "stabilize_the_lens",
+    "hold_the_prism_channel",
+    "color_at_the_dome",
+    "send_the_dawn_home",
+    "an_answer_from_below"
+  ],
+  "minimumSecrets": 2,
+  "expectedTrophy": "The Skyglass Prism"
+}

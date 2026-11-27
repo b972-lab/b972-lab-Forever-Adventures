@@ -1,0 +1,833 @@
+{
+  "actors": [
+    {
+      "id": "aldren",
+      "name": "Sir Aldren",
+      "look": "knight",
+      "at": {
+        "x": 64,
+        "y": 2,
+        "z": 14
+      },
+      "companion": false,
+      "greeting": {
+        "speaker": "Sir Aldren",
+        "text": "The village is through the first gate.",
+        "voice": "aldren_greeting",
+        "ticks": 50
+      },
+      "lore": {
+        "speaker": "Sir Aldren",
+        "text": "Edrin was my king. He stood beside us when the river flooded. Remember who he was.",
+        "voice": "aldren_lore",
+        "ticks": 127
+      }
+    },
+    {
+      "id": "mara",
+      "name": "Mara",
+      "look": "survivor",
+      "at": {
+        "x": 42,
+        "y": 2,
+        "z": 34
+      },
+      "companion": false,
+      "greeting": {
+        "speaker": "Mara",
+        "text": "Go carefully. The square is full of the king’s watch.",
+        "voice": "mara_greeting",
+        "ticks": 76
+      },
+      "lore": {
+        "speaker": "Mara",
+        "text": "There is an amethyst memorial under the trees at the northwest edge of the grove.",
+        "voice": "mara_lore",
+        "ticks": 91
+      },
+      "shop": {
+        "firstObjective": 2,
+        "trades": [
+          {
+            "id": "bread",
+            "cost": "minecraft:copper_ingot",
+            "price": 2,
+            "reward": "minecraft:bread",
+            "count": 4,
+            "stock": 3
+          },
+          {
+            "id": "arrows",
+            "cost": "minecraft:iron_ingot",
+            "price": 1,
+            "reward": "minecraft:arrow",
+            "count": 12,
+            "stock": 4
+          }
+        ]
+      }
+    },
+    {
+      "id": "oren",
+      "name": "Oren",
+      "look": "survivor",
+      "at": {
+        "x": 64,
+        "y": 2,
+        "z": 105
+      },
+      "companion": false,
+      "greeting": {
+        "speaker": "Oren",
+        "text": "Keep the stone pillars between you and the archers.",
+        "voice": "oren_greeting",
+        "ticks": 72
+      },
+      "lore": {
+        "speaker": "Oren",
+        "text": "Look for a small tribute on a pedestal east of the courtyard. Edrin used to leave gifts there.",
+        "voice": "oren_lore",
+        "ticks": 129
+      }
+    },
+    {
+      "id": "king",
+      "name": "King Edrin",
+      "look": "knight",
+      "at": {
+        "x": 63,
+        "y": 2,
+        "z": 149
+      },
+      "companion": false,
+      "greeting": {
+        "speaker": "King Edrin",
+        "text": "The dawn is ours again, thanks to you.",
+        "voice": "king_greeting",
+        "ticks": 67
+      },
+      "lore": null
+    }
+  ],
+  "goals": [
+    {
+      "id": "a_knight_s_welcome",
+      "title": "A Knight’s Welcome",
+      "kind": "talk",
+      "target": {
+        "x": 64,
+        "y": 2,
+        "z": 14
+      },
+      "checkpoint": {
+        "x": 63,
+        "y": 2,
+        "z": 8
+      },
+      "hint": "Right-click Sir Aldren near the broken banners.",
+      "actor": "aldren",
+      "open": [
+        {
+          "from": {
+            "x": 60,
+            "y": 2,
+            "z": 22
+          },
+          "to": {
+            "x": 66,
+            "y": 5,
+            "z": 22
+          },
+          "block": "minecraft:air"
+        }
+      ],
+      "outcome": {
+        "speaker": "Sir Aldren",
+        "text": "The curse took the watch first. Mara knows a way to lift it. Find her on the left side of the village.",
+        "voice": "a_knight_s_welcome_outcome",
+        "ticks": 148
+      }
+    },
+    {
+      "id": "the_last_door_open",
+      "title": "The Last Door Open",
+      "kind": "talk",
+      "target": {
+        "x": 42,
+        "y": 2,
+        "z": 34
+      },
+      "checkpoint": {
+        "x": 63,
+        "y": 2,
+        "z": 25
+      },
+      "hint": "Mara is among the houses left of the road.",
+      "actor": "mara",
+      "outcome": {
+        "speaker": "Mara",
+        "text": "The watch guard three wardstones. If you free the square, we can open the road to the forest.",
+        "voice": "the_last_door_open_outcome",
+        "ticks": 125
+      }
+    },
+    {
+      "id": "the_cursed_watch",
+      "title": "The Cursed Watch",
+      "kind": "combat",
+      "target": {
+        "x": 63,
+        "y": 2,
+        "z": 43
+      },
+      "checkpoint": {
+        "x": 57,
+        "y": 2,
+        "z": 35
+      },
+      "hint": "Defeat the watch near the village well. Use the stone and hay for cover.",
+      "enemies": [
+        {
+          "type": "husk",
+          "at": {
+            "x": 58,
+            "y": 2,
+            "z": 42
+          },
+          "health": 18,
+          "name": "Cursed Watchman"
+        },
+        {
+          "type": "husk",
+          "at": {
+            "x": 65,
+            "y": 2,
+            "z": 44
+          },
+          "health": 18,
+          "name": "Cursed Watchman"
+        },
+        {
+          "type": "husk",
+          "at": {
+            "x": 73,
+            "y": 2,
+            "z": 43
+          },
+          "health": 18,
+          "name": "Cursed Watchman"
+        },
+        {
+          "type": "husk",
+          "at": {
+            "x": 56,
+            "y": 2,
+            "z": 47
+          },
+          "health": 18,
+          "name": "Cursed Watchman"
+        }
+      ],
+      "open": [
+        {
+          "from": {
+            "x": 60,
+            "y": 2,
+            "z": 52
+          },
+          "to": {
+            "x": 66,
+            "y": 5,
+            "z": 52
+          },
+          "block": "minecraft:air"
+        }
+      ],
+      "outcome": {
+        "speaker": "Mara",
+        "text": "Each wardstone bears gold. Look behind the southern houses, near the road and on the east side of the fields.",
+        "voice": "the_cursed_watch_outcome",
+        "ticks": 152
+      }
+    },
+    {
+      "id": "three_wardstones",
+      "title": "Three Wardstones",
+      "kind": "attune",
+      "target": {
+        "x": 60,
+        "y": 2,
+        "z": 65
+      },
+      "checkpoint": {
+        "x": 63,
+        "y": 2,
+        "z": 55
+      },
+      "hint": "Right-click all three gold blocks. Friends can split up. Their order does not matter.",
+      "switches": [
+        {
+          "x": 27,
+          "y": 2,
+          "z": 60
+        },
+        {
+          "x": 60,
+          "y": 2,
+          "z": 65
+        },
+        {
+          "x": 96,
+          "y": 2,
+          "z": 60
+        }
+      ],
+      "open": [
+        {
+          "from": {
+            "x": 60,
+            "y": 2,
+            "z": 72
+          },
+          "to": {
+            "x": 66,
+            "y": 5,
+            "z": 72
+          },
+          "block": "minecraft:air"
+        }
+      ],
+      "outcome": {
+        "speaker": "Sir Aldren",
+        "text": "There is a shrine in the pines. Follow the road until the stone turns green.",
+        "voice": "three_wardstones_outcome",
+        "ticks": 107
+      }
+    },
+    {
+      "id": "under_the_pines",
+      "title": "Under the Pines",
+      "kind": "reach",
+      "target": {
+        "x": 63,
+        "y": 2,
+        "z": 85
+      },
+      "checkpoint": {
+        "x": 63,
+        "y": 2,
+        "z": 75
+      },
+      "hint": "Enter the mossy shrine in the middle of the forest.",
+      "outcome": {
+        "speaker": "Sir Aldren",
+        "text": "Wait in the shrine while its light returns. I will tell you what the three seals mean.",
+        "voice": "under_the_pines_outcome",
+        "ticks": 120
+      }
+    },
+    {
+      "id": "a_light_in_the_grove",
+      "title": "A Light in the Grove",
+      "kind": "sustain",
+      "target": {
+        "x": 63,
+        "y": 2,
+        "z": 85
+      },
+      "checkpoint": {
+        "x": 63,
+        "y": 2,
+        "z": 77
+      },
+      "hint": "Keep at least one player near the heart of the shrine for twenty seconds.",
+      "seconds": 20,
+      "outcome": {
+        "speaker": "Sir Aldren",
+        "text": "Begin with blue for the river, then gold for the crown, then white for the dawn. Search the grove from west to east.",
+        "voice": "a_light_in_the_grove_outcome",
+        "ticks": 164
+      }
+    },
+    {
+      "id": "river_crown_dawn",
+      "title": "River, Crown, Dawn",
+      "kind": "sequence",
+      "target": {
+        "x": 63,
+        "y": 2,
+        "z": 89
+      },
+      "checkpoint": {
+        "x": 63,
+        "y": 2,
+        "z": 86
+      },
+      "hint": "Right-click lapis west of the shrine, gold in the shrine, then quartz to the east.",
+      "switches": [
+        {
+          "x": 32,
+          "y": 2,
+          "z": 82
+        },
+        {
+          "x": 63,
+          "y": 2,
+          "z": 89
+        },
+        {
+          "x": 92,
+          "y": 2,
+          "z": 91
+        }
+      ],
+      "open": [
+        {
+          "from": {
+            "x": 60,
+            "y": 2,
+            "z": 101
+          },
+          "to": {
+            "x": 66,
+            "y": 5,
+            "z": 101
+          },
+          "block": "minecraft:air"
+        }
+      ]
+    },
+    {
+      "id": "through_the_old_gate",
+      "title": "Through the Old Gate",
+      "kind": "talk",
+      "target": {
+        "x": 64,
+        "y": 2,
+        "z": 105
+      },
+      "checkpoint": {
+        "x": 63,
+        "y": 2,
+        "z": 103
+      },
+      "hint": "Oren is just inside the castle gate.",
+      "actor": "oren",
+      "outcome": {
+        "speaker": "Oren",
+        "text": "The archers still hold the approach. The pillars will break their line of sight. Get close to them if you can.",
+        "voice": "through_the_old_gate_outcome",
+        "ticks": 151
+      }
+    },
+    {
+      "id": "the_arrow_walk",
+      "title": "The Arrow Walk",
+      "kind": "combat",
+      "target": {
+        "x": 63,
+        "y": 2,
+        "z": 115
+      },
+      "checkpoint": {
+        "x": 63,
+        "y": 2,
+        "z": 107
+      },
+      "hint": "Defeat the archers. Use the pillars and divide their attention.",
+      "enemies": [
+        {
+          "type": "skeleton",
+          "at": {
+            "x": 56,
+            "y": 2,
+            "z": 113
+          },
+          "health": 19,
+          "name": "Rampart Archer"
+        },
+        {
+          "type": "skeleton",
+          "at": {
+            "x": 71,
+            "y": 2,
+            "z": 113
+          },
+          "health": 19,
+          "name": "Rampart Archer"
+        },
+        {
+          "type": "skeleton",
+          "at": {
+            "x": 76,
+            "y": 2,
+            "z": 118
+          },
+          "health": 19,
+          "name": "Rampart Archer"
+        }
+      ],
+      "open": [
+        {
+          "from": {
+            "x": 60,
+            "y": 2,
+            "z": 121
+          },
+          "to": {
+            "x": 66,
+            "y": 5,
+            "z": 121
+          },
+          "block": "minecraft:air"
+        }
+      ],
+      "outcome": {
+        "speaker": "Oren",
+        "text": "Find the two pale lanterns in the courtyard and relight them. The throne lies behind the guard.",
+        "voice": "the_arrow_walk_outcome",
+        "ticks": 135
+      }
+    },
+    {
+      "id": "relight_the_courtyard",
+      "title": "Relight the Courtyard",
+      "kind": "attune",
+      "target": {
+        "x": 63,
+        "y": 2,
+        "z": 126
+      },
+      "checkpoint": {
+        "x": 63,
+        "y": 2,
+        "z": 123
+      },
+      "hint": "The sea lanterns are on the far left and far right of the courtyard. Use /fa markers to guide a partner.",
+      "switches": [
+        {
+          "x": 44,
+          "y": 2,
+          "z": 126
+        },
+        {
+          "x": 82,
+          "y": 2,
+          "z": 127
+        }
+      ],
+      "cue": {
+        "speaker": "Sir Aldren",
+        "text": "Edrin locked himself away to keep the curse contained. It chose his soul for its throne.",
+        "voice": "relight_the_courtyard_cue",
+        "ticks": 134
+      }
+    },
+    {
+      "id": "edrin_s_guard",
+      "title": "Edrin’s Guard",
+      "kind": "combat",
+      "target": {
+        "x": 63,
+        "y": 2,
+        "z": 129
+      },
+      "checkpoint": {
+        "x": 63,
+        "y": 2,
+        "z": 123
+      },
+      "hint": "Defeat the royal guard. Keep moving so the axe bearers cannot corner you.",
+      "enemies": [
+        {
+          "type": "vindicator",
+          "at": {
+            "x": 60,
+            "y": 2,
+            "z": 129
+          },
+          "health": 22,
+          "name": "Cursed Axebearer"
+        },
+        {
+          "type": "husk",
+          "at": {
+            "x": 69,
+            "y": 2,
+            "z": 127
+          },
+          "health": 25,
+          "name": "Royal Sentinel"
+        },
+        {
+          "type": "husk",
+          "at": {
+            "x": 58,
+            "y": 2,
+            "z": 126
+          },
+          "health": 25,
+          "name": "Royal Sentinel"
+        }
+      ],
+      "open": [
+        {
+          "from": {
+            "x": 60,
+            "y": 2,
+            "z": 132
+          },
+          "to": {
+            "x": 66,
+            "y": 5,
+            "z": 132
+          },
+          "block": "minecraft:air"
+        }
+      ],
+      "outcome": {
+        "speaker": "King Edrin",
+        "text": "I can hear you beyond the stone. Stand back when the floor shakes. The curse is stronger when I falter.",
+        "voice": "edrin_s_guard_outcome",
+        "ticks": 164
+      }
+    },
+    {
+      "id": "the_crown_in_shadow",
+      "title": "The Crown in Shadow",
+      "kind": "boss",
+      "target": {
+        "x": 63,
+        "y": 2,
+        "z": 140
+      },
+      "checkpoint": {
+        "x": 63,
+        "y": 2,
+        "z": 134
+      },
+      "hint": "Fight King Edrin. Follow the warning at the bottom of the screen and step outside the flame outlines.",
+      "enemies": [
+        {
+          "type": "husk",
+          "at": {
+            "x": 63,
+            "y": 2,
+            "z": 141
+          },
+          "health": 76,
+          "name": "King Edrin, Bound to the Crown"
+        }
+      ],
+      "open": [
+        {
+          "from": {
+            "x": 60,
+            "y": 2,
+            "z": 146
+          },
+          "to": {
+            "x": 66,
+            "y": 5,
+            "z": 146
+          },
+          "block": "minecraft:air"
+        }
+      ],
+      "boss": {
+        "phases": [
+          {
+            "healthAtMost": 1,
+            "attacks": [
+              {
+                "kind": "burst",
+                "cooldown": 140,
+                "windup": 30,
+                "range": 4.5,
+                "width": 0,
+                "damage": 5,
+                "warning": "The floor shakes. Step beyond the marked ring."
+              },
+              {
+                "kind": "fan",
+                "cooldown": 120,
+                "windup": 30,
+                "range": 9,
+                "width": 36,
+                "damage": 5,
+                "warning": "The king draws back. Move behind him or beyond the marked arc."
+              }
+            ]
+          },
+          {
+            "healthAtMost": 0.55,
+            "attacks": [
+              {
+                "kind": "mark",
+                "cooldown": 100,
+                "windup": 30,
+                "range": 3.1,
+                "width": 0,
+                "damage": 5,
+                "warning": "The curse marks one player’s feet. Leave the marked circle."
+              },
+              {
+                "kind": "lane",
+                "cooldown": 100,
+                "windup": 30,
+                "range": 10,
+                "width": 1.7,
+                "damage": 6,
+                "warning": "The king points his blade. Step sideways out of the marked lane."
+              },
+              {
+                "kind": "burst",
+                "cooldown": 110,
+                "windup": 30,
+                "range": 5.5,
+                "width": 0,
+                "damage": 5,
+                "warning": "The floor shakes. Step beyond the marked ring."
+              }
+            ]
+          }
+        ]
+      },
+      "outcome": {
+        "speaker": "King Edrin",
+        "text": "It is quiet. For the first time in years, I can hear the morning. Come to the dais.",
+        "voice": "the_crown_in_shadow_outcome",
+        "ticks": 152
+      }
+    },
+    {
+      "id": "a_kingdom_wakes",
+      "title": "A Kingdom Wakes",
+      "kind": "talk",
+      "target": {
+        "x": 63,
+        "y": 2,
+        "z": 149
+      },
+      "checkpoint": {
+        "x": 63,
+        "y": 2,
+        "z": 147
+      },
+      "hint": "Speak to the restored King Edrin at the dais.",
+      "actor": "king",
+      "cutscene": {
+        "audienceRadius": 14,
+        "frames": [
+          {
+            "tick": 0,
+            "x": 63.5,
+            "y": 4.7,
+            "z": 147.4,
+            "yaw": 0,
+            "pitch": 23
+          },
+          {
+            "tick": 120,
+            "x": 66.5,
+            "y": 5.4,
+            "z": 150.9,
+            "yaw": 112,
+            "pitch": 29
+          }
+        ]
+      },
+      "decorate": [
+        {
+          "at": {
+            "x": 51,
+            "y": 2,
+            "z": 137
+          },
+          "block": "ochre_froglight"
+        },
+        {
+          "at": {
+            "x": 76,
+            "y": 2,
+            "z": 137
+          },
+          "block": "ochre_froglight"
+        },
+        {
+          "at": {
+            "x": 51,
+            "y": 2,
+            "z": 143
+          },
+          "block": "ochre_froglight"
+        },
+        {
+          "at": {
+            "x": 76,
+            "y": 2,
+            "z": 143
+          },
+          "block": "ochre_froglight"
+        },
+        {
+          "at": {
+            "x": 55,
+            "y": 2,
+            "z": 151
+          },
+          "block": "ochre_froglight"
+        },
+        {
+          "at": {
+            "x": 71,
+            "y": 2,
+            "z": 151
+          },
+          "block": "ochre_froglight"
+        }
+      ],
+      "outcome": {
+        "speaker": "King Edrin",
+        "text": "I thought a kingdom was a crown and a wall. You showed me it is the people who come back for one another. Let the dawn find Thornmere awake.",
+        "voice": "a_kingdom_wakes_outcome",
+        "ticks": 225
+      }
+    }
+  ],
+  "secrets": [
+    {
+      "id": "memorial",
+      "at": {
+        "x": 28,
+        "y": 2,
+        "z": 96
+      },
+      "name": "The Birch Memorial",
+      "clue": {
+        "speaker": "Mara",
+        "text": "We planted the memorial for the watch. They were our neighbors long before they carried the curse.",
+        "voice": "memorial",
+        "ticks": 118
+      }
+    },
+    {
+      "id": "tribute",
+      "at": {
+        "x": 87,
+        "y": 2,
+        "z": 126
+      },
+      "name": "Edrin’s Promise",
+      "clue": {
+        "speaker": "Oren",
+        "text": "Before the curse, a farmer gave the king his only apple. Edrin swore that no family would starve behind those walls.",
+        "voice": "tribute",
+        "ticks": 159
+      }
+    }
+  ],
+  "trophy": "The Dawn Seal",
+  "score": "thornmere_lament",
+  "scoreTicks": 960
+}

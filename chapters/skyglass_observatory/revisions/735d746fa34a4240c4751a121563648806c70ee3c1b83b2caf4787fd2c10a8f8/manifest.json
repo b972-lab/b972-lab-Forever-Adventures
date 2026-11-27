@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "id": "skyglass_observatory",
+  "title": "The Skyglass Observatory",
+  "summary": "A missing dawn has stranded a sky observatory. Route light across floating platforms and send a signal home.",
+  "requires": "forgotten_kingdom",
+  "maxPlayers": 5,
+  "size": {
+    "x": 126,
+    "y": 40,
+    "z": 128
+  },
+  "start": {
+    "x": 63,
+    "y": 2,
+    "z": 7
+  },
+  "inventory": "keep",
+  "portal": {
+    "npc": "Iona",
+    "look": "astronomer",
+    "invitation": "Our sky has forgotten the dawn. Come through the glass and help me relight the observatory.",
+    "particle": "minecraft:end_rod",
+    "sound": "minecraft:block.beacon.activate",
+    "seconds": 135,
+    "voice": {
+      "speaker": "Iona",
+      "text": "Our sky has forgotten the dawn. Come through the glass and help me relight the observatory.",
+      "voice": "portal",
+      "ticks": 127
+    }
+  }
+}

@@ -1,0 +1,70 @@
+plugins {
+    id 'java'
+    id 'net.neoforged.moddev' version '2.0.148'
+}
+
+group = 'dev.foreveradventures'
+version = '1.0.0'
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+repositories { mavenCentral() }
+
+neoForge {
+    version = '21.1.267'
+    runs {
+        client { client() }
+        server { server(); programArgument '--nogui' }
+    }
+    mods {
+        forever_adventures { sourceSet(sourceSets.main) }
+    }
+}
+tasks.withType(AbstractArchiveTask).configureEach {
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}
+
+def chapterResources = layout.buildDirectory.dir('generated/chapterResources')
+tasks.register('assembleChapters', Exec) {
+    inputs.file('tools/assemble_chapters.py')
+    inputs.dir('chapters')
+    outputs.dir(chapterResources)
+    inputs.property('includeProof', providers.gradleProperty('includeProof').isPresent())
+    commandLine 'python3', 'tools/assemble_chapters.py', chapterResources.get().asFile
+    if (providers.gradleProperty('includeProof').isPresent()) args '--include-proof'
+}
+tasks.named('processResources') {
+    dependsOn tasks.named('assembleChapters')
+    from(chapterResources)
+}
+
+tasks.register('validateChapters', Exec) {
+    inputs.files('tools/validate_chapters.py', 'tools/assemble_chapters.py')
+    inputs.dir('chapters')
+    commandLine 'python3', 'tools/validate_chapters.py'
+}
+tasks.named('check') { dependsOn tasks.named('validateChapters') }
+
+tasks.register('testAuthoring', Exec) {
+    inputs.files('tools/author_chapter.py', 'tools/validate_chapters.py', 'tools/test_authoring.py', 'tools/structure_import.py')
+    commandLine 'python3', 'tools/test_authoring.py'
+}
+tasks.named('check') { dependsOn tasks.named('testAuthoring') }
+
+tasks.register('testEngine', JavaExec) {
+    group = 'verification'
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'dev.foreveradventures.EngineChecks'
+}
+tasks.named('check') { dependsOn tasks.named('testEngine') }
+
+sourceSets.test {
+    compileClasspath += sourceSets.main.compileClasspath
+    runtimeClasspath += sourceSets.main.compileClasspath + sourceSets.main.runtimeClasspath
+}
+
+// Engine checks run as an executable against the actual Minecraft classes.
+tasks.named('test') {
+    failOnNoDiscoveredTests = false
+    dependsOn tasks.named('testEngine')
+}

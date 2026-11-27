@@ -1,0 +1,14 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+[[mods]]
+modId="fa_compat_probe"
+version="1.0.0"
+displayName="Forever Adventures Compatibility Probe"
+description="Disposable QA fixture. Never install on a live server."
+[[dependencies.fa_compat_probe]]
+modId="forever_adventures"
+type="required"
+versionRange="[1.0.0]"
+ordering="AFTER"
+side="BOTH"

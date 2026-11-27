@@ -1,0 +1,90 @@
+{
+  "skyglass_observatory.portal": {
+    "sounds": [
+      "forever_adventures:skyglass_observatory/portal"
+    ]
+  },
+  "skyglass_observatory.iona_greeting": {
+    "sounds": [
+      "forever_adventures:skyglass_observatory/iona_greeting"
+    ]
+  },
+  "skyglass_observatory.iona_lore": {
+    "sounds": [
+      "forever_adventures:skyglass_observatory/iona_lore"
+    ]
+  },
+  "skyglass_observatory.sable_greeting": {
+    "sounds": [
+      "forever_adventures:skyglass_observatory/sable_greeting"
+    ]
+  },
+  "skyglass_observatory.sable_lore": {
+    "sounds": [
+      "forever_adventures:skyglass_observatory/sable_lore"
+    ]
+  },
+  "skyglass_observatory.lens_greeting": {
+    "sounds": [
+      "forever_adventures:skyglass_observatory/lens_greeting"
+    ]
+  },
+  "skyglass_observatory.the_missing_dawn_outcome": {
+    "sounds": [
+      "forever_adventures:skyglass_observatory/the_missing_dawn_outcome"
+    ]
+  },
+  "skyglass_observatory.the_keeper_s_message_outcome": {
+    "sounds": [
+      "forever_adventures:skyglass_observatory/the_keeper_s_message_outcome"
+    ]
+  },
+  "skyglass_observatory.carry_the_signal_outcome": {
+    "sounds": [
+      "forever_adventures:skyglass_observatory/carry_the_signal_outcome"
+    ]
+  },
+  "skyglass_observatory.stabilize_the_lens_outcome": {
+    "sounds": [
+      "forever_adventures:skyglass_observatory/stabilize_the_lens_outcome"
+    ]
+  },
+  "skyglass_observatory.color_at_the_dome_cue": {
+    "sounds": [
+      "forever_adventures:skyglass_observatory/color_at_the_dome_cue"
+    ]
+  },
+  "skyglass_observatory.color_at_the_dome_outcome": {
+    "sounds": [
+      "forever_adventures:skyglass_observatory/color_at_the_dome_outcome"
+    ]
+  },
+  "skyglass_observatory.send_the_dawn_home_outcome": {
+    "sounds": [
+      "forever_adventures:skyglass_observatory/send_the_dawn_home_outcome"
+    ]
+  },
+  "skyglass_observatory.an_answer_from_below_outcome": {
+    "sounds": [
+      "forever_adventures:skyglass_observatory/an_answer_from_below_outcome"
+    ]
+  },
+  "skyglass_observatory.first_signal": {
+    "sounds": [
+      "forever_adventures:skyglass_observatory/first_signal"
+    ]
+  },
+  "skyglass_observatory.drift_seed": {
+    "sounds": [
+      "forever_adventures:skyglass_observatory/drift_seed"
+    ]
+  },
+  "skyglass_observatory.a_signal_home": {
+    "sounds": [
+      {
+        "name": "forever_adventures:skyglass_observatory/a_signal_home",
+        "stream": true
+      }
+    ]
+  }
+}

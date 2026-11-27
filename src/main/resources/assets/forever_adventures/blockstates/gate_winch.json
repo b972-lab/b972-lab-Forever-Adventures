@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "forever_adventures:block/gate_winch"
+    },
+    "lit=true": {
+      "model": "forever_adventures:block/gate_winch_active"
+    }
+  }
+}

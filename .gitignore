@@ -1,0 +1,8 @@
+/.gradle/
+/build/
+/run/
+/runs/
+/dist/
+/.gradle-user/
+__pycache__/
+/.toolchain/

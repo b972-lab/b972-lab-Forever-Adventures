@@ -1,0 +1,55 @@
+[
+  {
+    "id": "forgotten_kingdom",
+    "title": "The Forgotten Kingdom",
+    "setting": "Thornmere, a timber village, a wooded ravine and a hilltop castle with a glass-vaulted throne hall",
+    "story": "A soldier and two survivors help the party secure the village and bring their cursed king home.",
+    "signature": [
+      "named_wardstones",
+      "ravine_bridge_winch",
+      "cursed_soldiers",
+      "rampart_archery",
+      "telegraphed_royal_shockwave",
+      "dawn_restoration"
+    ],
+    "targetMinutes": [
+      45,
+      60
+    ],
+    "estimatedMinutes": null
+  },
+  {
+    "id": "skyglass_observatory",
+    "title": "The Skyglass Observatory",
+    "setting": "Floating copper and quartz decks around an aurora observatory",
+    "story": "Repair a stranded observatory and use a living lens to reconnect with the valleys below.",
+    "signature": [
+      "timed_signal_routing",
+      "split_station_relay",
+      "open_sky_archipelago",
+      "cooperative_lens_alignment"
+    ],
+    "targetMinutes": [
+      45,
+      60
+    ],
+    "estimatedMinutes": null
+  },
+  {
+    "id": "tideglass_lockhouse",
+    "title": "The Tideglass Lockhouse",
+    "kind": "verification",
+    "setting": "Copper canal lock and freight quay",
+    "story": "Restore the lock so the night freight can get home.",
+    "signature": [
+      "overlapping_channel_toggles",
+      "freight_lock_opening",
+      "clockwork_lockkeeper"
+    ],
+    "targetMinutes": [
+      4,
+      8
+    ],
+    "estimatedMinutes": null
+  }
+]

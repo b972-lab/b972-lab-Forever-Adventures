@@ -1,0 +1,287 @@
+{
+  "actors": [
+    {
+      "id": "brindle",
+      "name": "Keeper Brindle",
+      "look": "tideglass_brindle",
+      "at": {
+        "x": 24,
+        "y": 2,
+        "z": 9
+      },
+      "companion": false,
+      "greeting": {
+        "speaker": "Keeper Brindle",
+        "text": "Follow the copper plates to the three valves.",
+        "voice": "brindle_greeting",
+        "ticks": 67
+      },
+      "lore": {
+        "speaker": "Keeper Brindle",
+        "text": "Each valve pushes two parts of the lock. Watch what changes beside the bridge.",
+        "voice": "brindle_lore",
+        "ticks": 122
+      }
+    },
+    {
+      "id": "nell",
+      "name": "Nell",
+      "look": "survivor",
+      "at": {
+        "x": 12,
+        "y": 2,
+        "z": 11
+      },
+      "companion": false,
+      "greeting": {
+        "speaker": "Nell",
+        "text": "Spare copper buys a warm roll. I also have torches if you brought an emerald.",
+        "voice": "nell_greeting",
+        "ticks": 107
+      },
+      "lore": {
+        "speaker": "Nell",
+        "text": "Brindle counts boats long after the shifts end. Let us give him one more boat to count.",
+        "voice": "nell_lore",
+        "ticks": 122
+      },
+      "shop": {
+        "firstObjective": 0,
+        "trades": [
+          {
+            "id": "rolls",
+            "cost": "minecraft:copper_ingot",
+            "price": 2,
+            "reward": "minecraft:bread",
+            "count": 3,
+            "stock": 2
+          },
+          {
+            "id": "torches",
+            "cost": "minecraft:emerald",
+            "price": 1,
+            "reward": "minecraft:torch",
+            "count": 4,
+            "stock": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "brindle_end",
+      "name": "Keeper Brindle",
+      "look": "tideglass_brindle",
+      "at": {
+        "x": 25,
+        "y": 2,
+        "z": 40
+      },
+      "companion": false,
+      "greeting": null,
+      "lore": null
+    }
+  ],
+  "goals": [
+    {
+      "id": "the_night_shift",
+      "title": "The Night Shift",
+      "kind": "talk",
+      "target": {
+        "x": 24,
+        "y": 2,
+        "z": 9
+      },
+      "checkpoint": {
+        "x": 24,
+        "y": 2,
+        "z": 5
+      },
+      "hint": "Speak to Brindle at the center of the quay.",
+      "actor": "brindle",
+      "outcome": {
+        "speaker": "Keeper Brindle",
+        "text": "There are four channels, left to right. Each valve flips two of them. We need only Intake and Overflow open.",
+        "voice": "the_night_shift_outcome",
+        "ticks": 181
+      }
+    },
+    {
+      "id": "balance_the_lock",
+      "title": "Balance the Lock",
+      "kind": "linked_circuit",
+      "target": {
+        "x": 24,
+        "y": 2,
+        "z": 20
+      },
+      "checkpoint": {
+        "x": 24,
+        "y": 2,
+        "z": 12
+      },
+      "hint": "Leave only Intake and Overflow open. West flips the first pair, middle flips the inner pair, and east flips the last pair.",
+      "switches": [
+        {
+          "x": 12,
+          "y": 2,
+          "z": 18
+        },
+        {
+          "x": 24,
+          "y": 2,
+          "z": 20
+        },
+        {
+          "x": 38,
+          "y": 2,
+          "z": 18
+        }
+      ],
+      "circuit": {
+        "desired": 9,
+        "effects": [
+          3,
+          6,
+          12
+        ],
+        "indicators": [
+          {
+            "label": "Intake",
+            "at": {
+              "x": 20,
+              "y": 3,
+              "z": 23
+            }
+          },
+          {
+            "label": "Gate",
+            "at": {
+              "x": 23,
+              "y": 3,
+              "z": 23
+            }
+          },
+          {
+            "label": "Return",
+            "at": {
+              "x": 26,
+              "y": 3,
+              "z": 23
+            }
+          },
+          {
+            "label": "Overflow",
+            "at": {
+              "x": 29,
+              "y": 3,
+              "z": 23
+            }
+          }
+        ]
+      },
+      "open": [
+        {
+          "from": {
+            "x": 20,
+            "y": 2,
+            "z": 28
+          },
+          "to": {
+            "x": 30,
+            "y": 5,
+            "z": 28
+          },
+          "block": "minecraft:air"
+        }
+      ],
+      "outcome": {
+        "speaker": "Keeper Brindle",
+        "text": "Intake open. Overflow open. The lock is balanced. Come down to the departure platform.",
+        "voice": "balance_the_lock_outcome",
+        "ticks": 157
+      },
+      "cutscene": {
+        "audienceRadius": 24,
+        "frames": [
+          {
+            "tick": 0,
+            "x": 24.5,
+            "y": 7.2,
+            "z": 17.5,
+            "yaw": 0,
+            "pitch": 18
+          },
+          {
+            "tick": 76,
+            "x": 26.5,
+            "y": 6.3,
+            "z": 24.5,
+            "yaw": 23,
+            "pitch": 19
+          }
+        ]
+      }
+    },
+    {
+      "id": "freight_home",
+      "title": "Freight Home",
+      "kind": "talk",
+      "target": {
+        "x": 25,
+        "y": 2,
+        "z": 40
+      },
+      "checkpoint": {
+        "x": 25,
+        "y": 2,
+        "z": 33
+      },
+      "hint": "Cross the reopened bridge and talk to Brindle.",
+      "actor": "brindle_end",
+      "outcome": {
+        "speaker": "Keeper Brindle",
+        "text": "The houses are lit along the bank. I can count another boat going home tonight. Thank you.",
+        "voice": "freight_home_outcome",
+        "ticks": 150
+      },
+      "decorate": [
+        {
+          "at": {
+            "x": 22,
+            "y": 2,
+            "z": 41
+          },
+          "block": "ochre_froglight"
+        },
+        {
+          "at": {
+            "x": 28,
+            "y": 2,
+            "z": 41
+          },
+          "block": "ochre_froglight"
+        }
+      ]
+    }
+  ],
+  "secrets": [
+    {
+      "id": "chalk_tally",
+      "at": {
+        "x": 42,
+        "y": 2,
+        "z": 13
+      },
+      "name": "One More Boat",
+      "clue": {
+        "speaker": "Nell",
+        "text": "That is Brindle’s old tally. For years he has marked a line by the door for every crew that got home.",
+        "voice": "chalk_tally",
+        "ticks": 132
+      }
+    }
+  ],
+  "trophy": "The Brass Tally",
+  "score": "lanterns_at_the_lock",
+  "scoreTicks": 960
+}

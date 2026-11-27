@@ -1,0 +1,5 @@
+{
+  "expectedObjectiveOrder": ["the_night_shift", "balance_the_lock", "freight_home"],
+  "minimumSecrets": 1,
+  "expectedTrophy": "The Brass Tally"
+}

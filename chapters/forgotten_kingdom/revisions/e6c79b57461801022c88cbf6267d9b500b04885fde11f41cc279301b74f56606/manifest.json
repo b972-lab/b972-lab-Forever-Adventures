@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "id": "forgotten_kingdom",
+  "title": "The Forgotten Kingdom",
+  "summary": "Sir Aldren calls you to a ruined kingdom. Aid its survivors, break the curse, and face the king in his fallen citadel.",
+  "requires": null,
+  "maxPlayers": 5,
+  "size": {
+    "x": 126,
+    "y": 48,
+    "z": 156
+  },
+  "start": {
+    "x": 63,
+    "y": 2,
+    "z": 8
+  },
+  "inventory": "keep",
+  "portal": {
+    "npc": "Sir Aldren",
+    "look": "knight",
+    "invitation": "The road to Thornmere is open. Find me beyond the glass, where the old banners still stand.",
+    "particle": "minecraft:reverse_portal",
+    "sound": "minecraft:block.amethyst_block.chime",
+    "seconds": 135,
+    "voice": {
+      "speaker": "Sir Aldren",
+      "text": "The road to Thornmere is open. Find me beyond the glass, where the old banners still stand.",
+      "voice": "portal",
+      "ticks": 136
+    }
+  }
+}

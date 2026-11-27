@@ -1,0 +1,438 @@
+{
+  "actors": [
+    {
+      "id": "iona",
+      "name": "Iona",
+      "look": "astronomer",
+      "at": {
+        "x": 63,
+        "y": 2,
+        "z": 13
+      },
+      "companion": false,
+      "greeting": {
+        "speaker": "Iona",
+        "text": "We are at the arrival deck. The far bridge is sealed by blue glass.",
+        "voice": "iona_greeting",
+        "ticks": 91
+      },
+      "lore": {
+        "speaker": "Iona",
+        "text": "The little islands are fragments of a lens the size of a mountain. Treat every edge as a real drop.",
+        "voice": "iona_lore",
+        "ticks": 126
+      }
+    },
+    {
+      "id": "sable",
+      "name": "Keeper Sable",
+      "look": "keeper",
+      "at": {
+        "x": 64,
+        "y": 2,
+        "z": 38
+      },
+      "companion": false,
+      "greeting": {
+        "speaker": "Keeper Sable",
+        "text": "Each relay has its own color. Take a look before you charge the first.",
+        "voice": "sable_greeting",
+        "ticks": 108
+      },
+      "lore": {
+        "speaker": "Keeper Sable",
+        "text": "I stayed here because the villages can find their way by our light. Somebody must answer them.",
+        "voice": "sable_lore",
+        "ticks": 147
+      }
+    },
+    {
+      "id": "lens",
+      "name": "The Lens",
+      "look": "astronomer",
+      "at": {
+        "x": 65,
+        "y": 2,
+        "z": 116
+      },
+      "companion": false,
+      "greeting": {
+        "speaker": "The Lens",
+        "text": "Signal received. The valley can see us again.",
+        "voice": "lens_greeting",
+        "ticks": 85
+      },
+      "lore": null
+    }
+  ],
+  "goals": [
+    {
+      "id": "the_missing_dawn",
+      "title": "The Missing Dawn",
+      "kind": "talk",
+      "target": {
+        "x": 63,
+        "y": 2,
+        "z": 13
+      },
+      "checkpoint": {
+        "x": 63,
+        "y": 2,
+        "z": 7
+      },
+      "hint": "Right-click Iona on the arrival deck.",
+      "actor": "iona",
+      "outcome": {
+        "speaker": "Iona",
+        "text": "Lapis records the night. Amethyst stores the first light. Touch them in that order and we can lower the glass.",
+        "voice": "the_missing_dawn_outcome",
+        "ticks": 153
+      }
+    },
+    {
+      "id": "night_into_light",
+      "title": "Night into Light",
+      "kind": "sequence",
+      "target": {
+        "x": 63,
+        "y": 2,
+        "z": 17
+      },
+      "checkpoint": {
+        "x": 63,
+        "y": 2,
+        "z": 14
+      },
+      "hint": "Touch the lapis at the west of the deck, then the amethyst to the east.",
+      "switches": [
+        {
+          "x": 50,
+          "y": 2,
+          "z": 16
+        },
+        {
+          "x": 76,
+          "y": 2,
+          "z": 17
+        }
+      ],
+      "open": [
+        {
+          "from": {
+            "x": 60,
+            "y": 2,
+            "z": 27
+          },
+          "to": {
+            "x": 66,
+            "y": 5,
+            "z": 27
+          },
+          "block": "minecraft:air"
+        }
+      ]
+    },
+    {
+      "id": "the_keeper_s_message",
+      "title": "The Keeper’s Message",
+      "kind": "talk",
+      "target": {
+        "x": 64,
+        "y": 2,
+        "z": 38
+      },
+      "checkpoint": {
+        "x": 63,
+        "y": 2,
+        "z": 34
+      },
+      "hint": "Cross the quartz bridge and speak to Keeper Sable.",
+      "actor": "sable",
+      "outcome": {
+        "speaker": "Keeper Sable",
+        "text": "The three relays must share one charge. Find copper, gold, and emerald. If there are several of you, take one station each.",
+        "voice": "the_keeper_s_message_outcome",
+        "ticks": 202
+      }
+    },
+    {
+      "id": "carry_the_signal",
+      "title": "Carry the Signal",
+      "kind": "relay",
+      "target": {
+        "x": 63,
+        "y": 2,
+        "z": 49
+      },
+      "checkpoint": {
+        "x": 63,
+        "y": 2,
+        "z": 40
+      },
+      "hint": "Activate copper west, gold south and emerald east before the charge runs out. Plan your route before the first click.",
+      "switches": [
+        {
+          "x": 30,
+          "y": 2,
+          "z": 42
+        },
+        {
+          "x": 63,
+          "y": 2,
+          "z": 53
+        },
+        {
+          "x": 94,
+          "y": 2,
+          "z": 42
+        }
+      ],
+      "seconds": 42,
+      "open": [
+        {
+          "from": {
+            "x": 60,
+            "y": 2,
+            "z": 62
+          },
+          "to": {
+            "x": 66,
+            "y": 5,
+            "z": 62
+          },
+          "block": "minecraft:air"
+        }
+      ],
+      "outcome": {
+        "speaker": "Keeper Sable",
+        "text": "The bridge is safe. The next platform lets the lens cool down before you merge the two colors.",
+        "voice": "carry_the_signal_outcome",
+        "ticks": 140
+      }
+    },
+    {
+      "id": "the_drift_deck",
+      "title": "The Drift Deck",
+      "kind": "reach",
+      "target": {
+        "x": 63,
+        "y": 2,
+        "z": 71
+      },
+      "checkpoint": {
+        "x": 63,
+        "y": 2,
+        "z": 55
+      },
+      "hint": "Cross the lit bridge to the smaller prismarine deck."
+    },
+    {
+      "id": "stabilize_the_lens",
+      "title": "Stabilize the Lens",
+      "kind": "sustain",
+      "target": {
+        "x": 63,
+        "y": 2,
+        "z": 75
+      },
+      "checkpoint": {
+        "x": 63,
+        "y": 2,
+        "z": 70
+      },
+      "hint": "Keep one player in the center of the deck for eighteen seconds.",
+      "seconds": 18,
+      "outcome": {
+        "speaker": "Iona",
+        "text": "Amethyst will start the cooling loop. The white lamp finishes it. There is time to reach both, even alone.",
+        "voice": "stabilize_the_lens_outcome",
+        "ticks": 155
+      }
+    },
+    {
+      "id": "hold_the_prism_channel",
+      "title": "Hold the Prism Channel",
+      "kind": "relay",
+      "target": {
+        "x": 63,
+        "y": 2,
+        "z": 75
+      },
+      "checkpoint": {
+        "x": 63,
+        "y": 2,
+        "z": 71
+      },
+      "hint": "Charge the amethyst and the white lamp in one pulse.",
+      "switches": [
+        {
+          "x": 52,
+          "y": 2,
+          "z": 75
+        },
+        {
+          "x": 74,
+          "y": 2,
+          "z": 75
+        }
+      ],
+      "seconds": 16,
+      "open": [
+        {
+          "from": {
+            "x": 60,
+            "y": 2,
+            "z": 89
+          },
+          "to": {
+            "x": 66,
+            "y": 5,
+            "z": 89
+          },
+          "block": "minecraft:air"
+        }
+      ]
+    },
+    {
+      "id": "color_at_the_dome",
+      "title": "Color at the Dome",
+      "kind": "attune",
+      "target": {
+        "x": 63,
+        "y": 2,
+        "z": 101
+      },
+      "checkpoint": {
+        "x": 63,
+        "y": 2,
+        "z": 95
+      },
+      "hint": "Activate the amethyst in the west wing and the lapis in the east wing.",
+      "switches": [
+        {
+          "x": 39,
+          "y": 2,
+          "z": 101
+        },
+        {
+          "x": 86,
+          "y": 2,
+          "z": 101
+        }
+      ],
+      "open": [
+        {
+          "from": {
+            "x": 60,
+            "y": 2,
+            "z": 106
+          },
+          "to": {
+            "x": 66,
+            "y": 5,
+            "z": 106
+          },
+          "block": "minecraft:air"
+        }
+      ],
+      "outcome": {
+        "speaker": "Iona",
+        "text": "The valley is watching. Find emerald beside the lens and white at the far end of the dome.",
+        "voice": "color_at_the_dome_outcome",
+        "ticks": 125
+      }
+    },
+    {
+      "id": "send_the_dawn_home",
+      "title": "Send the Dawn Home",
+      "kind": "sequence",
+      "target": {
+        "x": 63,
+        "y": 2,
+        "z": 111
+      },
+      "checkpoint": {
+        "x": 63,
+        "y": 2,
+        "z": 107
+      },
+      "hint": "Right-click the emerald, then the white lamp at the back of the dome.",
+      "switches": [
+        {
+          "x": 63,
+          "y": 2,
+          "z": 109
+        },
+        {
+          "x": 63,
+          "y": 2,
+          "z": 116
+        }
+      ],
+      "outcome": {
+        "speaker": "The Lens",
+        "text": "Carrier wave locked. Lights are coming on in the valley. I can see them one by one.",
+        "voice": "send_the_dawn_home_outcome",
+        "ticks": 141
+      }
+    },
+    {
+      "id": "an_answer_from_below",
+      "title": "An Answer from Below",
+      "kind": "talk",
+      "target": {
+        "x": 65,
+        "y": 2,
+        "z": 116
+      },
+      "checkpoint": {
+        "x": 63,
+        "y": 2,
+        "z": 113
+      },
+      "hint": "Speak with the embodied Lens next to the white lamp.",
+      "actor": "lens",
+      "outcome": {
+        "speaker": "The Lens",
+        "text": "They answered. The villages rang their bells as the first light reached them. I will keep this watch as long as they need me.",
+        "voice": "an_answer_from_below_outcome",
+        "ticks": 182
+      }
+    }
+  ],
+  "secrets": [
+    {
+      "id": "first_signal",
+      "at": {
+        "x": 23,
+        "y": 2,
+        "z": 51
+      },
+      "name": "The First Signal",
+      "clue": {
+        "speaker": "Keeper Sable",
+        "text": "Our first signal was a question. Is anyone down there? Every valley answered before dawn.",
+        "voice": "first_signal",
+        "ticks": 145
+      }
+    },
+    {
+      "id": "drift_seed",
+      "at": {
+        "x": 92,
+        "y": 2,
+        "z": 81
+      },
+      "name": "A Seed from Below",
+      "clue": {
+        "speaker": "Iona",
+        "text": "I carried this seed from home. The little flowers in its shell grow toward the valley instead of the sun.",
+        "voice": "drift_seed",
+        "ticks": 137
+      }
+    }
+  ],
+  "trophy": "The Skyglass Prism",
+  "score": "a_signal_home",
+  "scoreTicks": 960
+}

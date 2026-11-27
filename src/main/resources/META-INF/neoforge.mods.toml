@@ -1,0 +1,20 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+[[mods]]
+modId="forever_adventures"
+version="1.0.0"
+displayName="Forever Adventures"
+description="Books, portals, and instanced adventures."
+[[dependencies.forever_adventures]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.267,21.2)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.forever_adventures]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
+ordering="NONE"
+side="BOTH"

@@ -1,0 +1,1211 @@
+[
+  {
+    "from": {
+      "x": 5,
+      "y": 11,
+      "z": 3
+    },
+    "to": {
+      "x": 45,
+      "y": 11,
+      "z": 44
+    },
+    "block": "minecraft:deepslate_tiles"
+  },
+  {
+    "from": {
+      "x": 5,
+      "y": 10,
+      "z": 7
+    },
+    "to": {
+      "x": 45,
+      "y": 10,
+      "z": 7
+    },
+    "block": "minecraft:polished_deepslate"
+  },
+  {
+    "from": {
+      "x": 10,
+      "y": 9,
+      "z": 7
+    },
+    "to": {
+      "x": 10,
+      "y": 9,
+      "z": 7
+    },
+    "block": "minecraft:lantern[hanging=true]"
+  },
+  {
+    "from": {
+      "x": 25,
+      "y": 9,
+      "z": 7
+    },
+    "to": {
+      "x": 25,
+      "y": 9,
+      "z": 7
+    },
+    "block": "minecraft:lantern[hanging=true]"
+  },
+  {
+    "from": {
+      "x": 40,
+      "y": 9,
+      "z": 7
+    },
+    "to": {
+      "x": 40,
+      "y": 9,
+      "z": 7
+    },
+    "block": "minecraft:lantern[hanging=true]"
+  },
+  {
+    "from": {
+      "x": 5,
+      "y": 10,
+      "z": 18
+    },
+    "to": {
+      "x": 45,
+      "y": 10,
+      "z": 18
+    },
+    "block": "minecraft:polished_deepslate"
+  },
+  {
+    "from": {
+      "x": 10,
+      "y": 9,
+      "z": 18
+    },
+    "to": {
+      "x": 10,
+      "y": 9,
+      "z": 18
+    },
+    "block": "minecraft:lantern[hanging=true]"
+  },
+  {
+    "from": {
+      "x": 25,
+      "y": 9,
+      "z": 18
+    },
+    "to": {
+      "x": 25,
+      "y": 9,
+      "z": 18
+    },
+    "block": "minecraft:lantern[hanging=true]"
+  },
+  {
+    "from": {
+      "x": 40,
+      "y": 9,
+      "z": 18
+    },
+    "to": {
+      "x": 40,
+      "y": 9,
+      "z": 18
+    },
+    "block": "minecraft:lantern[hanging=true]"
+  },
+  {
+    "from": {
+      "x": 5,
+      "y": 10,
+      "z": 28
+    },
+    "to": {
+      "x": 45,
+      "y": 10,
+      "z": 28
+    },
+    "block": "minecraft:polished_deepslate"
+  },
+  {
+    "from": {
+      "x": 10,
+      "y": 9,
+      "z": 28
+    },
+    "to": {
+      "x": 10,
+      "y": 9,
+      "z": 28
+    },
+    "block": "minecraft:lantern[hanging=true]"
+  },
+  {
+    "from": {
+      "x": 25,
+      "y": 9,
+      "z": 28
+    },
+    "to": {
+      "x": 25,
+      "y": 9,
+      "z": 28
+    },
+    "block": "minecraft:lantern[hanging=true]"
+  },
+  {
+    "from": {
+      "x": 40,
+      "y": 9,
+      "z": 28
+    },
+    "to": {
+      "x": 40,
+      "y": 9,
+      "z": 28
+    },
+    "block": "minecraft:lantern[hanging=true]"
+  },
+  {
+    "from": {
+      "x": 5,
+      "y": 10,
+      "z": 38
+    },
+    "to": {
+      "x": 45,
+      "y": 10,
+      "z": 38
+    },
+    "block": "minecraft:polished_deepslate"
+  },
+  {
+    "from": {
+      "x": 10,
+      "y": 9,
+      "z": 38
+    },
+    "to": {
+      "x": 10,
+      "y": 9,
+      "z": 38
+    },
+    "block": "minecraft:lantern[hanging=true]"
+  },
+  {
+    "from": {
+      "x": 25,
+      "y": 9,
+      "z": 38
+    },
+    "to": {
+      "x": 25,
+      "y": 9,
+      "z": 38
+    },
+    "block": "minecraft:lantern[hanging=true]"
+  },
+  {
+    "from": {
+      "x": 40,
+      "y": 9,
+      "z": 38
+    },
+    "to": {
+      "x": 40,
+      "y": 9,
+      "z": 38
+    },
+    "block": "minecraft:lantern[hanging=true]"
+  },
+  {
+    "from": {
+      "x": 3,
+      "y": 0,
+      "z": 2
+    },
+    "to": {
+      "x": 47,
+      "y": 0,
+      "z": 45
+    },
+    "block": "minecraft:deepslate_tiles"
+  },
+  {
+    "from": {
+      "x": 3,
+      "y": 1,
+      "z": 2
+    },
+    "to": {
+      "x": 47,
+      "y": 1,
+      "z": 45
+    },
+    "block": "minecraft:dark_oak_planks"
+  },
+  {
+    "from": {
+      "x": 3,
+      "y": 2,
+      "z": 2
+    },
+    "to": {
+      "x": 3,
+      "y": 5,
+      "z": 45
+    },
+    "block": "minecraft:deepslate_bricks"
+  },
+  {
+    "from": {
+      "x": 3,
+      "y": 5,
+      "z": 4
+    },
+    "to": {
+      "x": 3,
+      "y": 7,
+      "z": 4
+    },
+    "block": "minecraft:polished_blackstone_bricks"
+  },
+  {
+    "from": {
+      "x": 3,
+      "y": 8,
+      "z": 4
+    },
+    "to": {
+      "x": 3,
+      "y": 8,
+      "z": 4
+    },
+    "block": "minecraft:lantern"
+  },
+  {
+    "from": {
+      "x": 3,
+      "y": 5,
+      "z": 10
+    },
+    "to": {
+      "x": 3,
+      "y": 7,
+      "z": 10
+    },
+    "block": "minecraft:polished_blackstone_bricks"
+  },
+  {
+    "from": {
+      "x": 3,
+      "y": 8,
+      "z": 10
+    },
+    "to": {
+      "x": 3,
+      "y": 8,
+      "z": 10
+    },
+    "block": "minecraft:lantern"
+  },
+  {
+    "from": {
+      "x": 3,
+      "y": 5,
+      "z": 16
+    },
+    "to": {
+      "x": 3,
+      "y": 7,
+      "z": 16
+    },
+    "block": "minecraft:polished_blackstone_bricks"
+  },
+  {
+    "from": {
+      "x": 3,
+      "y": 8,
+      "z": 16
+    },
+    "to": {
+      "x": 3,
+      "y": 8,
+      "z": 16
+    },
+    "block": "minecraft:lantern"
+  },
+  {
+    "from": {
+      "x": 3,
+      "y": 5,
+      "z": 22
+    },
+    "to": {
+      "x": 3,
+      "y": 7,
+      "z": 22
+    },
+    "block": "minecraft:polished_blackstone_bricks"
+  },
+  {
+    "from": {
+      "x": 3,
+      "y": 8,
+      "z": 22
+    },
+    "to": {
+      "x": 3,
+      "y": 8,
+      "z": 22
+    },
+    "block": "minecraft:lantern"
+  },
+  {
+    "from": {
+      "x": 3,
+      "y": 5,
+      "z": 28
+    },
+    "to": {
+      "x": 3,
+      "y": 7,
+      "z": 28
+    },
+    "block": "minecraft:polished_blackstone_bricks"
+  },
+  {
+    "from": {
+      "x": 3,
+      "y": 8,
+      "z": 28
+    },
+    "to": {
+      "x": 3,
+      "y": 8,
+      "z": 28
+    },
+    "block": "minecraft:lantern"
+  },
+  {
+    "from": {
+      "x": 3,
+      "y": 5,
+      "z": 34
+    },
+    "to": {
+      "x": 3,
+      "y": 7,
+      "z": 34
+    },
+    "block": "minecraft:polished_blackstone_bricks"
+  },
+  {
+    "from": {
+      "x": 3,
+      "y": 8,
+      "z": 34
+    },
+    "to": {
+      "x": 3,
+      "y": 8,
+      "z": 34
+    },
+    "block": "minecraft:lantern"
+  },
+  {
+    "from": {
+      "x": 3,
+      "y": 5,
+      "z": 40
+    },
+    "to": {
+      "x": 3,
+      "y": 7,
+      "z": 40
+    },
+    "block": "minecraft:polished_blackstone_bricks"
+  },
+  {
+    "from": {
+      "x": 3,
+      "y": 8,
+      "z": 40
+    },
+    "to": {
+      "x": 3,
+      "y": 8,
+      "z": 40
+    },
+    "block": "minecraft:lantern"
+  },
+  {
+    "from": {
+      "x": 47,
+      "y": 2,
+      "z": 2
+    },
+    "to": {
+      "x": 47,
+      "y": 5,
+      "z": 45
+    },
+    "block": "minecraft:deepslate_bricks"
+  },
+  {
+    "from": {
+      "x": 47,
+      "y": 5,
+      "z": 4
+    },
+    "to": {
+      "x": 47,
+      "y": 7,
+      "z": 4
+    },
+    "block": "minecraft:polished_blackstone_bricks"
+  },
+  {
+    "from": {
+      "x": 47,
+      "y": 8,
+      "z": 4
+    },
+    "to": {
+      "x": 47,
+      "y": 8,
+      "z": 4
+    },
+    "block": "minecraft:lantern"
+  },
+  {
+    "from": {
+      "x": 47,
+      "y": 5,
+      "z": 10
+    },
+    "to": {
+      "x": 47,
+      "y": 7,
+      "z": 10
+    },
+    "block": "minecraft:polished_blackstone_bricks"
+  },
+  {
+    "from": {
+      "x": 47,
+      "y": 8,
+      "z": 10
+    },
+    "to": {
+      "x": 47,
+      "y": 8,
+      "z": 10
+    },
+    "block": "minecraft:lantern"
+  },
+  {
+    "from": {
+      "x": 47,
+      "y": 5,
+      "z": 16
+    },
+    "to": {
+      "x": 47,
+      "y": 7,
+      "z": 16
+    },
+    "block": "minecraft:polished_blackstone_bricks"
+  },
+  {
+    "from": {
+      "x": 47,
+      "y": 8,
+      "z": 16
+    },
+    "to": {
+      "x": 47,
+      "y": 8,
+      "z": 16
+    },
+    "block": "minecraft:lantern"
+  },
+  {
+    "from": {
+      "x": 47,
+      "y": 5,
+      "z": 22
+    },
+    "to": {
+      "x": 47,
+      "y": 7,
+      "z": 22
+    },
+    "block": "minecraft:polished_blackstone_bricks"
+  },
+  {
+    "from": {
+      "x": 47,
+      "y": 8,
+      "z": 22
+    },
+    "to": {
+      "x": 47,
+      "y": 8,
+      "z": 22
+    },
+    "block": "minecraft:lantern"
+  },
+  {
+    "from": {
+      "x": 47,
+      "y": 5,
+      "z": 28
+    },
+    "to": {
+      "x": 47,
+      "y": 7,
+      "z": 28
+    },
+    "block": "minecraft:polished_blackstone_bricks"
+  },
+  {
+    "from": {
+      "x": 47,
+      "y": 8,
+      "z": 28
+    },
+    "to": {
+      "x": 47,
+      "y": 8,
+      "z": 28
+    },
+    "block": "minecraft:lantern"
+  },
+  {
+    "from": {
+      "x": 47,
+      "y": 5,
+      "z": 34
+    },
+    "to": {
+      "x": 47,
+      "y": 7,
+      "z": 34
+    },
+    "block": "minecraft:polished_blackstone_bricks"
+  },
+  {
+    "from": {
+      "x": 47,
+      "y": 8,
+      "z": 34
+    },
+    "to": {
+      "x": 47,
+      "y": 8,
+      "z": 34
+    },
+    "block": "minecraft:lantern"
+  },
+  {
+    "from": {
+      "x": 47,
+      "y": 5,
+      "z": 40
+    },
+    "to": {
+      "x": 47,
+      "y": 7,
+      "z": 40
+    },
+    "block": "minecraft:polished_blackstone_bricks"
+  },
+  {
+    "from": {
+      "x": 47,
+      "y": 8,
+      "z": 40
+    },
+    "to": {
+      "x": 47,
+      "y": 8,
+      "z": 40
+    },
+    "block": "minecraft:lantern"
+  },
+  {
+    "from": {
+      "x": 5,
+      "y": 1,
+      "z": 26
+    },
+    "to": {
+      "x": 45,
+      "y": 1,
+      "z": 31
+    },
+    "block": "minecraft:blue_stained_glass"
+  },
+  {
+    "from": {
+      "x": 20,
+      "y": 1,
+      "z": 26
+    },
+    "to": {
+      "x": 30,
+      "y": 1,
+      "z": 31
+    },
+    "block": "minecraft:waxed_cut_copper"
+  },
+  {
+    "from": {
+      "x": 5,
+      "y": 2,
+      "z": 28
+    },
+    "to": {
+      "x": 19,
+      "y": 5,
+      "z": 28
+    },
+    "block": "minecraft:deepslate_bricks"
+  },
+  {
+    "from": {
+      "x": 31,
+      "y": 2,
+      "z": 28
+    },
+    "to": {
+      "x": 45,
+      "y": 5,
+      "z": 28
+    },
+    "block": "minecraft:deepslate_bricks"
+  },
+  {
+    "from": {
+      "x": 20,
+      "y": 2,
+      "z": 28
+    },
+    "to": {
+      "x": 30,
+      "y": 5,
+      "z": 28
+    },
+    "block": "minecraft:oxidized_copper"
+  },
+  {
+    "from": {
+      "x": 19,
+      "y": 2,
+      "z": 28
+    },
+    "to": {
+      "x": 19,
+      "y": 9,
+      "z": 28
+    },
+    "block": "minecraft:waxed_exposed_cut_copper"
+  },
+  {
+    "from": {
+      "x": 19,
+      "y": 10,
+      "z": 28
+    },
+    "to": {
+      "x": 19,
+      "y": 10,
+      "z": 28
+    },
+    "block": "minecraft:sea_lantern"
+  },
+  {
+    "from": {
+      "x": 31,
+      "y": 2,
+      "z": 28
+    },
+    "to": {
+      "x": 31,
+      "y": 9,
+      "z": 28
+    },
+    "block": "minecraft:waxed_exposed_cut_copper"
+  },
+  {
+    "from": {
+      "x": 31,
+      "y": 10,
+      "z": 28
+    },
+    "to": {
+      "x": 31,
+      "y": 10,
+      "z": 28
+    },
+    "block": "minecraft:sea_lantern"
+  },
+  {
+    "from": {
+      "x": 19,
+      "y": 8,
+      "z": 28
+    },
+    "to": {
+      "x": 31,
+      "y": 8,
+      "z": 28
+    },
+    "block": "minecraft:waxed_cut_copper"
+  },
+  {
+    "from": {
+      "x": 12,
+      "y": 1,
+      "z": 18
+    },
+    "to": {
+      "x": 12,
+      "y": 1,
+      "z": 18
+    },
+    "block": "minecraft:polished_deepslate"
+  },
+  {
+    "from": {
+      "x": 12,
+      "y": 2,
+      "z": 18
+    },
+    "to": {
+      "x": 12,
+      "y": 2,
+      "z": 18
+    },
+    "block": "minecraft:waxed_cut_copper"
+  },
+  {
+    "from": {
+      "x": 12,
+      "y": 1,
+      "z": 17
+    },
+    "to": {
+      "x": 12,
+      "y": 1,
+      "z": 17
+    },
+    "block": "minecraft:chiseled_copper"
+  },
+  {
+    "from": {
+      "x": 24,
+      "y": 1,
+      "z": 20
+    },
+    "to": {
+      "x": 24,
+      "y": 1,
+      "z": 20
+    },
+    "block": "minecraft:polished_deepslate"
+  },
+  {
+    "from": {
+      "x": 24,
+      "y": 2,
+      "z": 20
+    },
+    "to": {
+      "x": 24,
+      "y": 2,
+      "z": 20
+    },
+    "block": "minecraft:waxed_cut_copper"
+  },
+  {
+    "from": {
+      "x": 24,
+      "y": 1,
+      "z": 19
+    },
+    "to": {
+      "x": 24,
+      "y": 1,
+      "z": 19
+    },
+    "block": "minecraft:chiseled_copper"
+  },
+  {
+    "from": {
+      "x": 38,
+      "y": 1,
+      "z": 18
+    },
+    "to": {
+      "x": 38,
+      "y": 1,
+      "z": 18
+    },
+    "block": "minecraft:polished_deepslate"
+  },
+  {
+    "from": {
+      "x": 38,
+      "y": 2,
+      "z": 18
+    },
+    "to": {
+      "x": 38,
+      "y": 2,
+      "z": 18
+    },
+    "block": "minecraft:waxed_cut_copper"
+  },
+  {
+    "from": {
+      "x": 38,
+      "y": 1,
+      "z": 17
+    },
+    "to": {
+      "x": 38,
+      "y": 1,
+      "z": 17
+    },
+    "block": "minecraft:chiseled_copper"
+  },
+  {
+    "from": {
+      "x": 20,
+      "y": 2,
+      "z": 23
+    },
+    "to": {
+      "x": 20,
+      "y": 3,
+      "z": 23
+    },
+    "block": "minecraft:dark_prismarine"
+  },
+  {
+    "from": {
+      "x": 23,
+      "y": 2,
+      "z": 23
+    },
+    "to": {
+      "x": 23,
+      "y": 3,
+      "z": 23
+    },
+    "block": "minecraft:dark_prismarine"
+  },
+  {
+    "from": {
+      "x": 26,
+      "y": 2,
+      "z": 23
+    },
+    "to": {
+      "x": 26,
+      "y": 3,
+      "z": 23
+    },
+    "block": "minecraft:dark_prismarine"
+  },
+  {
+    "from": {
+      "x": 29,
+      "y": 2,
+      "z": 23
+    },
+    "to": {
+      "x": 29,
+      "y": 3,
+      "z": 23
+    },
+    "block": "minecraft:dark_prismarine"
+  },
+  {
+    "from": {
+      "x": 7,
+      "y": 1,
+      "z": 6
+    },
+    "to": {
+      "x": 16,
+      "y": 1,
+      "z": 13
+    },
+    "block": "minecraft:spruce_planks"
+  },
+  {
+    "from": {
+      "x": 7,
+      "y": 2,
+      "z": 6
+    },
+    "to": {
+      "x": 7,
+      "y": 5,
+      "z": 6
+    },
+    "block": "minecraft:spruce_log"
+  },
+  {
+    "from": {
+      "x": 7,
+      "y": 2,
+      "z": 13
+    },
+    "to": {
+      "x": 7,
+      "y": 5,
+      "z": 13
+    },
+    "block": "minecraft:spruce_log"
+  },
+  {
+    "from": {
+      "x": 16,
+      "y": 2,
+      "z": 6
+    },
+    "to": {
+      "x": 16,
+      "y": 5,
+      "z": 6
+    },
+    "block": "minecraft:spruce_log"
+  },
+  {
+    "from": {
+      "x": 16,
+      "y": 2,
+      "z": 13
+    },
+    "to": {
+      "x": 16,
+      "y": 5,
+      "z": 13
+    },
+    "block": "minecraft:spruce_log"
+  },
+  {
+    "from": {
+      "x": 6,
+      "y": 6,
+      "z": 5
+    },
+    "to": {
+      "x": 17,
+      "y": 6,
+      "z": 14
+    },
+    "block": "minecraft:oxidized_cut_copper"
+  },
+  {
+    "from": {
+      "x": 5,
+      "y": 2,
+      "z": 7
+    },
+    "to": {
+      "x": 5,
+      "y": 5,
+      "z": 13
+    },
+    "block": "minecraft:spruce_planks"
+  },
+  {
+    "from": {
+      "x": 9,
+      "y": 2,
+      "z": 8
+    },
+    "to": {
+      "x": 12,
+      "y": 2,
+      "z": 8
+    },
+    "block": "minecraft:polished_deepslate"
+  },
+  {
+    "from": {
+      "x": 7,
+      "y": 2,
+      "z": 33
+    },
+    "to": {
+      "x": 9,
+      "y": 3,
+      "z": 41
+    },
+    "block": "minecraft:stripped_spruce_log"
+  },
+  {
+    "from": {
+      "x": 8,
+      "y": 3,
+      "z": 37
+    },
+    "to": {
+      "x": 8,
+      "y": 9,
+      "z": 37
+    },
+    "block": "minecraft:spruce_log"
+  },
+  {
+    "from": {
+      "x": 8,
+      "y": 6,
+      "z": 34
+    },
+    "to": {
+      "x": 8,
+      "y": 9,
+      "z": 40
+    },
+    "block": "minecraft:light_gray_wool"
+  },
+  {
+    "from": {
+      "x": 43,
+      "y": 2,
+      "z": 33
+    },
+    "to": {
+      "x": 45,
+      "y": 3,
+      "z": 41
+    },
+    "block": "minecraft:stripped_spruce_log"
+  },
+  {
+    "from": {
+      "x": 44,
+      "y": 3,
+      "z": 37
+    },
+    "to": {
+      "x": 44,
+      "y": 9,
+      "z": 37
+    },
+    "block": "minecraft:spruce_log"
+  },
+  {
+    "from": {
+      "x": 44,
+      "y": 6,
+      "z": 34
+    },
+    "to": {
+      "x": 44,
+      "y": 9,
+      "z": 40
+    },
+    "block": "minecraft:light_gray_wool"
+  },
+  {
+    "from": {
+      "x": 42,
+      "y": 1,
+      "z": 13
+    },
+    "to": {
+      "x": 42,
+      "y": 1,
+      "z": 13
+    },
+    "block": "minecraft:polished_deepslate"
+  },
+  {
+    "from": {
+      "x": 42,
+      "y": 2,
+      "z": 13
+    },
+    "to": {
+      "x": 42,
+      "y": 2,
+      "z": 13
+    },
+    "block": "minecraft:amethyst_block"
+  },
+  {
+    "from": {
+      "x": 22,
+      "y": 1,
+      "z": 36
+    },
+    "to": {
+      "x": 28,
+      "y": 1,
+      "z": 42
+    },
+    "block": "minecraft:chiseled_quartz_block"
+  },
+  {
+    "from": {
+      "x": 22,
+      "y": 1,
+      "z": 41
+    },
+    "to": {
+      "x": 22,
+      "y": 1,
+      "z": 41
+    },
+    "block": "minecraft:waxed_cut_copper"
+  },
+  {
+    "from": {
+      "x": 22,
+      "y": 2,
+      "z": 41
+    },
+    "to": {
+      "x": 22,
+      "y": 2,
+      "z": 41
+    },
+    "block": "minecraft:dark_prismarine"
+  },
+  {
+    "from": {
+      "x": 28,
+      "y": 1,
+      "z": 41
+    },
+    "to": {
+      "x": 28,
+      "y": 1,
+      "z": 41
+    },
+    "block": "minecraft:waxed_cut_copper"
+  },
+  {
+    "from": {
+      "x": 28,
+      "y": 2,
+      "z": 41
+    },
+    "to": {
+      "x": 28,
+      "y": 2,
+      "z": 41
+    },
+    "block": "minecraft:dark_prismarine"
+  }
+]

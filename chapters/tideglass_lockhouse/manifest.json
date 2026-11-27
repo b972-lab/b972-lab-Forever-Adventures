@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "id": "tideglass_lockhouse",
+  "title": "The Tideglass Lockhouse",
+  "summary": "Restore a storm-stranded canal lock. Trace linked valves, guide a cargo crew home, and meet the keeper who never left.",
+  "requires": null,
+  "maxPlayers": 5,
+  "size": {
+    "x": 51,
+    "y": 30,
+    "z": 48
+  },
+  "start": {
+    "x": 24,
+    "y": 2,
+    "z": 5
+  },
+  "inventory": "keep",
+  "portal": {
+    "npc": "Keeper Brindle",
+    "look": "tideglass_brindle",
+    "invitation": "The lanterns went out during the storm. If you can help me open the lock, the night freight can get home.",
+    "particle": "minecraft:bubble_pop",
+    "sound": "minecraft:block.copper.step",
+    "seconds": 135,
+    "voice": {
+      "speaker": "Keeper Brindle",
+      "text": "The lanterns went out during the storm. If you can help me open the lock, the night freight can get home.",
+      "voice": "portal",
+      "ticks": 162
+    }
+  }
+}
