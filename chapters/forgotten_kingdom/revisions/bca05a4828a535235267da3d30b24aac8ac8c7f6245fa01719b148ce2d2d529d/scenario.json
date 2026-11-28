@@ -1,0 +1,1997 @@
+{
+  "actors": [
+    {
+      "id": "aldren",
+      "name": "Sir Aldren",
+      "look": "river_march_aldren",
+      "at": {
+        "x": 208,
+        "y": 11,
+        "z": 254
+      },
+      "companion": false,
+      "greeting": {
+        "speaker": "Sir Aldren",
+        "text": "Follow the lanterns downhill. Mara is waiting at the inn.",
+        "voice": "kingdom3_aldren_greeting",
+        "ticks": 91
+      },
+      "lore": null
+    },
+    {
+      "id": "mara",
+      "name": "Mara",
+      "look": "river_march_mara",
+      "at": {
+        "x": 171,
+        "y": 10,
+        "z": 232
+      },
+      "companion": false,
+      "greeting": {
+        "speaker": "Mara",
+        "text": "It's warm inside if you need a moment.",
+        "voice": "kingdom3_mara_greeting",
+        "ticks": 47
+      },
+      "lore": null
+    },
+    {
+      "id": "ferryman",
+      "name": "The Ferryman",
+      "look": "river_march_boater",
+      "at": {
+        "x": 159,
+        "y": 9,
+        "z": 214
+      },
+      "companion": false,
+      "greeting": {
+        "speaker": "The Ferryman",
+        "text": "Easy with those bridge gears. They're older than I am.",
+        "voice": "kingdom3_ferryman_greeting",
+        "ticks": 83
+      },
+      "lore": null,
+      "firstObjective": 4
+    },
+    {
+      "id": "rowan",
+      "name": "Captain Rowan",
+      "look": "river_march_rowan",
+      "at": {
+        "x": 186,
+        "y": 12,
+        "z": 177
+      },
+      "companion": false,
+      "greeting": {
+        "speaker": "Captain Rowan",
+        "text": "Light a stone, then have your friends light the others.",
+        "voice": "kingdom3_rowan_greeting",
+        "ticks": 63
+      },
+      "lore": null,
+      "firstObjective": 8
+    },
+    {
+      "id": "steward",
+      "name": "Lady Vale",
+      "look": "river_march_vale",
+      "at": {
+        "x": 243,
+        "y": 15,
+        "z": 144
+      },
+      "companion": false,
+      "greeting": {
+        "speaker": "Lady Vale",
+        "text": "His Majesty refused to abandon anyone.",
+        "voice": "kingdom3_steward_greeting",
+        "ticks": 60
+      },
+      "lore": null,
+      "firstObjective": 12
+    },
+    {
+      "id": "returned_king",
+      "name": "King Edrin",
+      "look": "river_march_edrin",
+      "at": {
+        "x": 222,
+        "y": 19,
+        "z": 135
+      },
+      "companion": false,
+      "greeting": {
+        "speaker": "King Edrin",
+        "text": "I can hear the river again.",
+        "voice": "kingdom3_returned_king_greeting",
+        "ticks": 43
+      },
+      "lore": null,
+      "firstObjective": 16
+    }
+  ],
+  "goals": [
+    {
+      "id": "meet_the_knight_at_the_pass",
+      "title": "Meet the knight at the pass",
+      "kind": "talk",
+      "target": {
+        "x": 208,
+        "y": 11,
+        "z": 254
+      },
+      "checkpoint": {
+        "x": 211,
+        "y": 12,
+        "z": 257
+      },
+      "hint": "Approach Sir Aldren by the lantern. He'll show you where the villagers took shelter.",
+      "actor": "aldren",
+      "cutscene": {
+        "audienceRadius": 22,
+        "letterbox": 10,
+        "fade": 9,
+        "frames": [
+          {
+            "tick": 0,
+            "x": 206,
+            "y": 13,
+            "z": 258,
+            "yaw": 138.7,
+            "pitch": 3.4,
+            "fov": 68
+          },
+          {
+            "tick": 49,
+            "x": 202,
+            "y": 14,
+            "z": 253,
+            "yaw": 137.5,
+            "pitch": 5.3,
+            "fov": 57,
+            "easing": "ease_out"
+          },
+          {
+            "tick": 100,
+            "x": 199,
+            "y": 15,
+            "z": 249,
+            "yaw": 129.6,
+            "pitch": 7.6,
+            "fov": 69
+          }
+        ],
+        "cues": []
+      },
+      "outcome": {
+        "speaker": "Sir Aldren",
+        "text": "Mara has the villagers in the inn. Take the lantern road down. I'll make sure no one follows you.",
+        "voice": "kingdom3_meet_the_knight_at_the_pass_outcome",
+        "ticks": 139
+      },
+      "proximity": 4
+    },
+    {
+      "id": "find_mara_at_the_green_roof_inn",
+      "title": "Find Mara at the green-roof inn",
+      "kind": "talk",
+      "target": {
+        "x": 171,
+        "y": 10,
+        "z": 232
+      },
+      "checkpoint": {
+        "x": 175,
+        "y": 9,
+        "z": 232
+      },
+      "hint": "Follow the road to the green roof with orange windows. Walk inside and approach Mara.",
+      "actor": "mara",
+      "outcome": {
+        "speaker": "Mara",
+        "text": "The soldiers are cutting off the boats. Get them out of the market, then follow the water to the ferryman.",
+        "voice": "kingdom3_find_mara_at_the_green_roof_inn_outcome",
+        "ticks": 121
+      },
+      "proximity": 4
+    },
+    {
+      "id": "drive_the_soldiers_out_of_the_market",
+      "title": "Drive the soldiers out of the market",
+      "kind": "combat",
+      "target": {
+        "x": 183,
+        "y": 10,
+        "z": 229
+      },
+      "checkpoint": {
+        "x": 181,
+        "y": 10,
+        "z": 234
+      },
+      "hint": "Clear the square. Use the stalls as cover from the bow. A shield helps against the axe.",
+      "enemies": [
+        {
+          "type": "guard",
+          "at": {
+            "x": 183,
+            "y": 10,
+            "z": 231
+          },
+          "name": "Crown guard",
+          "health": 19,
+          "combat": {
+            "area": {
+              "from": {
+                "x": 176,
+                "y": 7,
+                "z": 222
+              },
+              "to": {
+                "x": 196,
+                "y": 15,
+                "z": 239
+              }
+            },
+            "gear": {
+              "weapon": "minecraft:iron_sword",
+              "chest": "minecraft:chainmail_chestplate",
+              "offhand": "minecraft:shield"
+            },
+            "patrol": [
+              {
+                "x": 184,
+                "y": 10,
+                "z": 231
+              },
+              {
+                "x": 183,
+                "y": 10,
+                "z": 229
+              }
+            ]
+          }
+        },
+        {
+          "type": "guard",
+          "at": {
+            "x": 185,
+            "y": 10,
+            "z": 227
+          },
+          "name": "Crown guard",
+          "health": 18,
+          "combat": {
+            "area": {
+              "from": {
+                "x": 176,
+                "y": 7,
+                "z": 222
+              },
+              "to": {
+                "x": 196,
+                "y": 15,
+                "z": 239
+              }
+            },
+            "gear": {
+              "weapon": "minecraft:iron_sword",
+              "chest": "minecraft:chainmail_chestplate",
+              "offhand": "minecraft:shield"
+            }
+          }
+        },
+        {
+          "type": "archer",
+          "at": {
+            "x": 188,
+            "y": 9,
+            "z": 226
+          },
+          "name": "Market bowman",
+          "health": 16,
+          "combat": {
+            "area": {
+              "from": {
+                "x": 176,
+                "y": 7,
+                "z": 222
+              },
+              "to": {
+                "x": 196,
+                "y": 15,
+                "z": 239
+              }
+            },
+            "gear": {
+              "weapon": "minecraft:bow",
+              "chest": "minecraft:leather_chestplate"
+            }
+          }
+        },
+        {
+          "type": "heavy",
+          "at": {
+            "x": 185,
+            "y": 10,
+            "z": 233
+          },
+          "name": "Shieldbreaker",
+          "health": 24,
+          "combat": {
+            "area": {
+              "from": {
+                "x": 176,
+                "y": 7,
+                "z": 222
+              },
+              "to": {
+                "x": 196,
+                "y": 15,
+                "z": 239
+              }
+            },
+            "gear": {
+              "weapon": "minecraft:iron_axe",
+              "chest": "minecraft:iron_chestplate"
+            }
+          }
+        }
+      ],
+      "outcome": {
+        "speaker": "Mara",
+        "text": "The square is clear. Head down the mud road to the water. Look for a house with copper by the door.",
+        "voice": "kingdom3_drive_the_soldiers_out_of_the_market_outcome",
+        "ticks": 113
+      }
+    },
+    {
+      "id": "speak_to_the_ferryman",
+      "title": "Speak to the ferryman",
+      "kind": "talk",
+      "target": {
+        "x": 159,
+        "y": 9,
+        "z": 214
+      },
+      "checkpoint": {
+        "x": 162,
+        "y": 10,
+        "z": 214
+      },
+      "hint": "Approach the ferryman by the boathouse. The building has copper fittings and a green roof.",
+      "actor": "ferryman",
+      "outcome": {
+        "speaker": "The Ferryman",
+        "text": "Right-click both purple bridge stones. Then turn the brass winch. We can do all three in any order.",
+        "voice": "kingdom3_speak_to_the_ferryman_outcome",
+        "ticks": 151
+      },
+      "proximity": 4
+    },
+    {
+      "id": "open_the_causeway",
+      "title": "Open the causeway",
+      "kind": "attune",
+      "target": {
+        "x": 164,
+        "y": 10,
+        "z": 206
+      },
+      "checkpoint": {
+        "x": 164,
+        "y": 10,
+        "z": 210
+      },
+      "hint": "Right-click both purple stones and the brass winch. Lit controls stay lit. Walk through the grille when it drops.",
+      "switches": [
+        {
+          "x": 159,
+          "y": 10,
+          "z": 208
+        },
+        {
+          "x": 168,
+          "y": 10,
+          "z": 207
+        },
+        {
+          "x": 161,
+          "y": 10,
+          "z": 212
+        }
+      ],
+      "labels": [
+        "West bridge stone",
+        "East bridge stone",
+        "Causeway winch"
+      ],
+      "controls": [
+        {
+          "sound": "minecraft:block.amethyst_block.chime",
+          "particle": "minecraft:end_rod",
+          "cooldown": 10
+        },
+        {
+          "sound": "minecraft:block.amethyst_block.chime",
+          "particle": "minecraft:end_rod",
+          "cooldown": 10
+        },
+        {
+          "sound": "minecraft:block.copper.hit",
+          "particle": "minecraft:wax_on",
+          "cooldown": 10
+        }
+      ],
+      "open": [
+        {
+          "from": {
+            "x": 163,
+            "y": 10,
+            "z": 204
+          },
+          "to": {
+            "x": 165,
+            "y": 12,
+            "z": 204
+          },
+          "block": "minecraft:air"
+        }
+      ],
+      "cutscene": {
+        "audienceRadius": 22,
+        "letterbox": 10,
+        "fade": 9,
+        "frames": [
+          {
+            "tick": 0,
+            "x": 159,
+            "y": 18,
+            "z": 210,
+            "yaw": -150.9,
+            "pitch": 37.8,
+            "fov": 62
+          },
+          {
+            "tick": 48,
+            "x": 162,
+            "y": 18,
+            "z": 206,
+            "yaw": -171.9,
+            "pitch": 29.5,
+            "fov": 64,
+            "easing": "ease_in"
+          },
+          {
+            "tick": 110,
+            "x": 165,
+            "y": 18,
+            "z": 199,
+            "yaw": 160.0,
+            "pitch": 30.9,
+            "fov": 60
+          }
+        ],
+        "cues": [
+          {
+            "tick": 20,
+            "kind": "sound",
+            "asset": "minecraft:block.iron_door.open",
+            "at": {
+              "x": 164,
+              "y": 11,
+              "z": 204
+            }
+          },
+          {
+            "tick": 26,
+            "kind": "particle",
+            "asset": "minecraft:wax_on",
+            "at": {
+              "x": 164,
+              "y": 11,
+              "z": 204
+            },
+            "count": 32
+          }
+        ]
+      },
+      "outcome": {
+        "speaker": "The Ferryman",
+        "text": "She's open. Follow the planks to the pump house on the other bank.",
+        "voice": "kingdom3_open_the_causeway_outcome",
+        "ticks": 93
+      },
+      "motion": {
+        "ticks": 60
+      }
+    },
+    {
+      "id": "cross_to_the_red_roof_pump_house",
+      "title": "Cross to the red-roof pump house",
+      "kind": "reach",
+      "target": {
+        "x": 164,
+        "y": 10,
+        "z": 190
+      },
+      "checkpoint": {
+        "x": 164,
+        "y": 10,
+        "z": 206
+      },
+      "hint": "Cross the wooden causeway. Stop by the red-roof pump house at the north landing.",
+      "outcome": {
+        "speaker": "The Ferryman",
+        "text": "Turn the pump winch and light the stone outside to send water back through the garden.",
+        "voice": "kingdom3_cross_to_the_red_roof_pump_house_outcome",
+        "ticks": 115
+      }
+    },
+    {
+      "id": "restart_the_pumps",
+      "title": "Restart the pumps",
+      "kind": "attune",
+      "target": {
+        "x": 164,
+        "y": 11,
+        "z": 186
+      },
+      "checkpoint": {
+        "x": 164,
+        "y": 10,
+        "z": 190
+      },
+      "hint": "Right-click the winch inside the pump house and the purple stone outside by the channel.",
+      "switches": [
+        {
+          "x": 162,
+          "y": 11,
+          "z": 185
+        },
+        {
+          "x": 167,
+          "y": 11,
+          "z": 190
+        }
+      ],
+      "labels": [
+        "Pump winch",
+        "Channel stone"
+      ],
+      "controls": [
+        {
+          "sound": "minecraft:block.copper.hit",
+          "particle": "minecraft:wax_on",
+          "cooldown": 10
+        },
+        {
+          "sound": "minecraft:block.amethyst_block.chime",
+          "particle": "minecraft:end_rod",
+          "cooldown": 10
+        }
+      ],
+      "decorate": [
+        {
+          "at": {
+            "x": 169,
+            "y": 11,
+            "z": 180
+          },
+          "block": "sea_lantern"
+        }
+      ],
+      "outcome": {
+        "speaker": "The Ferryman",
+        "text": "That's it. Take the uphill road to the watch post. Captain Rowan is trying to get a message through.",
+        "voice": "kingdom3_restart_the_pumps_outcome",
+        "ticks": 137
+      }
+    },
+    {
+      "id": "break_the_ambush_at_the_orchard",
+      "title": "Break the ambush at the orchard",
+      "kind": "combat",
+      "target": {
+        "x": 176,
+        "y": 12,
+        "z": 176
+      },
+      "checkpoint": {
+        "x": 171,
+        "y": 11,
+        "z": 180
+      },
+      "hint": "Follow the lanterns uphill. Clear the orchard path. Use the bank and trees to break a caster's line of sight.",
+      "enemies": [
+        {
+          "type": "assassin",
+          "at": {
+            "x": 174,
+            "y": 12,
+            "z": 175
+          },
+          "name": "Briar scout",
+          "health": 17,
+          "combat": {
+            "area": {
+              "from": {
+                "x": 168,
+                "y": 8,
+                "z": 168
+              },
+              "to": {
+                "x": 188,
+                "y": 18,
+                "z": 184
+              }
+            },
+            "gear": {
+              "weapon": "minecraft:iron_sword",
+              "chest": "minecraft:leather_chestplate"
+            }
+          }
+        },
+        {
+          "type": "archer",
+          "at": {
+            "x": 180,
+            "y": 13,
+            "z": 175
+          },
+          "name": "Orchard bowman",
+          "health": 17,
+          "combat": {
+            "area": {
+              "from": {
+                "x": 168,
+                "y": 8,
+                "z": 168
+              },
+              "to": {
+                "x": 188,
+                "y": 18,
+                "z": 184
+              }
+            },
+            "gear": {
+              "weapon": "minecraft:bow",
+              "chest": "minecraft:leather_chestplate"
+            }
+          }
+        },
+        {
+          "type": "mage",
+          "at": {
+            "x": 176,
+            "y": 12,
+            "z": 178
+          },
+          "name": "Crown spellcaster",
+          "health": 22,
+          "combat": {
+            "area": {
+              "from": {
+                "x": 168,
+                "y": 8,
+                "z": 168
+              },
+              "to": {
+                "x": 188,
+                "y": 18,
+                "z": 184
+              }
+            },
+            "gear": {
+              "weapon": "minecraft:blaze_rod",
+              "chest": "minecraft:leather_chestplate"
+            }
+          }
+        },
+        {
+          "type": "guard",
+          "at": {
+            "x": 180,
+            "y": 13,
+            "z": 180
+          },
+          "name": "Crown guard",
+          "health": 19,
+          "combat": {
+            "area": {
+              "from": {
+                "x": 168,
+                "y": 8,
+                "z": 168
+              },
+              "to": {
+                "x": 188,
+                "y": 18,
+                "z": 184
+              }
+            },
+            "gear": {
+              "weapon": "minecraft:iron_sword",
+              "chest": "minecraft:chainmail_chestplate",
+              "offhand": "minecraft:shield"
+            }
+          }
+        }
+      ],
+      "outcome": {
+        "speaker": "Captain Rowan",
+        "text": "Over here, at the watch shelter. I can get the gate crew to recognize us.",
+        "voice": "kingdom3_break_the_ambush_at_the_orchard_outcome",
+        "ticks": 97
+      }
+    },
+    {
+      "id": "talk_to_captain_rowan",
+      "title": "Talk to Captain Rowan",
+      "kind": "talk",
+      "target": {
+        "x": 186,
+        "y": 12,
+        "z": 177
+      },
+      "checkpoint": {
+        "x": 183,
+        "y": 13,
+        "z": 177
+      },
+      "hint": "Approach Captain Rowan at the open watch shelter beside the upper road.",
+      "actor": "rowan",
+      "outcome": {
+        "speaker": "Captain Rowan",
+        "text": "Light all three watch stones before the first goes out. Find them first. Split up if you brought friends.",
+        "voice": "kingdom3_talk_to_captain_rowan_outcome",
+        "ticks": 129
+      },
+      "proximity": 4
+    },
+    {
+      "id": "light_the_watch_signal",
+      "title": "Light the watch signal",
+      "kind": "relay",
+      "target": {
+        "x": 186,
+        "y": 12,
+        "z": 177
+      },
+      "checkpoint": {
+        "x": 183,
+        "y": 13,
+        "z": 177
+      },
+      "hint": "Find the stones by the lower turn, above the road, and beyond the shelter. Right-click all three while the signal is lit.",
+      "switches": [
+        {
+          "x": 178,
+          "y": 12,
+          "z": 176
+        },
+        {
+          "x": 183,
+          "y": 13,
+          "z": 182
+        },
+        {
+          "x": 196,
+          "y": 14,
+          "z": 175
+        }
+      ],
+      "labels": [
+        "Lower watch stone",
+        "Upper watch stone",
+        "Far watch stone"
+      ],
+      "controls": [
+        {
+          "sound": "minecraft:block.amethyst_block.chime",
+          "particle": "minecraft:end_rod",
+          "cooldown": 10
+        },
+        {
+          "sound": "minecraft:block.amethyst_block.chime",
+          "particle": "minecraft:end_rod",
+          "cooldown": 10
+        },
+        {
+          "sound": "minecraft:block.amethyst_block.chime",
+          "particle": "minecraft:end_rod",
+          "cooldown": 10
+        }
+      ],
+      "seconds": 52,
+      "cooperativeSeconds": 43,
+      "cutscene": {
+        "audienceRadius": 22,
+        "letterbox": 10,
+        "fade": 9,
+        "frames": [
+          {
+            "tick": 0,
+            "x": 185,
+            "y": 24,
+            "z": 175,
+            "yaw": -110.0,
+            "pitch": 12.1,
+            "fov": 68
+          },
+          {
+            "tick": 54,
+            "x": 191,
+            "y": 25,
+            "z": 174,
+            "yaw": -111.4,
+            "pitch": 9.4,
+            "fov": 56,
+            "easing": "ease_out"
+          },
+          {
+            "tick": 109,
+            "x": 201,
+            "y": 24,
+            "z": 170,
+            "yaw": -126.9,
+            "pitch": 4.6,
+            "fov": 64
+          }
+        ],
+        "cues": [
+          {
+            "tick": 24,
+            "kind": "sound",
+            "asset": "minecraft:block.amethyst_block.chime",
+            "at": {
+              "x": 196,
+              "y": 14,
+              "z": 175
+            }
+          },
+          {
+            "tick": 32,
+            "kind": "particle",
+            "asset": "minecraft:end_rod",
+            "at": {
+              "x": 196,
+              "y": 17,
+              "z": 175
+            },
+            "count": 35
+          }
+        ]
+      },
+      "outcome": {
+        "speaker": "Captain Rowan",
+        "text": "They saw us. Follow the uphill lanterns and turn the brass winch outside the main gate.",
+        "voice": "kingdom3_light_the_watch_signal_outcome",
+        "ticks": 111
+      }
+    },
+    {
+      "id": "raise_the_fortress_gate",
+      "title": "Raise the fortress gate",
+      "kind": "attune",
+      "target": {
+        "x": 219,
+        "y": 15,
+        "z": 164
+      },
+      "checkpoint": {
+        "x": 215,
+        "y": 15,
+        "z": 168
+      },
+      "hint": "Approach the towers. Right-click the brass winch to the left of the gate.",
+      "switches": [
+        {
+          "x": 211,
+          "y": 14,
+          "z": 168
+        }
+      ],
+      "labels": [
+        "Fortress winch"
+      ],
+      "controls": [
+        {
+          "sound": "minecraft:block.copper.hit",
+          "particle": "minecraft:wax_on",
+          "cooldown": 10
+        }
+      ],
+      "open": [
+        {
+          "from": {
+            "x": 215,
+            "y": 15,
+            "z": 163
+          },
+          "to": {
+            "x": 223,
+            "y": 18,
+            "z": 163
+          },
+          "block": "minecraft:air"
+        }
+      ],
+      "outcome": {
+        "speaker": "Captain Rowan",
+        "text": "The gate is up. The captain inside is calling in soldiers. Keep moving and use the fountain for cover.",
+        "voice": "kingdom3_raise_the_fortress_gate_outcome",
+        "ticks": 131
+      },
+      "motion": {
+        "ticks": 60
+      }
+    },
+    {
+      "id": "defeat_the_crown_s_garrison",
+      "title": "Defeat the crown's garrison",
+      "kind": "combat",
+      "target": {
+        "x": 219,
+        "y": 15,
+        "z": 158
+      },
+      "checkpoint": {
+        "x": 219,
+        "y": 15,
+        "z": 160
+      },
+      "hint": "Clear the courtyard. Take out the officer to stop his rallies. A fallen player returns near the gate.",
+      "enemies": [
+        {
+          "type": "guard",
+          "at": {
+            "x": 206,
+            "y": 14,
+            "z": 155
+          },
+          "name": "Ward guard",
+          "health": 20,
+          "combat": {
+            "area": {
+              "from": {
+                "x": 201,
+                "y": 13,
+                "z": 148
+              },
+              "to": {
+                "x": 249,
+                "y": 22,
+                "z": 162
+              }
+            },
+            "gear": {
+              "weapon": "minecraft:iron_sword",
+              "chest": "minecraft:chainmail_chestplate",
+              "offhand": "minecraft:shield"
+            },
+            "squad": {
+              "id": "royal_ward",
+              "range": 10,
+              "haste": 0.25
+            }
+          }
+        },
+        {
+          "type": "guard",
+          "at": {
+            "x": 230,
+            "y": 14,
+            "z": 154
+          },
+          "name": "Ward guard",
+          "health": 20,
+          "combat": {
+            "area": {
+              "from": {
+                "x": 201,
+                "y": 13,
+                "z": 148
+              },
+              "to": {
+                "x": 249,
+                "y": 22,
+                "z": 162
+              }
+            },
+            "gear": {
+              "weapon": "minecraft:iron_sword",
+              "chest": "minecraft:chainmail_chestplate",
+              "offhand": "minecraft:shield"
+            },
+            "squad": {
+              "id": "royal_ward",
+              "range": 10,
+              "haste": 0.25
+            }
+          }
+        },
+        {
+          "type": "heavy",
+          "at": {
+            "x": 231,
+            "y": 14,
+            "z": 159
+          },
+          "name": "Black iron knight",
+          "health": 26,
+          "combat": {
+            "area": {
+              "from": {
+                "x": 201,
+                "y": 13,
+                "z": 148
+              },
+              "to": {
+                "x": 249,
+                "y": 22,
+                "z": 162
+              }
+            },
+            "gear": {
+              "weapon": "minecraft:iron_axe",
+              "chest": "minecraft:iron_chestplate"
+            },
+            "squad": {
+              "id": "royal_ward",
+              "range": 10,
+              "haste": 0.25
+            }
+          }
+        },
+        {
+          "type": "archer",
+          "at": {
+            "x": 234,
+            "y": 14,
+            "z": 160
+          },
+          "name": "Courtyard bowman",
+          "health": 17,
+          "combat": {
+            "area": {
+              "from": {
+                "x": 201,
+                "y": 13,
+                "z": 148
+              },
+              "to": {
+                "x": 249,
+                "y": 22,
+                "z": 162
+              }
+            },
+            "gear": {
+              "weapon": "minecraft:bow",
+              "chest": "minecraft:leather_chestplate"
+            }
+          }
+        },
+        {
+          "type": "commander",
+          "at": {
+            "x": 238,
+            "y": 14,
+            "z": 152
+          },
+          "name": "Crown captain",
+          "health": 31,
+          "combat": {
+            "area": {
+              "from": {
+                "x": 201,
+                "y": 13,
+                "z": 148
+              },
+              "to": {
+                "x": 249,
+                "y": 22,
+                "z": 162
+              }
+            },
+            "gear": {
+              "weapon": "minecraft:iron_sword",
+              "chest": "minecraft:golden_chestplate",
+              "offhand": "minecraft:shield"
+            },
+            "squad": {
+              "id": "royal_ward",
+              "range": 10,
+              "haste": 0.25
+            }
+          }
+        },
+        {
+          "type": "mage",
+          "at": {
+            "x": 245,
+            "y": 14,
+            "z": 153
+          },
+          "name": "Court mage",
+          "health": 20,
+          "combat": {
+            "area": {
+              "from": {
+                "x": 201,
+                "y": 13,
+                "z": 148
+              },
+              "to": {
+                "x": 249,
+                "y": 22,
+                "z": 162
+              }
+            },
+            "gear": {
+              "weapon": "minecraft:blaze_rod",
+              "chest": "minecraft:leather_chestplate"
+            }
+          }
+        }
+      ],
+      "outcome": {
+        "speaker": "Lady Vale",
+        "text": "I'm in the house across the courtyard. I know how to get through to the king.",
+        "voice": "kingdom3_defeat_the_crown_s_garrison_outcome",
+        "ticks": 85
+      }
+    },
+    {
+      "id": "find_lady_vale_in_the_steward_s_house",
+      "title": "Find Lady Vale in the steward's house",
+      "kind": "talk",
+      "target": {
+        "x": 243,
+        "y": 15,
+        "z": 144
+      },
+      "checkpoint": {
+        "x": 240,
+        "y": 14,
+        "z": 145
+      },
+      "hint": "Find the green-roof house on the right side of the courtyard and approach Lady Vale inside.",
+      "actor": "steward",
+      "outcome": {
+        "speaker": "Lady Vale",
+        "text": "He is still fighting the crown. Light the seal by my door, then climb the broad stairs. Break his hold, and leave the man alive.",
+        "voice": "kingdom3_find_lady_vale_in_the_steward_s_house_outcome",
+        "ticks": 149
+      },
+      "proximity": 4
+    },
+    {
+      "id": "open_the_audience_hall",
+      "title": "Open the audience hall",
+      "kind": "attune",
+      "target": {
+        "x": 240,
+        "y": 14,
+        "z": 148
+      },
+      "checkpoint": {
+        "x": 240,
+        "y": 14,
+        "z": 145
+      },
+      "hint": "Light the purple seal outside the steward's door. Then take the wide stone stairs to the dark hall.",
+      "switches": [
+        {
+          "x": 240,
+          "y": 14,
+          "z": 148
+        }
+      ],
+      "labels": [
+        "Audience seal"
+      ],
+      "controls": [
+        {
+          "sound": "minecraft:block.amethyst_block.chime",
+          "particle": "minecraft:end_rod",
+          "cooldown": 10
+        }
+      ],
+      "open": [
+        {
+          "from": {
+            "x": 220,
+            "y": 19,
+            "z": 149
+          },
+          "to": {
+            "x": 226,
+            "y": 22,
+            "z": 149
+          },
+          "block": "minecraft:air"
+        }
+      ],
+      "cutscene": {
+        "audienceRadius": 22,
+        "letterbox": 10,
+        "fade": 9,
+        "frames": [
+          {
+            "tick": 0,
+            "x": 236,
+            "y": 18,
+            "z": 150,
+            "yaw": 90.0,
+            "pitch": -3.8,
+            "fov": 62
+          },
+          {
+            "tick": 54,
+            "x": 228,
+            "y": 22,
+            "z": 153,
+            "yaw": 130.6,
+            "pitch": -6.2,
+            "fov": 63,
+            "easing": "ease_out"
+          },
+          {
+            "tick": 100,
+            "x": 224,
+            "y": 22,
+            "z": 150,
+            "yaw": 171.0,
+            "pitch": -5.9,
+            "fov": 60
+          }
+        ],
+        "cues": [
+          {
+            "tick": 24,
+            "kind": "sound",
+            "asset": "minecraft:block.iron_door.open",
+            "at": {
+              "x": 223,
+              "y": 20,
+              "z": 149
+            }
+          },
+          {
+            "tick": 46,
+            "kind": "particle",
+            "asset": "minecraft:soul_fire_flame",
+            "at": {
+              "x": 222,
+              "y": 22,
+              "z": 149
+            },
+            "count": 24
+          }
+        ]
+      },
+      "outcome": {
+        "speaker": "Lady Vale",
+        "text": "Watch the floor when he raises his weapon. Move out of the bright shape, then strike while he rests.",
+        "voice": "kingdom3_open_the_audience_hall_outcome",
+        "ticks": 113
+      },
+      "motion": {
+        "ticks": 60
+      }
+    },
+    {
+      "id": "break_the_crown_s_hold_on_edrin",
+      "title": "Break the crown's hold on Edrin",
+      "kind": "boss",
+      "target": {
+        "x": 221,
+        "y": 19,
+        "z": 134
+      },
+      "checkpoint": {
+        "x": 223,
+        "y": 19,
+        "z": 149
+      },
+      "hint": "Enter the audience hall. Follow each attack warning, then strike when the king stops to recover.",
+      "enemies": [
+        {
+          "type": "duelist",
+          "at": {
+            "x": 221,
+            "y": 19,
+            "z": 134
+          },
+          "health": 135,
+          "name": "King Edrin · Crownbound",
+          "look": "river_march_crown"
+        }
+      ],
+      "boss": {
+        "managed": true,
+        "leash": 20,
+        "recovery": 35,
+        "intro": {
+          "ticks": 146,
+          "pose": "seated",
+          "scale": 1.18,
+          "dialogue": {
+            "speaker": "The Crown",
+            "text": "He belongs to the crown.",
+            "voice": "kingdom3_throne_second",
+            "ticks": 36
+          },
+          "camera": {
+            "audienceRadius": 22,
+            "letterbox": 10,
+            "fade": 9,
+            "frames": [
+              {
+                "tick": 0,
+                "x": 219,
+                "y": 24,
+                "z": 145,
+                "yaw": -169.7,
+                "pitch": 15.0,
+                "fov": 75,
+                "track": "boss"
+              },
+              {
+                "tick": 50,
+                "x": 215,
+                "y": 22,
+                "z": 139,
+                "yaw": -129.8,
+                "pitch": 7.3,
+                "fov": 53,
+                "easing": "ease_out",
+                "track": "boss"
+              },
+              {
+                "tick": 100,
+                "x": 223,
+                "y": 23,
+                "z": 138,
+                "yaw": 153.4,
+                "pitch": 24.1,
+                "fov": 56,
+                "easing": "cut",
+                "track": "boss"
+              },
+              {
+                "tick": 146,
+                "x": 227,
+                "y": 22,
+                "z": 141,
+                "yaw": 139.4,
+                "pitch": 6.2,
+                "fov": 65,
+                "track": "boss"
+              }
+            ],
+            "cues": [
+              {
+                "tick": 44,
+                "kind": "particle",
+                "asset": "minecraft:soul_fire_flame",
+                "at": {
+                  "x": 221,
+                  "y": 20,
+                  "z": 134
+                },
+                "count": 38
+              },
+              {
+                "tick": 76,
+                "kind": "sound",
+                "asset": "minecraft:entity.warden.heartbeat",
+                "at": {
+                  "x": 221,
+                  "y": 20,
+                  "z": 134
+                }
+              },
+              {
+                "tick": 96,
+                "kind": "pose",
+                "actor": "boss",
+                "pose": "cast"
+              },
+              {
+                "tick": 111,
+                "kind": "particle",
+                "asset": "minecraft:dragon_breath",
+                "at": {
+                  "x": 221,
+                  "y": 20,
+                  "z": 134
+                },
+                "count": 36
+              }
+            ]
+          },
+          "lift": 3.4,
+          "animation": "awakening",
+          "transform": [
+            {
+              "at": {
+                "x": 206,
+                "y": 20,
+                "z": 145
+              },
+              "block": "dark_prismarine"
+            },
+            {
+              "at": {
+                "x": 236,
+                "y": 20,
+                "z": 145
+              },
+              "block": "dark_prismarine"
+            },
+            {
+              "at": {
+                "x": 206,
+                "y": 20,
+                "z": 133
+              },
+              "block": "dark_prismarine"
+            },
+            {
+              "at": {
+                "x": 236,
+                "y": 20,
+                "z": 133
+              },
+              "block": "dark_prismarine"
+            }
+          ]
+        },
+        "phases": [
+          {
+            "healthAtMost": 1,
+            "attacks": [
+              {
+                "kind": "combo",
+                "cooldown": 120,
+                "windup": 40,
+                "range": 5.5,
+                "width": 55,
+                "damage": 4,
+                "warning": "Two sword swings. Step out of the wide fan."
+              },
+              {
+                "kind": "shockwave",
+                "cooldown": 140,
+                "windup": 40,
+                "range": 9,
+                "width": 0,
+                "damage": 5,
+                "warning": "Jump as the ring reaches your feet."
+              },
+              {
+                "kind": "leap",
+                "cooldown": 130,
+                "windup": 40,
+                "range": 8,
+                "width": 2,
+                "damage": 6,
+                "warning": "Move off the marked landing lane."
+              }
+            ]
+          },
+          {
+            "healthAtMost": 0.62,
+            "entrance": {
+              "ticks": 86,
+              "pose": "cast",
+              "scale": 1.52,
+              "look": "river_march_crown_awake",
+              "dialogue": {
+                "speaker": "King Edrin",
+                "text": "Stop. I can still hold it back. When it moves, watch the floor.",
+                "voice": "kingdom3_throne_intro",
+                "ticks": 93
+              },
+              "camera": {
+                "audienceRadius": 22,
+                "letterbox": 10,
+                "fade": 9,
+                "frames": [
+                  {
+                    "tick": 0,
+                    "x": 226,
+                    "y": 22,
+                    "z": 144,
+                    "yaw": 153.4,
+                    "pitch": 5.1,
+                    "fov": 62,
+                    "track": "boss"
+                  },
+                  {
+                    "tick": 58,
+                    "x": 229,
+                    "y": 23,
+                    "z": 138,
+                    "yaw": 116.6,
+                    "pitch": 12.6,
+                    "fov": 53,
+                    "easing": "ease_out",
+                    "track": "boss"
+                  },
+                  {
+                    "tick": 86,
+                    "x": 230,
+                    "y": 22,
+                    "z": 136,
+                    "yaw": 102.5,
+                    "pitch": 6.2,
+                    "fov": 58,
+                    "track": "boss"
+                  }
+                ],
+                "cues": [
+                  {
+                    "tick": 15,
+                    "kind": "sound",
+                    "asset": "minecraft:block.beacon.activate",
+                    "at": {
+                      "x": 221,
+                      "y": 20,
+                      "z": 134
+                    }
+                  },
+                  {
+                    "tick": 21,
+                    "kind": "particle",
+                    "asset": "minecraft:dragon_breath",
+                    "at": {
+                      "x": 221,
+                      "y": 21,
+                      "z": 134
+                    },
+                    "count": 48
+                  }
+                ]
+              },
+              "animation": "awakening",
+              "lift": 1.6,
+              "transform": [
+                {
+                  "at": {
+                    "x": 206,
+                    "y": 20,
+                    "z": 145
+                  },
+                  "block": "sea_lantern"
+                },
+                {
+                  "at": {
+                    "x": 236,
+                    "y": 20,
+                    "z": 145
+                  },
+                  "block": "sea_lantern"
+                },
+                {
+                  "at": {
+                    "x": 206,
+                    "y": 20,
+                    "z": 133
+                  },
+                  "block": "sea_lantern"
+                },
+                {
+                  "at": {
+                    "x": 236,
+                    "y": 20,
+                    "z": 133
+                  },
+                  "block": "sea_lantern"
+                }
+              ]
+            },
+            "attacks": [
+              {
+                "kind": "beam",
+                "cooldown": 120,
+                "windup": 30,
+                "range": 13,
+                "width": 1.35,
+                "damage": 5,
+                "warning": "Step sideways out of the bright line."
+              },
+              {
+                "kind": "volley",
+                "cooldown": 110,
+                "windup": 40,
+                "range": 15,
+                "width": 0,
+                "damage": 3,
+                "warning": "Raise a shield or move behind a pillar."
+              },
+              {
+                "kind": "blast",
+                "cooldown": 150,
+                "windup": 40,
+                "range": 4.5,
+                "width": 0,
+                "damage": 6,
+                "warning": "Move off the marked circle."
+              }
+            ]
+          },
+          {
+            "healthAtMost": 0.26,
+            "entrance": {
+              "ticks": 61,
+              "pose": "guard",
+              "scale": 1.28,
+              "look": "river_march_crown_shattered",
+              "dialogue": {
+                "speaker": "King Edrin",
+                "text": "It's cracking. Strike again.",
+                "voice": "kingdom3_throne_third",
+                "ticks": 48
+              },
+              "camera": {
+                "audienceRadius": 22,
+                "letterbox": 10,
+                "fade": 9,
+                "frames": [
+                  {
+                    "tick": 0,
+                    "x": 214,
+                    "y": 22,
+                    "z": 142,
+                    "yaw": -138.8,
+                    "pitch": 5.4,
+                    "fov": 62,
+                    "track": "boss"
+                  },
+                  {
+                    "tick": 58,
+                    "x": 217,
+                    "y": 24,
+                    "z": 138,
+                    "yaw": -135.0,
+                    "pitch": 27.9,
+                    "fov": 58,
+                    "track": "boss"
+                  }
+                ],
+                "cues": [
+                  {
+                    "tick": 12,
+                    "kind": "sound",
+                    "asset": "minecraft:entity.warden.heartbeat",
+                    "at": {
+                      "x": 221,
+                      "y": 22,
+                      "z": 134
+                    }
+                  },
+                  {
+                    "tick": 19,
+                    "kind": "particle",
+                    "asset": "minecraft:end_rod",
+                    "at": {
+                      "x": 221,
+                      "y": 20,
+                      "z": 134
+                    },
+                    "count": 48
+                  }
+                ]
+              }
+            },
+            "attacks": [
+              {
+                "kind": "charge",
+                "cooldown": 110,
+                "windup": 30,
+                "range": 10,
+                "width": 1.7,
+                "damage": 6,
+                "warning": "Step out of the charge lane."
+              },
+              {
+                "kind": "slam",
+                "cooldown": 100,
+                "windup": 30,
+                "range": 8,
+                "width": 0,
+                "damage": 5,
+                "warning": "Jump over the ring or move back."
+              }
+            ]
+          }
+        ],
+        "precision": true
+      },
+      "cutscene": {
+        "audienceRadius": 22,
+        "letterbox": 10,
+        "fade": 9,
+        "frames": [
+          {
+            "tick": 0,
+            "x": 224,
+            "y": 22,
+            "z": 141,
+            "yaw": 156.8,
+            "pitch": 7.5,
+            "fov": 69
+          },
+          {
+            "tick": 48,
+            "x": 217,
+            "y": 22,
+            "z": 136,
+            "yaw": -116.6,
+            "pitch": 12.6,
+            "fov": 49,
+            "easing": "ease_out"
+          },
+          {
+            "tick": 96,
+            "x": 219,
+            "y": 22,
+            "z": 137,
+            "yaw": -123.7,
+            "pitch": 29.0,
+            "fov": 59
+          }
+        ],
+        "cues": [
+          {
+            "tick": 12,
+            "kind": "sound",
+            "asset": "minecraft:block.amethyst_block.break",
+            "at": {
+              "x": 221,
+              "y": 20,
+              "z": 134
+            }
+          },
+          {
+            "tick": 25,
+            "kind": "particle",
+            "asset": "minecraft:dragon_breath",
+            "at": {
+              "x": 221,
+              "y": 20,
+              "z": 134
+            },
+            "count": 40
+          },
+          {
+            "tick": 54,
+            "kind": "particle",
+            "asset": "minecraft:end_rod",
+            "at": {
+              "x": 222,
+              "y": 20,
+              "z": 135
+            },
+            "count": 48
+          }
+        ]
+      },
+      "outcome": {
+        "speaker": "King Edrin",
+        "text": "The crown is quiet. Did the village make it?",
+        "voice": "kingdom3_break_the_crown_s_hold_on_edrin_outcome",
+        "ticks": 67
+      }
+    },
+    {
+      "id": "tell_edrin_the_village_is_safe",
+      "title": "Tell Edrin the village is safe",
+      "kind": "talk",
+      "target": {
+        "x": 222,
+        "y": 19,
+        "z": 135
+      },
+      "checkpoint": {
+        "x": 223,
+        "y": 19,
+        "z": 144
+      },
+      "hint": "Approach Edrin on the throne floor. You can return together when the gate opens.",
+      "actor": "returned_king",
+      "decorate": [
+        {
+          "at": {
+            "x": 206,
+            "y": 20,
+            "z": 145
+          },
+          "block": "ochre_froglight"
+        },
+        {
+          "at": {
+            "x": 236,
+            "y": 20,
+            "z": 145
+          },
+          "block": "ochre_froglight"
+        },
+        {
+          "at": {
+            "x": 206,
+            "y": 20,
+            "z": 133
+          },
+          "block": "ochre_froglight"
+        },
+        {
+          "at": {
+            "x": 236,
+            "y": 20,
+            "z": 133
+          },
+          "block": "ochre_froglight"
+        }
+      ],
+      "cutscene": {
+        "audienceRadius": 22,
+        "letterbox": 10,
+        "fade": 9,
+        "frames": [
+          {
+            "tick": 0,
+            "x": 225,
+            "y": 22,
+            "z": 139,
+            "yaw": 143.1,
+            "pitch": 11.3,
+            "fov": 54,
+            "track": "returned_king"
+          },
+          {
+            "tick": 57,
+            "x": 229,
+            "y": 23,
+            "z": 141,
+            "yaw": 130.6,
+            "pitch": 12.2,
+            "fov": 61,
+            "track": "returned_king"
+          },
+          {
+            "tick": 111,
+            "x": 226,
+            "y": 24,
+            "z": 145,
+            "yaw": 158.2,
+            "pitch": 15.6,
+            "fov": 70,
+            "track": "returned_king"
+          }
+        ],
+        "cues": [
+          {
+            "tick": 25,
+            "kind": "pose",
+            "actor": "returned_king",
+            "pose": "signal"
+          },
+          {
+            "tick": 48,
+            "kind": "particle",
+            "asset": "minecraft:wax_on",
+            "at": {
+              "x": 221,
+              "y": 21,
+              "z": 134
+            },
+            "count": 36
+          }
+        ]
+      },
+      "outcome": {
+        "speaker": "King Edrin",
+        "text": "You brought my people home. Take the Dawn Seal. We will rebuild together.",
+        "voice": "kingdom3_tell_edrin_the_village_is_safe_outcome",
+        "ticks": 105
+      },
+      "proximity": 5
+    }
+  ],
+  "secrets": [
+    {
+      "id": "crownroad_hearth_tile",
+      "at": {
+        "x": 170,
+        "y": 10,
+        "z": 227
+      },
+      "name": "A mark beside the hearth",
+      "clue": {
+        "speaker": "Mara",
+        "text": "That scratch is a height mark. My daughter wants to be tall enough to reach the latch.",
+        "voice": "kingdom3_crownroad_hearth_tile",
+        "ticks": 93
+      }
+    },
+    {
+      "id": "crownroad_pump_marks",
+      "at": {
+        "x": 169,
+        "y": 11,
+        "z": 180
+      },
+      "name": "The old waterline",
+      "clue": {
+        "speaker": "The Ferryman",
+        "text": "That's how far the river rose. We marked it so the next crew would know.",
+        "voice": "kingdom3_crownroad_pump_marks",
+        "ticks": 99
+      }
+    },
+    {
+      "id": "crownroad_letters",
+      "at": {
+        "x": 244,
+        "y": 14,
+        "z": 143
+      },
+      "name": "A letter in the wall",
+      "clue": {
+        "speaker": "Lady Vale",
+        "text": "It's the king's evacuation order. He signed it before he ever put on the crown.",
+        "voice": "kingdom3_crownroad_letters",
+        "ticks": 97
+      }
+    }
+  ],
+  "habitats": [
+    {
+      "id": "bank_sheep",
+      "type": "sheep",
+      "at": {
+        "x": 186,
+        "y": 10,
+        "z": 234
+      },
+      "radius": 4,
+      "activation": 28
+    },
+    {
+      "id": "orchard_rabbit",
+      "type": "rabbit",
+      "at": {
+        "x": 173,
+        "y": 11,
+        "z": 180
+      },
+      "radius": 5,
+      "activation": 30
+    },
+    {
+      "id": "causeway_salmon",
+      "type": "salmon",
+      "at": {
+        "x": 167,
+        "y": 6,
+        "z": 199
+      },
+      "radius": 5,
+      "activation": 30
+    }
+  ],
+  "trophy": "The Dawn Seal",
+  "score": "kingdom3_beneath_the_water",
+  "scoreTicks": 960,
+  "music": {
+    "combat": "kingdom3_hold_the_bank",
+    "boss": "kingdom3_crown_of_ashes"
+  }
+}

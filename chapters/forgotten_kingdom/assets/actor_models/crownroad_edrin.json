@@ -1,0 +1,26 @@
+{
+  "boxes": [
+    {
+      "joint": "body",
+      "u": 0,
+      "v": 32,
+      "x": -4,
+      "y": 1,
+      "z": 2,
+      "width": 8,
+      "height": 12,
+      "depth": 1
+    },
+    {
+      "joint": "head",
+      "u": 0,
+      "v": 32,
+      "x": -4,
+      "y": -9,
+      "z": -4,
+      "width": 8,
+      "height": 2,
+      "depth": 8
+    }
+  ]
+}

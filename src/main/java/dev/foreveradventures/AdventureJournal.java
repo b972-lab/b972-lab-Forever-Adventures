@@ -32,6 +32,8 @@ final class AdventureJournal {
         int objective;
         int progress;
         Set<String> flags = new LinkedHashSet<>();
+        Set<String> residentVisits = new LinkedHashSet<>();
+        Map<String, AdventureResidents.Snapshot> residents = new LinkedHashMap<>();
     }
 
     record Anchor(String dimension, double x, double y, double z, float yaw, float pitch) {}
@@ -84,6 +86,12 @@ final class AdventureJournal {
                 || session.chapter == null || session.revision == null || session.members == null || session.owner == null
                 || session.stage == null || session.difficulty == null || session.flags == null || session.objective < 0 || session.progress < 0) {
                 throw new IOException("Damaged session entry in " + path);
+            }
+            if (session.residentVisits == null || session.residentVisits.size() > 16
+                || session.residentVisits.stream().anyMatch(id -> !Scenario.key(id))
+                || session.residents == null || session.residents.size() > 16 || session.residents.entrySet().stream()
+                .anyMatch(item -> !Scenario.key(item.getKey()) || item.getValue() == null || !item.getValue().valid())) {
+                throw new IOException("Damaged resident record in " + path);
             }
         }
         for (Visit visit : state.visits.values()) {

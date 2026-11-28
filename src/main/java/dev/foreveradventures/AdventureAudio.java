@@ -41,6 +41,15 @@ final class AdventureAudio {
         queue(player, chapter, line, true, onStart);
     }
 
+    void timed(ServerPlayer player, String chapter, Scenario.Line line) {
+        if (line == null) return;
+        var playback = players.computeIfAbsent(player.getUUID(), ignored -> new Playback());
+        playback.dialogue.clear();
+        if (playback.voice != null) stop(player, playback.voice, SoundSource.VOICE);
+        playback.until = server.getTickCount();
+        queue(player, chapter, line, true, null);
+    }
+
     private void queue(ServerPlayer player, String chapter, Scenario.Line line, boolean story, Consumer<ServerPlayer> onStart) {
         if (line == null) {
             if (onStart != null) onStart.accept(player);
@@ -52,21 +61,29 @@ final class AdventureAudio {
         if (playback.dialogue.size() < (story ? QUEUE_LIMIT * 4 : QUEUE_LIMIT)) {
             if (!clip.equals(playback.dialogue.peekLast())) playback.dialogue.add(clip);
         } else if (story) {
-            player.sendSystemMessage(Component.literal(line.speaker() + " · " + line.text()));
             if (onStart != null) onStart.accept(player);
         }
     }
 
-    void score(ServerPlayer player, AdventureCatalog.Chapter chapter) {
-        if (chapter.scenario().score() == null) return;
+    void score(ServerPlayer player, AdventureCatalog.Chapter chapter, String objective) {
+        var scene = chapter.scenario();
+        var music = scene.music();
+        String name = scene.score();
+        if (music != null) {
+            if ("combat".equals(objective) && music.combat() != null) name = music.combat();
+            else if ("boss".equals(objective) && music.boss() != null) name = music.boss();
+        }
+        if (name == null) return;
         Playback playback = players.computeIfAbsent(player.getUUID(), ignored -> new Playback());
-        ResourceLocation id = ForeverAdventures.id(chapter.manifest().id() + "." + chapter.scenario().score());
+        ResourceLocation id = ForeverAdventures.id(chapter.manifest().id() + "." + name);
         int tick = server.getTickCount();
         if (id.equals(playback.score) && tick - playback.scoreUntil < 0) return;
-        if (playback.score != null && !playback.score.equals(id)) stop(player, playback.score, SoundSource.MUSIC);
+        boolean enhanced = player.connection.hasChannel(BookNetwork.ScoreCue.TYPE);
+        if (!enhanced && playback.score != null && !playback.score.equals(id)) stop(player, playback.score, SoundSource.MUSIC);
         playback.score = id;
         playback.scoreUntil = tick + chapter.scenario().scoreTicks();
-        player.playNotifySound(SoundEvent.createVariableRangeEvent(id), SoundSource.MUSIC, .45f, 1);
+        if (enhanced) PacketDistributor.sendToPlayer(player, new BookNetwork.ScoreCue(id, false));
+        else player.playNotifySound(SoundEvent.createVariableRangeEvent(id), SoundSource.MUSIC, .45f, 1);
     }
 
     void tick(int now) {
@@ -80,7 +97,6 @@ final class AdventureAudio {
             var line = clip.line();
             playback.until = now + line.ticks() + 4;
             playback.voice = ForeverAdventures.id(clip.chapter() + "." + line.voice());
-            player.sendSystemMessage(Component.literal(line.speaker() + " · " + line.text()));
             if (clip.onStart != null) clip.onStart.accept(player);
             var caption = new BookNetwork.Caption(line.speaker(), line.text(), line.ticks());
             if (player.connection.hasChannel(BookNetwork.VoiceCue.TYPE)) {
@@ -106,7 +122,11 @@ final class AdventureAudio {
     void clear(ServerPlayer player) {
         var playback = players.remove(player.getUUID());
         if (playback == null) return;
-        if (playback.score != null) stop(player, playback.score, SoundSource.MUSIC);
+        if (playback.score != null) {
+            if (player.connection.hasChannel(BookNetwork.ScoreCue.TYPE)) {
+                PacketDistributor.sendToPlayer(player, new BookNetwork.ScoreCue(playback.score, true));
+            } else stop(player, playback.score, SoundSource.MUSIC);
+        }
         if (playback.voice != null) stop(player, playback.voice, SoundSource.VOICE);
         var clear = new BookNetwork.Caption("", "", 0);
         if (player.connection.hasChannel(BookNetwork.VoiceCue.TYPE)) {

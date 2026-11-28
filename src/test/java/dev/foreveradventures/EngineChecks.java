@@ -12,13 +12,39 @@ public final class EngineChecks {
     public static void main(String[] args) throws Exception {
         check("directional boss shapes", EngineChecks::shapes);
         check("invalid boss schema", EngineChecks::bossSchema);
+        check("managed boss attack and phase schema", EngineChecks::managedBoss);
+        check("combat roles, arena edges and scaling", EngineChecks::combatSchema);
         check("cinematic easing and angle wrap", EngineChecks::cinematic);
+        check("cinematic cuts preserve lens and actor target", EngineChecks::timeline);
+        check("portal themes keep independent shapes and bounds", EngineChecks::portalStyle);
         check("overlapping circuit reachability", EngineChecks::circuit);
         check("trade preserves cost on insufficient funds and full inventory", EngineChecks::tradeFailure);
         check("trade merges reward and never consumes a customized stack", EngineChecks::trade);
         check("original journal schema and stable trophies", EngineChecks::journal);
         check("deployment budgets, session cap and exact passive classification", EngineChecks::settings);
+        check("resident identity, overnight schedule and saved bounds", EngineChecks::residents);
+        check("scene wave orders the floor and pillar base before its roof", EngineChecks::transformOrder);
         System.out.println("Passed " + passed + " engine checks.");
+    }
+
+    private static void residents() {
+        var night = new AdventureResidents.Stop(new AdventureCatalog.Point(8, 5, 8), 40, null,
+            null, null, null, 2, 5, 22000, 2000);
+        require(night.available(2, 23200) && night.available(4, 1000), "Night availability wraps midnight");
+        require(!night.available(5, 1000) && !night.available(3, 5000), "Story and clock both gate the stop");
+        require(AdventureResidents.identity(1, "tessa").equals(AdventureResidents.identity(1, "tessa"))
+            && !AdventureResidents.identity(1, "tessa").equals(AdventureResidents.identity(2, "tessa")), "Stable slot-local identity");
+        require(new AdventureResidents.Snapshot(8.5, 5, 8.5, 1, 46).valid()
+            && !new AdventureResidents.Snapshot(Double.NaN, 5, 8, 1, 46).valid(), "Unsafe journal coordinate");
+    }
+
+    private static void transformOrder() {
+        var center = new AdventureCatalog.Point(20, 8, 20);
+        double base = AdventureTransformation.distance(new AdventureCatalog.Point(30, 8, 20), center);
+        require(AdventureTransformation.distance(new AdventureCatalog.Point(21, 7, 20), center) < base,
+            "Nearby floor applies before a far column");
+        require(AdventureTransformation.distance(new AdventureCatalog.Point(30, 13, 20), center) > base,
+            "Pillar builds from its foot");
     }
 
     private static void shapes() {
@@ -60,6 +86,70 @@ public final class EngineChecks {
         require(middle.eye().equals(new Vec3(6, 3, 7)) && Math.abs(middle.yaw()) == 180 && middle.pitch() == 20, "Camera midpoint");
         double early = AdventureCinematics.sample(frames, 10).x();
         require(early < 4.5 && early > 4, "Camera eases instead of snapping");
+    }
+
+    private static void managedBoss() throws Exception {
+        var blocks = new AdventureCatalog.Point(32, 24, 32);
+        var managed = new AdventureBoss.Moves(List.of(
+            new AdventureBoss.Phase(1, List.of(pattern("charge", 8, 1.4))),
+            new AdventureBoss.Phase(.45, List.of(pattern("volley", 9, 0)))),
+            true, new AdventureBoss.Moment(32, null, null, null, "signal", 1.4), 24, 14);
+        AdventureBoss.validate(managed, blocks);
+        var charged = AdventureBoss.Strike.aim(pattern("charge", 8, 1.4), Vec3.ZERO, new Vec3(7, 0, 0), 50);
+        require(charged.contains(new Vec3(6, 0, 1)) && !charged.contains(new Vec3(6, 0, 3)), "Charge corridor");
+        try {
+            AdventureBoss.validate(new AdventureBoss.Moves(managed.phases()), blocks);
+            throw new AssertionError("Managed attacks leaked into the older schema");
+        } catch (java.io.IOException expected) {
+            require(expected.getMessage().contains("attack"), "Managed schema should explain incompatible attacks");
+        }
+    }
+
+    private static void timeline() throws Exception {
+        var frames = List.of(new AdventureCinematics.Frame(0, 2, 4, 5, 0, 0, 78f, null, null),
+            new AdventureCinematics.Frame(40, 8, 4, 5, 40, 10, 52f, "cut", "boss"));
+        var scene = new AdventureCinematics.Cut(frames, 20, 14, 9, List.of(
+            new AdventureCinematics.Cue(25, "move", "boss", new AdventureCatalog.Point(6, 4, 5), null, null, null, null)));
+        AdventureCinematics.validate(scene, new AdventureCatalog.Point(32, 24, 32));
+        AdventureCinematics.validateActors(scene, java.util.Set.of(), true);
+        require(AdventureCinematics.sample(frames, 39).fov() == 78f, "Preserve lens before cut");
+        var cut = AdventureCinematics.sample(frames, 40);
+        require(cut.eye().equals(new Vec3(8, 4, 5)) && cut.fov() == 52f && "boss".equals(cut.track()), "Camera cut and track");
+    }
+
+    private static void portalStyle() throws Exception {
+        var tech = new Portals.Style("tech", "#64cdee", .95f, 1.2f);
+        Portals.Style.validate(tech);
+        require(tech.themeIndex() != Portals.Style.DEFAULT.themeIndex()
+            && tech.tint() == 0x64cdee && tech.rate() == 1.2f, "Independent portal appearance");
+        try {
+            Portals.Style.validate(new Portals.Style("tech", "#64cdee", 2f, 1.2f));
+            throw new AssertionError("Accepted a portal outside its safe maximum size");
+        } catch (java.io.IOException expected) {
+            require(expected.getMessage().contains("scale"), "Portal scale diagnostic");
+        }
+    }
+
+    private static void combatSchema() throws Exception {
+        var start = new AdventureCatalog.Point(2, 1, 2);
+        var end = new AdventureCatalog.Point(12, 7, 12);
+        var bounds = new AdventureCombat.Bounds(start, end);
+        var box = bounds.box(new net.minecraft.core.BlockPos(512, 48, 0));
+        require(box.contains(new Vec3(524.5, 55, 12.5)) && !box.contains(new Vec3(525, 55, 12.5)), "Exclusive arena edge");
+        for (String key : List.of("guard", "archer", "heavy", "assassin", "mage", "commander")) {
+            require(AdventureCombat.Role.find(key) != null, "Unknown authored role " + key);
+        }
+        var config = new AdventureCombat.Definition(bounds, null, null, null, 20, 12, null, null, null, null,
+            null, null, new AdventureCombat.Scaling(1.25, 1.0, .25), null);
+        var archer = new Scenario.Enemy("archer", start, 16, "Archer", null, config);
+        require(AdventureCombat.scaledHealth(archer, .8, .12, 3) == 24, "Difficulty and explicit party scale");
+        try {
+            var invalid = new Scenario.Enemy("archer", new AdventureCatalog.Point(13, 1, 2), 16, "Archer", null, config);
+            AdventureCombat.validate(invalid, new AdventureCatalog.Point(16, 16, 16));
+            throw new AssertionError("Accepted a home outside its combat arena");
+        } catch (java.io.IOException expected) {
+            require(expected.getMessage().contains("area"), "Arena rejection diagnostic");
+        }
     }
 
     private static void circuit() {

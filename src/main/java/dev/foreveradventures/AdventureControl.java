@@ -1,6 +1,11 @@
 package dev.foreveradventures;
 
 import com.mojang.serialization.MapCodec;
+import java.io.IOException;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.particles.SimpleParticleType;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.BlockGetter;
@@ -32,11 +37,33 @@ final class AdventureControl extends Block {
         registerDefaultState(stateDefinition.any().setValue(BlockStateProperties.LIT, false));
     }
 
-    static boolean active(BlockState state) { return state.getValue(BlockStateProperties.LIT); }
+    static boolean supports(BlockState state) { return state.getBlock() instanceof AdventureControl || state.is(Blocks.LEVER); }
 
-    static BlockState activate(BlockState state, boolean lit) { return state.setValue(BlockStateProperties.LIT, lit); }
+    static boolean active(BlockState state) {
+        return state.getValue(state.is(Blocks.LEVER) ? BlockStateProperties.POWERED : BlockStateProperties.LIT);
+    }
+
+    static BlockState activate(BlockState state, boolean lit) {
+        return state.setValue(state.is(Blocks.LEVER) ? BlockStateProperties.POWERED : BlockStateProperties.LIT, lit);
+    }
+
+    static void validate(Scenario.Control options) throws IOException {
+        if (options == null) return;
+        var item = options.requiredItem() == null ? null : ResourceLocation.tryParse(options.requiredItem());
+        var sound = options.sound() == null ? null : ResourceLocation.tryParse(options.sound());
+        var particle = options.particle() == null ? null : ResourceLocation.tryParse(options.particle());
+        AdventureCatalog.require(options.requiredItem() == null || item != null && BuiltInRegistries.ITEM.containsKey(item)
+            && BuiltInRegistries.ITEM.get(item) != net.minecraft.world.item.Items.AIR, "Unknown required control item");
+        AdventureCatalog.require(options.sound() == null || sound != null && BuiltInRegistries.SOUND_EVENT.containsKey(sound),
+            "Unknown control sound");
+        AdventureCatalog.require(options.particle() == null || particle != null
+            && BuiltInRegistries.PARTICLE_TYPE.getOptional(particle).orElse(null) instanceof SimpleParticleType, "Unknown control particle");
+        AdventureCatalog.require(options.cooldown() == null || options.cooldown() >= 4 && options.cooldown() <= 60, "Invalid control cooldown");
+    }
 
     static Component prompt(BlockState state) {
+        if (state.is(Blocks.LEVER)) return active(state) ? Component.literal("Lever engaged")
+            : Component.keybind("key.use").append(" · turn lever");
         String name = state.is(WINCH.get()) ? "bridge winch" : "wardstone";
         if (active(state)) return Component.literal(state.is(WINCH.get()) ? "Winch locked in place" : "Wardstone lit");
         return Component.keybind("key.use").append(" · " + name);

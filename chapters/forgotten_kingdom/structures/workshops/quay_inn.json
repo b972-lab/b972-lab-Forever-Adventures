@@ -1,0 +1,89 @@
+{
+  "purpose": "inn",
+  "theme": "timber-and-masonry",
+  "size": {
+    "x": 17,
+    "y": 12,
+    "z": 19
+  },
+  "footprint": {
+    "from": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "to": {
+      "x": 16,
+      "y": 0,
+      "z": 18
+    }
+  },
+  "entrance": {
+    "at": {
+      "x": 8,
+      "y": 1,
+      "z": 17
+    },
+    "facing": "south"
+  },
+  "rooms": [
+    {
+      "from": {
+        "x": 7,
+        "y": 1,
+        "z": 4
+      },
+      "to": {
+        "x": 9,
+        "y": 2,
+        "z": 16
+      }
+    }
+  ],
+  "roof": {
+    "from": {
+      "x": 0,
+      "y": 6,
+      "z": 0
+    },
+    "to": {
+      "x": 16,
+      "y": 10,
+      "z": 18
+    }
+  },
+  "clearance": 2,
+  "foundationDepth": 6,
+  "furniture": [
+    {
+      "x": 2,
+      "y": 1,
+      "z": 2
+    },
+    {
+      "x": 13,
+      "y": 1,
+      "z": 4
+    }
+  ],
+  "activity": [
+    {
+      "x": 8,
+      "y": 1,
+      "z": 5
+    }
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "landscaping": "Allow an apron and a path to the door.",
+  "neighbors": [
+    "yard",
+    "street",
+    "garden"
+  ],
+  "provenance": "Original Forever Adventures block plan"
+}

@@ -2,38 +2,264 @@
   "schema": 1,
   "id": "forgotten_kingdom",
   "title": "The Forgotten Kingdom",
-  "summary": "Help a village trapped by a curse. Follow its survivors to the castle and bring their king home. Bring a sword, shield and food.",
+  "summary": "Free the people of Bellward. Follow the quarry road, ring the abbey bell, and break the oath that has taken King Edrin. Bring armor, a sword, and food.",
   "requires": null,
   "maxPlayers": 5,
   "size": {
-    "x": 156,
-    "y": 70,
-    "z": 160
+    "x": 432,
+    "y": 80,
+    "z": 432
   },
   "start": {
-    "x": 55,
-    "y": 10,
-    "z": 9
+    "x": 356,
+    "y": 17,
+    "z": 369
   },
   "inventory": "keep",
   "portal": {
     "npc": "Sir Aldren",
-    "look": "kingdom_aldren",
-    "invitation": "King Edrin shut himself in the castle to save us. Now the curse is using him. Bring a sword and shield, then meet me at the lantern on the other side.",
+    "look": "bellward_aldren",
+    "invitation": "An oath has turned our king's guard against his own people. Come with me. There are families trapped at the mill.",
     "particle": "minecraft:wax_on",
-    "sound": "minecraft:block.amethyst_block.chime",
-    "seconds": 135,
+    "sound": "minecraft:block.bell.resonate",
+    "seconds": 180,
     "voice": {
       "speaker": "Sir Aldren",
-      "text": "King Edrin shut himself in the castle to save us. Now the curse is using him. Bring a sword and shield, then meet me at the lantern on the other side.",
-      "voice": "kingdom2_portal",
-      "ticks": 201
+      "text": "An oath has turned our king's guard against his own people. Come with me. There are families trapped at the mill.",
+      "voice": "bellward_portal",
+      "ticks": 143
+    },
+    "style": {
+      "theme": "rift",
+      "color": "#e8b37a",
+      "scale": 1.28,
+      "speed": 1.2
     }
   },
   "scaling": {
-    "easy": 0.6,
-    "normal": 1.0,
-    "hard": 1.35,
-    "perExtraPlayer": 0.22
-  }
+    "easy": 0.67,
+    "normal": 0.91,
+    "hard": 1.24,
+    "perExtraPlayer": 0.23
+  },
+  "startYaw": 145,
+  "connectBlocks": true,
+  "basins": [
+    {
+      "from": {
+        "x": 265,
+        "y": 10,
+        "z": 279
+      },
+      "to": {
+        "x": 277,
+        "y": 10,
+        "z": 280
+      }
+    },
+    {
+      "from": {
+        "x": 259,
+        "y": 10,
+        "z": 281
+      },
+      "to": {
+        "x": 282,
+        "y": 10,
+        "z": 282
+      }
+    },
+    {
+      "from": {
+        "x": 253,
+        "y": 9,
+        "z": 283
+      },
+      "to": {
+        "x": 290,
+        "y": 10,
+        "z": 284
+      }
+    },
+    {
+      "from": {
+        "x": 250,
+        "y": 9,
+        "z": 285
+      },
+      "to": {
+        "x": 295,
+        "y": 10,
+        "z": 287
+      }
+    },
+    {
+      "from": {
+        "x": 245,
+        "y": 9,
+        "z": 288
+      },
+      "to": {
+        "x": 297,
+        "y": 10,
+        "z": 290
+      }
+    },
+    {
+      "from": {
+        "x": 242,
+        "y": 8,
+        "z": 291
+      },
+      "to": {
+        "x": 300,
+        "y": 10,
+        "z": 294
+      }
+    },
+    {
+      "from": {
+        "x": 238,
+        "y": 8,
+        "z": 295
+      },
+      "to": {
+        "x": 299,
+        "y": 10,
+        "z": 297
+      }
+    },
+    {
+      "from": {
+        "x": 239,
+        "y": 8,
+        "z": 298
+      },
+      "to": {
+        "x": 296,
+        "y": 10,
+        "z": 300
+      }
+    },
+    {
+      "from": {
+        "x": 243,
+        "y": 9,
+        "z": 301
+      },
+      "to": {
+        "x": 299,
+        "y": 10,
+        "z": 303
+      }
+    },
+    {
+      "from": {
+        "x": 248,
+        "y": 9,
+        "z": 304
+      },
+      "to": {
+        "x": 293,
+        "y": 10,
+        "z": 305
+      }
+    },
+    {
+      "from": {
+        "x": 253,
+        "y": 9,
+        "z": 306
+      },
+      "to": {
+        "x": 289,
+        "y": 10,
+        "z": 307
+      }
+    },
+    {
+      "from": {
+        "x": 255,
+        "y": 9,
+        "z": 308
+      },
+      "to": {
+        "x": 286,
+        "y": 10,
+        "z": 309
+      }
+    },
+    {
+      "from": {
+        "x": 257,
+        "y": 10,
+        "z": 310
+      },
+      "to": {
+        "x": 283,
+        "y": 10,
+        "z": 311
+      }
+    },
+    {
+      "from": {
+        "x": 263,
+        "y": 10,
+        "z": 312
+      },
+      "to": {
+        "x": 278,
+        "y": 10,
+        "z": 313
+      }
+    },
+    {
+      "from": {
+        "x": 339,
+        "y": 12,
+        "z": 333
+      },
+      "to": {
+        "x": 343,
+        "y": 12,
+        "z": 337
+      }
+    },
+    {
+      "from": {
+        "x": 341,
+        "y": 13,
+        "z": 335
+      },
+      "to": {
+        "x": 341,
+        "y": 15,
+        "z": 335
+      }
+    },
+    {
+      "from": {
+        "x": 159,
+        "y": 21,
+        "z": 212
+      },
+      "to": {
+        "x": 163,
+        "y": 21,
+        "z": 216
+      }
+    },
+    {
+      "from": {
+        "x": 161,
+        "y": 22,
+        "z": 214
+      },
+      "to": {
+        "x": 161,
+        "y": 24,
+        "z": 214
+      }
+    }
+  ]
 }

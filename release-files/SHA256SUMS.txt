@@ -1,0 +1,5 @@
+575c53a028efe351480fb004637bcc7cfd2cc100d5dc11bcbc40419d7fe48461  forever-adventures-1.0.4-living-bellward-playtest.1.jar
+aad7bce5aea3086879cbdd959ff840131125cd9a2659a8d71fac5f65dd6114a2  architecture-before-after.jpg
+c9d13503b54f0526434736ed33c23f0b68cc3c313ac80c58ddff9110d6667742  forever-adventures-1.0.4-living-bellward-playtest.1-source.zip
+0c06ed1feb92f4905c05be445d031c4d67323e271bca66728481de2d126989c7  forever-adventures-1.0.4-living-bellward-playtest.1-evidence.zip
+61edb0b101824d40028dd730143820ac8f3c3f8935828cb3f16d2591f58652dc  LIVING_BELLWARD_PLAYTEST.md
