@@ -9,7 +9,8 @@ import sys
 from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile
 from assemble_chapters import ROOT
 
-VERSION = '1.0.0'
+VERSION = next(line.split('=', 1)[1].strip() for line in (ROOT / 'gradle.properties').read_text().splitlines()
+               if line.startswith('mod_version='))
 JAR_NAME = f'forever-adventures-{VERSION}.jar'
 
 

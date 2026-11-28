@@ -1,16 +1,30 @@
 {
   "expectedObjectiveOrder": [
-    "meet_sir_aldren",
-    "find_mara_at_the_inn",
-    "clear_the_village_square",
-    "light_the_village_wardstones",
-    "find_oren_at_the_bridge",
-    "open_the_bridge_gate",
-    "clear_the_castle_courtyard",
-    "enter_the_throne_hall",
-    "break_the_crown_s_hold",
-    "speak_to_the_king"
+    "meet_the_knight_at_the_pass",
+    "find_mara_at_the_green_roof_inn",
+    "drive_the_soldiers_out_of_the_market",
+    "speak_to_the_ferryman",
+    "open_the_causeway",
+    "cross_to_the_red_roof_pump_house",
+    "restart_the_pumps",
+    "break_the_ambush_at_the_orchard",
+    "talk_to_captain_rowan",
+    "light_the_watch_signal",
+    "raise_the_fortress_gate",
+    "defeat_the_crown_s_garrison",
+    "find_lady_vale_in_the_steward_s_house",
+    "open_the_audience_hall",
+    "break_the_crown_s_hold_on_edrin",
+    "tell_edrin_the_village_is_safe"
   ],
-  "minimumSecrets": 2,
-  "expectedTrophy": "The Dawn Seal"
+  "minimumSecrets": 3,
+  "expectedTrophy": "The Dawn Seal",
+  "expectedEnemyRoles": [
+    "guard",
+    "archer",
+    "assassin",
+    "heavy",
+    "mage",
+    "commander"
+  ]
 }

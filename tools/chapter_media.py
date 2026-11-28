@@ -2,13 +2,13 @@
 """Render original chapter dialogue and scores. Requires Kokoro for new narration, ffmpeg, ffprobe and NumPy."""
 import argparse
 import os
-import runpy
 import subprocess
 import tempfile
 import wave
 
 import numpy as np
 from assemble_chapters import ROOT, MOD, read, write
+from author_chapter import load_author
 
 SAMPLE_RATE = 22050
 
@@ -78,7 +78,7 @@ def generate(chapter):
     existing = read(bank) if bank.exists() else {}
     assets = {}
     pinned = {}
-    author = runpy.run_path(str(folder / 'author.py'))
+    author = load_author(folder)
     voices = author.get('VOICES', {})
     neural = None
     archive = folder / 'revisions'
@@ -89,6 +89,8 @@ def generate(chapter):
                 pinned[line['voice']] = line
             required = {line['voice'] for line in dialogue_lines([read(revision / 'manifest.json'), archived])}
             required.add(archived['score'])
+            required.update((archived.get('music') or {}).values())
+            required.discard(None)
             for voice in required:
                 event = f'{chapter}.{voice}'
                 if event in existing:
@@ -124,9 +126,11 @@ def generate(chapter):
             ]))
             line['ticks'] = max(20, int(duration * 20) + 3)
             assets[f'{chapter}.{key}'] = {'sounds': [f'{MOD}:{chapter}/{key}']}
-        if story.get('score') and f'{chapter}.{story["score"]}' not in assets:
-            key = story['score']
-            ambient(wav, chapter, author.get("MUSIC"))
+        scores = {story.get('score'), *(story.get('music') or {}).values()} - {None}
+        for key in sorted(scores):
+            if f'{chapter}.{key}' in assets:
+                continue
+            ambient(wav, chapter, author.get('SCORES', {}).get(key, author.get('MUSIC')))
             run('ffmpeg', '-nostdin', '-loglevel', 'error', '-y', '-i', wav,
                 '-c:a', 'libvorbis', '-q:a', '4', str(target / (key + '.ogg')))
             story['scoreTicks'] = 960

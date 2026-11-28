@@ -3,7 +3,7 @@ loaderVersion="[4,)"
 license="All Rights Reserved"
 [[mods]]
 modId="forever_adventures"
-version="1.0.0"
+version="${mod_version}"
 displayName="Forever Adventures"
 description="Books, portals, and instanced adventures."
 [[dependencies.forever_adventures]]

@@ -1,135 +1,27 @@
 {
-  "forgotten_kingdom.under_the_pines_outcome": {
+  "forgotten_kingdom.kingdom2_memorial": {
     "sounds": [
-      "forever_adventures:forgotten_kingdom/under_the_pines_outcome"
+      "forever_adventures:forgotten_kingdom/kingdom2_memorial"
     ]
   },
-  "forgotten_kingdom.tribute": {
+  "forgotten_kingdom.kingdom2_tribute": {
     "sounds": [
-      "forever_adventures:forgotten_kingdom/tribute"
+      "forever_adventures:forgotten_kingdom/kingdom2_tribute"
     ]
   },
-  "forgotten_kingdom.through_the_old_gate_outcome": {
+  "forgotten_kingdom.kingdom2_enter_the_throne_hall_outcome": {
     "sounds": [
-      "forever_adventures:forgotten_kingdom/through_the_old_gate_outcome"
+      "forever_adventures:forgotten_kingdom/kingdom2_enter_the_throne_hall_outcome"
     ]
   },
-  "forgotten_kingdom.a_light_in_the_grove_outcome": {
+  "forgotten_kingdom.kingdom2_speak_to_the_king_outcome": {
     "sounds": [
-      "forever_adventures:forgotten_kingdom/a_light_in_the_grove_outcome"
+      "forever_adventures:forgotten_kingdom/kingdom2_speak_to_the_king_outcome"
     ]
   },
-  "forgotten_kingdom.mara_lore": {
+  "forgotten_kingdom.kingdom2_find_mara_at_the_inn_outcome": {
     "sounds": [
-      "forever_adventures:forgotten_kingdom/mara_lore"
-    ]
-  },
-  "forgotten_kingdom.the_last_door_open_outcome": {
-    "sounds": [
-      "forever_adventures:forgotten_kingdom/the_last_door_open_outcome"
-    ]
-  },
-  "forgotten_kingdom.portal": {
-    "sounds": [
-      "forever_adventures:forgotten_kingdom/portal"
-    ]
-  },
-  "forgotten_kingdom.edrin_s_guard_outcome": {
-    "sounds": [
-      "forever_adventures:forgotten_kingdom/edrin_s_guard_outcome"
-    ]
-  },
-  "forgotten_kingdom.the_crown_in_shadow_outcome": {
-    "sounds": [
-      "forever_adventures:forgotten_kingdom/the_crown_in_shadow_outcome"
-    ]
-  },
-  "forgotten_kingdom.thornmere_lament": {
-    "sounds": [
-      {
-        "name": "forever_adventures:forgotten_kingdom/thornmere_lament",
-        "stream": true
-      }
-    ]
-  },
-  "forgotten_kingdom.oren_greeting": {
-    "sounds": [
-      "forever_adventures:forgotten_kingdom/oren_greeting"
-    ]
-  },
-  "forgotten_kingdom.aldren_lore": {
-    "sounds": [
-      "forever_adventures:forgotten_kingdom/aldren_lore"
-    ]
-  },
-  "forgotten_kingdom.memorial": {
-    "sounds": [
-      "forever_adventures:forgotten_kingdom/memorial"
-    ]
-  },
-  "forgotten_kingdom.the_arrow_walk_outcome": {
-    "sounds": [
-      "forever_adventures:forgotten_kingdom/the_arrow_walk_outcome"
-    ]
-  },
-  "forgotten_kingdom.oren_lore": {
-    "sounds": [
-      "forever_adventures:forgotten_kingdom/oren_lore"
-    ]
-  },
-  "forgotten_kingdom.aldren_greeting": {
-    "sounds": [
-      "forever_adventures:forgotten_kingdom/aldren_greeting"
-    ]
-  },
-  "forgotten_kingdom.king_greeting": {
-    "sounds": [
-      "forever_adventures:forgotten_kingdom/king_greeting"
-    ]
-  },
-  "forgotten_kingdom.the_cursed_watch_outcome": {
-    "sounds": [
-      "forever_adventures:forgotten_kingdom/the_cursed_watch_outcome"
-    ]
-  },
-  "forgotten_kingdom.relight_the_courtyard_cue": {
-    "sounds": [
-      "forever_adventures:forgotten_kingdom/relight_the_courtyard_cue"
-    ]
-  },
-  "forgotten_kingdom.a_kingdom_wakes_outcome": {
-    "sounds": [
-      "forever_adventures:forgotten_kingdom/a_kingdom_wakes_outcome"
-    ]
-  },
-  "forgotten_kingdom.three_wardstones_outcome": {
-    "sounds": [
-      "forever_adventures:forgotten_kingdom/three_wardstones_outcome"
-    ]
-  },
-  "forgotten_kingdom.mara_greeting": {
-    "sounds": [
-      "forever_adventures:forgotten_kingdom/mara_greeting"
-    ]
-  },
-  "forgotten_kingdom.a_knight_s_welcome_outcome": {
-    "sounds": [
-      "forever_adventures:forgotten_kingdom/a_knight_s_welcome_outcome"
-    ]
-  },
-  "forgotten_kingdom.kingdom2_portal": {
-    "sounds": [
-      "forever_adventures:forgotten_kingdom/kingdom2_portal"
-    ]
-  },
-  "forgotten_kingdom.kingdom2_aldren_greeting": {
-    "sounds": [
-      "forever_adventures:forgotten_kingdom/kingdom2_aldren_greeting"
-    ]
-  },
-  "forgotten_kingdom.kingdom2_aldren_lore": {
-    "sounds": [
-      "forever_adventures:forgotten_kingdom/kingdom2_aldren_lore"
+      "forever_adventures:forgotten_kingdom/kingdom2_find_mara_at_the_inn_outcome"
     ]
   },
   "forgotten_kingdom.kingdom2_mara_greeting": {
@@ -137,34 +29,14 @@
       "forever_adventures:forgotten_kingdom/kingdom2_mara_greeting"
     ]
   },
-  "forgotten_kingdom.kingdom2_mara_lore": {
+  "forgotten_kingdom.kingdom2_open_the_bridge_gate_outcome": {
     "sounds": [
-      "forever_adventures:forgotten_kingdom/kingdom2_mara_lore"
+      "forever_adventures:forgotten_kingdom/kingdom2_open_the_bridge_gate_outcome"
     ]
   },
-  "forgotten_kingdom.kingdom2_oren_greeting": {
+  "forgotten_kingdom.kingdom2_find_oren_at_the_bridge_outcome": {
     "sounds": [
-      "forever_adventures:forgotten_kingdom/kingdom2_oren_greeting"
-    ]
-  },
-  "forgotten_kingdom.kingdom2_oren_lore": {
-    "sounds": [
-      "forever_adventures:forgotten_kingdom/kingdom2_oren_lore"
-    ]
-  },
-  "forgotten_kingdom.kingdom2_king_greeting": {
-    "sounds": [
-      "forever_adventures:forgotten_kingdom/kingdom2_king_greeting"
-    ]
-  },
-  "forgotten_kingdom.kingdom2_meet_sir_aldren_outcome": {
-    "sounds": [
-      "forever_adventures:forgotten_kingdom/kingdom2_meet_sir_aldren_outcome"
-    ]
-  },
-  "forgotten_kingdom.kingdom2_find_mara_at_the_inn_outcome": {
-    "sounds": [
-      "forever_adventures:forgotten_kingdom/kingdom2_find_mara_at_the_inn_outcome"
+      "forever_adventures:forgotten_kingdom/kingdom2_find_oren_at_the_bridge_outcome"
     ]
   },
   "forgotten_kingdom.kingdom2_clear_the_village_square_outcome": {
@@ -177,14 +49,42 @@
       "forever_adventures:forgotten_kingdom/kingdom2_light_the_village_wardstones_outcome"
     ]
   },
-  "forgotten_kingdom.kingdom2_find_oren_at_the_bridge_outcome": {
+  "forgotten_kingdom.kingdom2_aldren_lore": {
     "sounds": [
-      "forever_adventures:forgotten_kingdom/kingdom2_find_oren_at_the_bridge_outcome"
+      "forever_adventures:forgotten_kingdom/kingdom2_aldren_lore"
     ]
   },
-  "forgotten_kingdom.kingdom2_open_the_bridge_gate_outcome": {
+  "forgotten_kingdom.kingdom2_mara_lore": {
     "sounds": [
-      "forever_adventures:forgotten_kingdom/kingdom2_open_the_bridge_gate_outcome"
+      "forever_adventures:forgotten_kingdom/kingdom2_mara_lore"
+    ]
+  },
+  "forgotten_kingdom.kingdom2_meet_sir_aldren_outcome": {
+    "sounds": [
+      "forever_adventures:forgotten_kingdom/kingdom2_meet_sir_aldren_outcome"
+    ]
+  },
+  "forgotten_kingdom.kingdom2_oren_greeting": {
+    "sounds": [
+      "forever_adventures:forgotten_kingdom/kingdom2_oren_greeting"
+    ]
+  },
+  "forgotten_kingdom.kingdom2_king_greeting": {
+    "sounds": [
+      "forever_adventures:forgotten_kingdom/kingdom2_king_greeting"
+    ]
+  },
+  "forgotten_kingdom.kingdom2_thornmere_at_dawn": {
+    "sounds": [
+      {
+        "name": "forever_adventures:forgotten_kingdom/kingdom2_thornmere_at_dawn",
+        "stream": true
+      }
+    ]
+  },
+  "forgotten_kingdom.kingdom2_aldren_greeting": {
+    "sounds": [
+      "forever_adventures:forgotten_kingdom/kingdom2_aldren_greeting"
     ]
   },
   "forgotten_kingdom.kingdom2_clear_the_castle_courtyard_outcome": {
@@ -192,9 +92,9 @@
       "forever_adventures:forgotten_kingdom/kingdom2_clear_the_castle_courtyard_outcome"
     ]
   },
-  "forgotten_kingdom.kingdom2_enter_the_throne_hall_outcome": {
+  "forgotten_kingdom.kingdom2_portal": {
     "sounds": [
-      "forever_adventures:forgotten_kingdom/kingdom2_enter_the_throne_hall_outcome"
+      "forever_adventures:forgotten_kingdom/kingdom2_portal"
     ]
   },
   "forgotten_kingdom.kingdom2_break_the_crown_s_hold_outcome": {
@@ -202,25 +102,299 @@
       "forever_adventures:forgotten_kingdom/kingdom2_break_the_crown_s_hold_outcome"
     ]
   },
-  "forgotten_kingdom.kingdom2_speak_to_the_king_outcome": {
+  "forgotten_kingdom.kingdom2_oren_lore": {
     "sounds": [
-      "forever_adventures:forgotten_kingdom/kingdom2_speak_to_the_king_outcome"
+      "forever_adventures:forgotten_kingdom/kingdom2_oren_lore"
     ]
   },
-  "forgotten_kingdom.kingdom2_memorial": {
+  "forgotten_kingdom.under_the_pines_outcome": {
     "sounds": [
-      "forever_adventures:forgotten_kingdom/kingdom2_memorial"
+      "forever_adventures:forgotten_kingdom/under_the_pines_outcome"
     ]
   },
-  "forgotten_kingdom.kingdom2_tribute": {
+  "forgotten_kingdom.king_greeting": {
     "sounds": [
-      "forever_adventures:forgotten_kingdom/kingdom2_tribute"
+      "forever_adventures:forgotten_kingdom/king_greeting"
     ]
   },
-  "forgotten_kingdom.kingdom2_thornmere_at_dawn": {
+  "forgotten_kingdom.relight_the_courtyard_cue": {
+    "sounds": [
+      "forever_adventures:forgotten_kingdom/relight_the_courtyard_cue"
+    ]
+  },
+  "forgotten_kingdom.the_arrow_walk_outcome": {
+    "sounds": [
+      "forever_adventures:forgotten_kingdom/the_arrow_walk_outcome"
+    ]
+  },
+  "forgotten_kingdom.the_last_door_open_outcome": {
+    "sounds": [
+      "forever_adventures:forgotten_kingdom/the_last_door_open_outcome"
+    ]
+  },
+  "forgotten_kingdom.three_wardstones_outcome": {
+    "sounds": [
+      "forever_adventures:forgotten_kingdom/three_wardstones_outcome"
+    ]
+  },
+  "forgotten_kingdom.aldren_lore": {
+    "sounds": [
+      "forever_adventures:forgotten_kingdom/aldren_lore"
+    ]
+  },
+  "forgotten_kingdom.oren_greeting": {
+    "sounds": [
+      "forever_adventures:forgotten_kingdom/oren_greeting"
+    ]
+  },
+  "forgotten_kingdom.oren_lore": {
+    "sounds": [
+      "forever_adventures:forgotten_kingdom/oren_lore"
+    ]
+  },
+  "forgotten_kingdom.a_light_in_the_grove_outcome": {
+    "sounds": [
+      "forever_adventures:forgotten_kingdom/a_light_in_the_grove_outcome"
+    ]
+  },
+  "forgotten_kingdom.a_kingdom_wakes_outcome": {
+    "sounds": [
+      "forever_adventures:forgotten_kingdom/a_kingdom_wakes_outcome"
+    ]
+  },
+  "forgotten_kingdom.mara_greeting": {
+    "sounds": [
+      "forever_adventures:forgotten_kingdom/mara_greeting"
+    ]
+  },
+  "forgotten_kingdom.thornmere_lament": {
     "sounds": [
       {
-        "name": "forever_adventures:forgotten_kingdom/kingdom2_thornmere_at_dawn",
+        "name": "forever_adventures:forgotten_kingdom/thornmere_lament",
+        "stream": true
+      }
+    ]
+  },
+  "forgotten_kingdom.through_the_old_gate_outcome": {
+    "sounds": [
+      "forever_adventures:forgotten_kingdom/through_the_old_gate_outcome"
+    ]
+  },
+  "forgotten_kingdom.the_cursed_watch_outcome": {
+    "sounds": [
+      "forever_adventures:forgotten_kingdom/the_cursed_watch_outcome"
+    ]
+  },
+  "forgotten_kingdom.aldren_greeting": {
+    "sounds": [
+      "forever_adventures:forgotten_kingdom/aldren_greeting"
+    ]
+  },
+  "forgotten_kingdom.edrin_s_guard_outcome": {
+    "sounds": [
+      "forever_adventures:forgotten_kingdom/edrin_s_guard_outcome"
+    ]
+  },
+  "forgotten_kingdom.mara_lore": {
+    "sounds": [
+      "forever_adventures:forgotten_kingdom/mara_lore"
+    ]
+  },
+  "forgotten_kingdom.memorial": {
+    "sounds": [
+      "forever_adventures:forgotten_kingdom/memorial"
+    ]
+  },
+  "forgotten_kingdom.a_knight_s_welcome_outcome": {
+    "sounds": [
+      "forever_adventures:forgotten_kingdom/a_knight_s_welcome_outcome"
+    ]
+  },
+  "forgotten_kingdom.tribute": {
+    "sounds": [
+      "forever_adventures:forgotten_kingdom/tribute"
+    ]
+  },
+  "forgotten_kingdom.portal": {
+    "sounds": [
+      "forever_adventures:forgotten_kingdom/portal"
+    ]
+  },
+  "forgotten_kingdom.the_crown_in_shadow_outcome": {
+    "sounds": [
+      "forever_adventures:forgotten_kingdom/the_crown_in_shadow_outcome"
+    ]
+  },
+  "forgotten_kingdom.kingdom3_portal": {
+    "sounds": [
+      "forever_adventures:forgotten_kingdom/kingdom3_portal"
+    ]
+  },
+  "forgotten_kingdom.kingdom3_aldren_greeting": {
+    "sounds": [
+      "forever_adventures:forgotten_kingdom/kingdom3_aldren_greeting"
+    ]
+  },
+  "forgotten_kingdom.kingdom3_aldren_approach": {
+    "sounds": [
+      "forever_adventures:forgotten_kingdom/kingdom3_aldren_approach"
+    ]
+  },
+  "forgotten_kingdom.kingdom3_mara_greeting": {
+    "sounds": [
+      "forever_adventures:forgotten_kingdom/kingdom3_mara_greeting"
+    ]
+  },
+  "forgotten_kingdom.kingdom3_ferryman_greeting": {
+    "sounds": [
+      "forever_adventures:forgotten_kingdom/kingdom3_ferryman_greeting"
+    ]
+  },
+  "forgotten_kingdom.kingdom3_rowan_greeting": {
+    "sounds": [
+      "forever_adventures:forgotten_kingdom/kingdom3_rowan_greeting"
+    ]
+  },
+  "forgotten_kingdom.kingdom3_steward_greeting": {
+    "sounds": [
+      "forever_adventures:forgotten_kingdom/kingdom3_steward_greeting"
+    ]
+  },
+  "forgotten_kingdom.kingdom3_returned_king_greeting": {
+    "sounds": [
+      "forever_adventures:forgotten_kingdom/kingdom3_returned_king_greeting"
+    ]
+  },
+  "forgotten_kingdom.kingdom3_meet_the_knight_at_the_pass_outcome": {
+    "sounds": [
+      "forever_adventures:forgotten_kingdom/kingdom3_meet_the_knight_at_the_pass_outcome"
+    ]
+  },
+  "forgotten_kingdom.kingdom3_find_mara_at_the_green_roof_inn_outcome": {
+    "sounds": [
+      "forever_adventures:forgotten_kingdom/kingdom3_find_mara_at_the_green_roof_inn_outcome"
+    ]
+  },
+  "forgotten_kingdom.kingdom3_drive_the_soldiers_out_of_the_market_outcome": {
+    "sounds": [
+      "forever_adventures:forgotten_kingdom/kingdom3_drive_the_soldiers_out_of_the_market_outcome"
+    ]
+  },
+  "forgotten_kingdom.kingdom3_speak_to_the_ferryman_outcome": {
+    "sounds": [
+      "forever_adventures:forgotten_kingdom/kingdom3_speak_to_the_ferryman_outcome"
+    ]
+  },
+  "forgotten_kingdom.kingdom3_open_the_causeway_outcome": {
+    "sounds": [
+      "forever_adventures:forgotten_kingdom/kingdom3_open_the_causeway_outcome"
+    ]
+  },
+  "forgotten_kingdom.kingdom3_cross_to_the_red_roof_pump_house_outcome": {
+    "sounds": [
+      "forever_adventures:forgotten_kingdom/kingdom3_cross_to_the_red_roof_pump_house_outcome"
+    ]
+  },
+  "forgotten_kingdom.kingdom3_restart_the_pumps_outcome": {
+    "sounds": [
+      "forever_adventures:forgotten_kingdom/kingdom3_restart_the_pumps_outcome"
+    ]
+  },
+  "forgotten_kingdom.kingdom3_break_the_ambush_at_the_orchard_outcome": {
+    "sounds": [
+      "forever_adventures:forgotten_kingdom/kingdom3_break_the_ambush_at_the_orchard_outcome"
+    ]
+  },
+  "forgotten_kingdom.kingdom3_talk_to_captain_rowan_outcome": {
+    "sounds": [
+      "forever_adventures:forgotten_kingdom/kingdom3_talk_to_captain_rowan_outcome"
+    ]
+  },
+  "forgotten_kingdom.kingdom3_light_the_watch_signal_outcome": {
+    "sounds": [
+      "forever_adventures:forgotten_kingdom/kingdom3_light_the_watch_signal_outcome"
+    ]
+  },
+  "forgotten_kingdom.kingdom3_raise_the_fortress_gate_outcome": {
+    "sounds": [
+      "forever_adventures:forgotten_kingdom/kingdom3_raise_the_fortress_gate_outcome"
+    ]
+  },
+  "forgotten_kingdom.kingdom3_defeat_the_crown_s_garrison_outcome": {
+    "sounds": [
+      "forever_adventures:forgotten_kingdom/kingdom3_defeat_the_crown_s_garrison_outcome"
+    ]
+  },
+  "forgotten_kingdom.kingdom3_find_lady_vale_in_the_steward_s_house_outcome": {
+    "sounds": [
+      "forever_adventures:forgotten_kingdom/kingdom3_find_lady_vale_in_the_steward_s_house_outcome"
+    ]
+  },
+  "forgotten_kingdom.kingdom3_open_the_audience_hall_outcome": {
+    "sounds": [
+      "forever_adventures:forgotten_kingdom/kingdom3_open_the_audience_hall_outcome"
+    ]
+  },
+  "forgotten_kingdom.kingdom3_throne_intro": {
+    "sounds": [
+      "forever_adventures:forgotten_kingdom/kingdom3_throne_intro"
+    ]
+  },
+  "forgotten_kingdom.kingdom3_throne_second": {
+    "sounds": [
+      "forever_adventures:forgotten_kingdom/kingdom3_throne_second"
+    ]
+  },
+  "forgotten_kingdom.kingdom3_throne_third": {
+    "sounds": [
+      "forever_adventures:forgotten_kingdom/kingdom3_throne_third"
+    ]
+  },
+  "forgotten_kingdom.kingdom3_break_the_crown_s_hold_on_edrin_outcome": {
+    "sounds": [
+      "forever_adventures:forgotten_kingdom/kingdom3_break_the_crown_s_hold_on_edrin_outcome"
+    ]
+  },
+  "forgotten_kingdom.kingdom3_tell_edrin_the_village_is_safe_outcome": {
+    "sounds": [
+      "forever_adventures:forgotten_kingdom/kingdom3_tell_edrin_the_village_is_safe_outcome"
+    ]
+  },
+  "forgotten_kingdom.kingdom3_crownroad_hearth_tile": {
+    "sounds": [
+      "forever_adventures:forgotten_kingdom/kingdom3_crownroad_hearth_tile"
+    ]
+  },
+  "forgotten_kingdom.kingdom3_crownroad_pump_marks": {
+    "sounds": [
+      "forever_adventures:forgotten_kingdom/kingdom3_crownroad_pump_marks"
+    ]
+  },
+  "forgotten_kingdom.kingdom3_crownroad_letters": {
+    "sounds": [
+      "forever_adventures:forgotten_kingdom/kingdom3_crownroad_letters"
+    ]
+  },
+  "forgotten_kingdom.kingdom3_beneath_the_water": {
+    "sounds": [
+      {
+        "name": "forever_adventures:forgotten_kingdom/kingdom3_beneath_the_water",
+        "stream": true
+      }
+    ]
+  },
+  "forgotten_kingdom.kingdom3_crown_of_ashes": {
+    "sounds": [
+      {
+        "name": "forever_adventures:forgotten_kingdom/kingdom3_crown_of_ashes",
+        "stream": true
+      }
+    ]
+  },
+  "forgotten_kingdom.kingdom3_hold_the_bank": {
+    "sounds": [
+      {
+        "name": "forever_adventures:forgotten_kingdom/kingdom3_hold_the_bank",
         "stream": true
       }
     ]

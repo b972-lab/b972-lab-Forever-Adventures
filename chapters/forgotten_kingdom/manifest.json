@@ -2,38 +2,50 @@
   "schema": 1,
   "id": "forgotten_kingdom",
   "title": "The Forgotten Kingdom",
-  "summary": "Help a village trapped by a curse. Follow its survivors to the castle and bring their king home. Bring a sword, shield and food.",
+  "summary": "Cross a flooded valley, light the watchfires, and rescue King Edrin from the crown that has taken him. Bring a sword, shield, and food.",
   "requires": null,
   "maxPlayers": 5,
   "size": {
-    "x": 156,
-    "y": 70,
-    "z": 160
+    "x": 152,
+    "y": 64,
+    "z": 156
   },
   "start": {
-    "x": 55,
-    "y": 10,
-    "z": 9
+    "x": 96,
+    "y": 12,
+    "z": 145
   },
   "inventory": "keep",
   "portal": {
     "npc": "Sir Aldren",
-    "look": "kingdom_aldren",
-    "invitation": "King Edrin shut himself in the castle to save us. Now the curse is using him. Bring a sword and shield, then meet me at the lantern on the other side.",
-    "particle": "minecraft:wax_on",
-    "sound": "minecraft:block.amethyst_block.chime",
+    "look": "crownroad_aldren",
+    "invitation": "The river gates are shut, and the crown has turned our king against us. Come with me. The village is still alive.",
+    "particle": "minecraft:enchant",
+    "sound": "minecraft:block.respawn_anchor.charge",
     "seconds": 135,
     "voice": {
       "speaker": "Sir Aldren",
-      "text": "King Edrin shut himself in the castle to save us. Now the curse is using him. Bring a sword and shield, then meet me at the lantern on the other side.",
-      "voice": "kingdom2_portal",
-      "ticks": 201
+      "text": "The river gates are shut, and the crown has turned our king against us. Come with me. The village is still alive.",
+      "voice": "kingdom3_portal",
+      "ticks": 149
+    },
+    "style": {
+      "theme": "rift",
+      "color": "#41efd1",
+      "scale": 1.24,
+      "speed": 1.28
     }
   },
   "scaling": {
-    "easy": 0.6,
-    "normal": 1.0,
-    "hard": 1.35,
-    "perExtraPlayer": 0.22
-  }
+    "easy": 0.66,
+    "normal": 0.95,
+    "hard": 1.32,
+    "perExtraPlayer": 0.24
+  },
+  "atmosphere": {
+    "fog": "#a9bcc5",
+    "near": 43,
+    "far": 134
+  },
+  "startYaw": 150
 }

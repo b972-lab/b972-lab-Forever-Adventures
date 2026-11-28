@@ -40,3 +40,7 @@ Players can toggle the cinematic camera with `/fa cinematics`. The preference sa
 The world-local journal at `<world>/forever_adventures/adventures.json` contains session reservations, durable visit anchors, profiles and chapter revision pins. Keep the journal, world dimensions and playerdata in the same backup. Bundled definition archives keep existing sessions pinned across chapter updates. If an external definition is missing, restore the matching data pack or JAR and extract or finish the session before upgrading. An absent or obstructed entry point falls back to a safe world spawn when possible. When no safe position is available, create clear ground at spawn or move the player manually and diagnose the visit before retrying. Corrupt journal data requires restoration from a consistent backup. Keep the damaged copy for diagnosis.
 
 The engine never deletes a dimension or region file. Cleanup is incremental within the original authored footprint. Session slots are allocated monotonically and never reused in this release. The server can allocate 65,535 slots per world before requiring a future storage migration.
+
+## Engine overhaul preview
+
+`/fa leave` safely returns the caller from an active visit and keeps unfinished session state. The Living Book hides Skyglass Observatory from new selection. Existing progress and administrator lookups still use `skyglass_observatory`. The book can offer an existing participant their pinned Skyglass session for resumption.

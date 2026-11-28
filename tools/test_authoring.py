@@ -1,11 +1,13 @@
 """Focused regression tests for the chapter authoring checks."""
 import unittest
+from unittest.mock import patch
 from tempfile import TemporaryDirectory
 from pathlib import Path
 
 from author_chapter import Layout
 from validate_chapters import World, next_to, validate_media
 from structure_import import palette_ids, rotate_state, sponge
+from map_composer import Composer, Entrance, Terrain
 
 
 class AuthoringChecks(unittest.TestCase):
@@ -71,6 +73,39 @@ class AuthoringChecks(unittest.TestCase):
         with TemporaryDirectory() as temporary:
             with self.assertRaises(FileNotFoundError):
                 validate_media(Path(temporary), {'id': 'missing'}, {})
+
+    def test_anchor_placement_and_atomic_collision(self):
+        layout=Layout()
+        layout.box((0,0,0),(15,0,15),'stone')
+        layout.block((8,1,7),'stone')
+        world=Composer((16,14,16),layout)
+        local=Entrance((1,1,1),'north')
+        target=Entrance((7,2,7),'east')
+        # This is the importer output after a clockwise quarter turn.
+        rotated={(-1,0,1):'minecraft:quartz_block',(-1,0,2):'minecraft:quartz_block'}
+        with patch('map_composer.load_structure',return_value=rotated):
+            placed=world.place('airlock.schem',local,target,rotations=(90,))
+            self.assertEqual(placed.origin,(8,1,6))
+            route=world.road((10,1,7),target.feet)
+            self.assertEqual(route[-1],target.feet)
+            snapshot=layout.boxes.copy()
+            with self.assertRaisesRegex(ValueError,'Collision'):
+                world.place('airlock.schem',local,target,rotations=(90,))
+            self.assertEqual(layout.boxes,snapshot)
+
+    def test_generated_terrain_and_bridge(self):
+        terrain=Terrain(9,6,127,island=True)
+        a=Composer((32,30,32)); b=Composer((32,30,32))
+        for world in (a,b): world.terrain(terrain,(1,1),(30,30))
+        self.assertEqual(a.layout.boxes,b.layout.boxes)
+        self.assertGreater(len({edit['to']['y'] for edit in a.layout.boxes}),5)
+        self.assertNotIn((1,0,1),a.world.blocks)
+        layout=Layout()
+        layout.box((0,0,0),(15,0,15),'stone')
+        layout.block((2,2,6),'stone');layout.block((12,2,6),'stone')
+        bridge=Composer((16,12,16),layout)
+        bridge.bridge((2,3,6),(12,3,6))
+        self.assertIn((12,3,6),bridge.world.reachable((2,3,6)))
 
 
 if __name__ == '__main__':

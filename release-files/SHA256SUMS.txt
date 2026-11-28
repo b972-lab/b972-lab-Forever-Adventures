@@ -1,0 +1,6 @@
+3001590b21fd9c4eda83b289b03a507a2fbff584b8a9a47fd10a19cdf3a7ce44  forever-adventures-1.0.1-kingdom-playtest.1.jar
+36d75cfab7b5b7fc1c75c58a0b62d6d7ff88c931f778fb884578ea40a6f1a97d  forever-adventures-1.0.1-kingdom-playtest.1-source.zip
+b45775917ea88d1256e88a689a230e0cb256762e51febfefa370a86272629a76  forever-adventures-1.0.1-kingdom-playtest.1-evidence.zip
+a03ac4cca7534a2e06840c6da7948db468607b27d16a12d9ba98659afd330944  kingdom-playtest-demo.mp4
+eede8526f37b9dbfd0fb0dd310a30f9247db5252379f73b6b5d6b341701d1e06  kingdom-playtest-comparison.jpg
+5571440d4027a1f41d0e7f631c68bc011ecdfdc37fe8837ea33d021e798ce78a  KINGDOM_REAUTHOR_PLAYTEST.md

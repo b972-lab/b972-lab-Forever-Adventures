@@ -138,6 +138,7 @@ final class AdventureEvents {
     static void onEntityLoad(EntityJoinLevelEvent event) {
         if (event.getLevel().isClientSide() || !event.loadedFromDisk()) return;
         if (event.getEntity().getTags().contains(Portals.NPC_TAG)) event.setCanceled(true);
+        if (AdventurePlay.combatShot(event.getEntity())) event.setCanceled(true);
         if (inAdventure(event.getLevel()) && AdventurePlay.owned(event.getEntity())) {
             var service = sessions(event.getLevel().getServer());
             if (service != null && !service.play.validOwned(event.getEntity())) event.setCanceled(true);
@@ -162,6 +163,11 @@ final class AdventureEvents {
     static void interactEntity(PlayerInteractEvent.EntityInteract event) {
         if (!inAdventure(event.getLevel()) && !event.getTarget().getTags().contains(Portals.NPC_TAG)) return;
         event.setCanceled(true);
+        if (inAdventure(event.getLevel()) && (!(event.getTarget() instanceof AdventureNpc actor) || actor.combatant())) {
+            // Fall through to held-item use so a player can raise a shield or draw a bow while aiming at an enemy.
+            event.setCancellationResult(InteractionResult.PASS);
+            return;
+        }
         event.setCancellationResult(InteractionResult.SUCCESS);
         if (event.getHand() != InteractionHand.MAIN_HAND) return;
         if (event.getEntity() instanceof ServerPlayer player) {
@@ -185,7 +191,18 @@ final class AdventureEvents {
     static void damage(LivingIncomingDamageEvent event) {
         if (!inAdventure(event.getEntity().level())) return;
         Entity attacker = event.getSource().getEntity();
+        Entity direct = event.getSource().getDirectEntity();
         if (attacker == null && event.getSource().getDirectEntity() instanceof Projectile projectile) attacker = projectile.getOwner();
+        if (direct != null && AdventurePlay.combatShot(direct)
+            && (!(attacker instanceof AdventureNpc npc) || !allowsCombatShot(npc, event.getEntity()))) {
+            event.setCanceled(true);
+            return;
+        }
+        if (attacker instanceof AdventureNpc npc && npc.combat() != null
+            && (!npc.combat().canUse() || !npc.combat().allows(event.getEntity()))) {
+            event.setCanceled(true);
+            return;
+        }
         if (attacker instanceof ServerPlayer player) {
             var service = sessions(player.getServer());
             var session = service == null ? null : service.current(player);
@@ -195,8 +212,19 @@ final class AdventureEvents {
         }
         if (!event.isCanceled() && event.getEntity() instanceof ServerPlayer damaged) {
             var service = sessions(damaged.getServer());
-            if (service != null) service.cinematics.stop(damaged);
+            if (service != null && service.cinematics.playing(damaged)) {
+                event.setCanceled(true);
+                service.cinematics.stop(damaged);
+            }
         }
+    }
+
+    private static boolean allowsCombatShot(AdventureNpc npc, Entity target) {
+        if (npc.combat() != null) return npc.combat().canUse() && npc.combat().allows(target);
+        if (!npc.scriptedBoss() || !(target instanceof ServerPlayer player)) return false;
+        var service = sessions(player.getServer());
+        var session = service == null ? null : service.current(player);
+        return session != null && session.slot == AdventurePlay.slot(npc) && service.play.activeEnemy(npc);
     }
 
     static void death(LivingDeathEvent event) {

@@ -1,5 +1,7 @@
 # Forever Adventures 1.0.0 development status
 
+Chapter I now exercises six configurable enemy roles with bounded patrols, real projectiles, equipment rendering and coordinated attacks. [Encounter combat verification](ENEMY_COMBAT_TEST_REPORT.md)
+
 The Chapter I overhaul preserves previously pinned sessions and permanent chapter records. [Current visual and gameplay verification](KINGDOM_OVERHAUL_REPORT.md)
 
 The Forever World integration update adds versioned equipment support, per-slot crash recovery records and configurable layout budgets. See the [current compatibility test report](COMPATIBILITY_TEST_REPORT.md) for the exact tested builds, duplicate-recovery check and remaining staging gates.
@@ -28,3 +30,13 @@ This is an updated **development candidate** for Minecraft Java Edition 1.21.1, 
 - Run an authenticated remote multiplayer round and broader playback checks across audio drivers, client resource packs and latency conditions. The tests here used separate real Minecraft clients connected locally to a dedicated server in a disposable offline-mode test world.
 
 The archive format preserves the world journal schema and stable chapter IDs. If an external data pack produced a pinned revision, retain that exact revision when updating. The validation and release procedure is in [RELEASE.md](RELEASE.md). See [TEST_RESULTS.md](TEST_RESULTS.md) for the exact test scope and measurements.
+
+## Engine overhaul preview
+
+The current build is prepared for Minecraft Java 1.21.1, NeoForge 21.1.267 and Java 21. The reusable changes cover anchored terrain and structure composition, progression-aware route validation, managed bosses, cinematic direction, compact captions, a visual portal entity and optional interactive-control cues. The Forgotten Kingdom uses the boss integration as its playable demonstration. Skyglass Observatory retains its data and ID. New selection hides Skyglass and the book still offers resumable Skyglass sessions to their existing participants.
+
+The earlier production gates above remain relevant. Consult the [overhaul report](ENGINE_OVERHAUL_REPORT.md) for the current JAR's own verification, representative media and remaining feature gaps. The earlier test report remains historical evidence for those earlier binaries.
+
+## Reauthored Forgotten Kingdom playtest
+
+The original chapter ID and trophy are unchanged. This candidate replaces the published terrain, building layouts, route, story and boss encounter. It adds a themed gateway, seven anchored NBT structures, a timed watch signal, new narration and three scores. See the [audit](KINGDOM_REAUTHOR_AUDIT.md) and the [playtest report](KINGDOM_REAUTHOR_PLAYTEST.md) for the exact tested scope.
