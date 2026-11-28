@@ -2,15 +2,15 @@
   {
     "id": "forgotten_kingdom",
     "title": "The Forgotten Kingdom",
-    "setting": "Thornmere, a timber village, a wooded ravine and a hilltop castle with a glass-vaulted throne hall",
-    "story": "A soldier and two survivors help the party secure the village and bring their cursed king home.",
+    "setting": "Bellward watershed, a windmill market, quarry records gallery, crofts, a hill abbey and an octagonal lantern tower",
+    "story": "A knight and three witnesses help the party free families and use the abbey bell to remind King Edrin of his protective oath.",
     "signature": [
-      "named_wardstones",
-      "ravine_bridge_winch",
-      "cursed_soldiers",
-      "rampart_archery",
-      "telegraphed_royal_shockwave",
-      "dawn_restoration"
+      "windmill_market_rescue",
+      "quarry_release_sequence",
+      "bell_ritual_under_open_cloister",
+      "oath_marshal_formation",
+      "octagonal_lantern_tower",
+      "iron_vow_arena_transformation"
     ],
     "targetMinutes": [
       45,
@@ -20,6 +20,7 @@
   },
   {
     "id": "skyglass_observatory",
+    "listed": false,
     "title": "The Skyglass Observatory",
     "setting": "Floating copper and quartz decks around an aurora observatory",
     "story": "Repair a stranded observatory and use a living lens to reconnect with the valleys below.",

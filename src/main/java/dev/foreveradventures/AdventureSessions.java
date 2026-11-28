@@ -50,6 +50,7 @@ final class AdventureSessions {
 
     private static final class Cursor {
         final Set<ChunkPos> requested = new HashSet<>();
+        int pass;
         int chunk;
         int block;
         int skipped;
@@ -141,6 +142,12 @@ final class AdventureSessions {
         return new BlockPos((slot & 255) * STRIDE, 48, (slot >>> 8) * STRIDE);
     }
 
+    static int slotAt(BlockPos position) {
+        int x = Math.floorDiv(position.getX(), STRIDE);
+        int z = Math.floorDiv(position.getZ(), STRIDE);
+        return x < 0 || x > 255 || z < 0 || z > 255 ? -1 : (z << 8) + x;
+    }
+
     boolean commit() {
         if (failure != null) return false;
         try {
@@ -181,9 +188,11 @@ final class AdventureSessions {
         UUID id = player.getUUID();
         for (var chapter : chapters().values()) {
             var m = chapter.manifest();
+            var resumable = resumable(id, m.id());
+            if (catalog.hidden().contains(m.id()) && resumable == null) continue;
             var profile = state().profiles.get(id);
             BookNetwork.Status status = !unlocked(id, chapter) ? BookNetwork.Status.LOCKED :
-                resumable(id, m.id()) != null ? BookNetwork.Status.ACTIVE :
+                resumable != null ? BookNetwork.Status.ACTIVE :
                 profile != null && profile.completed.contains(m.id()) ? BookNetwork.Status.COMPLETED : BookNetwork.Status.AVAILABLE;
             entries.add(new BookNetwork.Entry(m.id(), m.title(), m.summary(), chapter.artwork(), status));
         }
@@ -218,6 +227,7 @@ final class AdventureSessions {
         var chapter = chapters().get(request.chapter());
         if (chapter == null || !unlocked(player.getUUID(), chapter)) return;
         var existing = resumable(player.getUUID(), request.chapter());
+        if (existing == null && catalog.hidden().contains(request.chapter())) return;
         if (existing != null) chapter = compatible(existing);
         if (chapter == null) {
             say(player, "This session needs its original chapter revision. Contact a server administrator.");
@@ -292,8 +302,9 @@ final class AdventureSessions {
         boolean newMember = session.members.add(id);
         state().visits.put(id, new AdventureJournal.Visit(session.slot, anchor, false));
         if (!commit()) return false;
+        float yaw = session.objective == 0 && chapter.manifest().startYaw() != null ? chapter.manifest().startYaw() : 0;
         if (!AdventureInventory.enter(player, chapter.manifest(), equipment)
-            || !transfer(player, level(), target, 0, 0)) {
+            || !transfer(player, level(), target, yaw, 0)) {
             if (newMember) session.members.remove(id);
             if (earlier == null) state().visits.remove(id);
             else state().visits.put(id, earlier);
@@ -302,9 +313,8 @@ final class AdventureSessions {
             return false;
         }
         reservations.remove(session.slot);
-        say(player, chapter.manifest().title() + " | " + session.difficulty.label + " | /fa leave to pause your visit.");
-        var objective = chapter.scenario().goals().get(session.objective);
-        say(player, objective.title() + " · " + objective.hint());
+        sendAtmosphere(player, chapter);
+        player.displayClientMessage(Component.literal(chapter.manifest().title() + " · " + session.difficulty.label), true);
         return player.level().dimension().equals(DIMENSION);
     }
 
@@ -367,7 +377,18 @@ final class AdventureSessions {
         commit();
     }
 
+    private void sendAtmosphere(ServerPlayer player, AdventureCatalog.Chapter chapter) {
+        if (!player.connection.hasChannel(BookNetwork.Atmosphere.TYPE)) return;
+        var atmosphere = chapter.manifest().atmosphere();
+        net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(player, atmosphere == null
+            ? new BookNetwork.Atmosphere(0, 0, 0)
+            : new BookNetwork.Atmosphere(atmosphere.color(), atmosphere.near(), atmosphere.far()));
+    }
+
     void login(ServerPlayer player) {
+        var visit = current(player);
+        var active = visit == null ? null : compatible(visit);
+        if (active != null) sendAtmosphere(player, active);
         if (!player.level().dimension().equals(DIMENSION)) {
             AdventureInventory.restore(player, equipment);
             return;
@@ -429,7 +450,10 @@ final class AdventureSessions {
         }
         BlockPos origin = origin(session.slot);
         var source = level().getChunkSource();
-        var chunks = chapter.chunks();
+        boolean phased = !chapter.wetChunks().isEmpty();
+        boolean sealing = phased && !building && cursor.pass == 0;
+        boolean wet = phased && (building ? cursor.pass == 1 : cursor.pass != 1);
+        var chunks = wet ? chapter.wetChunks() : chapter.chunks();
         for (int i = cursor.chunk; i < Math.min(cursor.chunk + settings.prefetch(), chunks.size()); i++) {
             ChunkPos pos = chunkAt(origin, chunks.get(i));
             source.addRegionTicket(LAYOUT_TICKET, pos, 0, session.slot);
@@ -443,13 +467,26 @@ final class AdventureSessions {
             var cell = group.cells().get(cursor.block++);
             BlockPos pos = origin.offset(cell.local());
             var existing = level().getBlockState(pos);
-            if (building) {
+            if (sealing) {
+                if (!AdventureWater.compatible(existing)) {
+                    throw new IllegalStateException("Foreign block in a basin at " + pos.toShortString());
+                }
+                if (!existing.is(Blocks.BARRIER)) level().setBlock(pos, Blocks.BARRIER.defaultBlockState(), FLAGS);
+            } else if (building && wet) {
+                if (!existing.isAir() && !existing.is(Blocks.WATER)) {
+                    throw new IllegalStateException("Foreign block in a basin at " + pos.toShortString());
+                }
+                if (cell.state().is(Blocks.WATER)) {
+                    if (existing != cell.state()) level().setBlock(pos, cell.state(), FLAGS);
+                    level().scheduleTick(pos, net.minecraft.world.level.material.Fluids.WATER, 5);
+                }
+            } else if (building) {
                 if (existing.hasBlockEntity() || !existing.isAir() && existing != cell.state()) {
                     throw new IllegalStateException("Foreign block in adventure slot " + session.slot + " at " + pos.toShortString());
                 }
                 if (existing != cell.state()) level().setBlock(pos, cell.state(), FLAGS);
             } else if (!existing.isAir()) {
-                if (!existing.hasBlockEntity() && chapter.owns(cell, existing)) {
+                if (!existing.hasBlockEntity() && (wet ? existing.is(Blocks.BARRIER) : chapter.owns(cell, existing))) {
                     level().setBlock(pos, Blocks.AIR.defaultBlockState(), FLAGS);
                 } else {
                     cursor.skipped++;
@@ -463,6 +500,11 @@ final class AdventureSessions {
             }
         }
         if (cursor.chunk == chunks.size()) {
+            if (phased && cursor.pass < (building ? 1 : 2)) {
+                cursor.pass++;
+                cursor.chunk = 0;
+                return;
+            }
             level().save(null, true, false);
             releaseCursor(session.slot);
             if (building) session.stage = AdventureJournal.Stage.READY;

@@ -1,5 +1,6 @@
 package dev.foreveradventures;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -23,7 +24,25 @@ final class Portals {
     private static final int LIMIT = 16;
     private final List<Entrance> entrances = new ArrayList<>();
 
-    record Presentation(String npc, String look, String invitation, SimpleParticleType particle, SoundEvent sound, int duration) {}
+    record Style(String theme, String color, Float scale, Float speed) {
+        static final Style DEFAULT = new Style("arcane", "#ac78ff", 1f, 1f);
+        private static final List<String> THEMES = List.of("arcane", "tech", "rift", "cosmic", "haunted", "elemental");
+
+        static void validate(Style style) throws IOException {
+            if (style == null) return;
+            AdventureCatalog.require((style.theme == null || THEMES.contains(style.theme))
+                && (style.color == null || style.color.matches("#[0-9a-fA-F]{6}"))
+                && style.size() >= .75f && style.size() <= 1.35f
+                && style.rate() >= .35f && style.rate() <= 2.5f, "Invalid portal theme, color, scale or speed");
+        }
+
+        int themeIndex() { return theme == null ? 0 : THEMES.indexOf(theme); }
+        int tint() { return Integer.parseInt((color == null ? DEFAULT.color : color).substring(1), 16); }
+        float size() { return scale == null ? 1 : scale; }
+        float rate() { return speed == null ? 1 : speed; }
+    }
+
+    record Presentation(String npc, String look, String invitation, SimpleParticleType particle, SoundEvent sound, int duration, Style style) {}
 
     boolean summon(ServerPlayer summoner, Presentation appearance, BooleanSupplier available,
                    Predicate<ServerPlayer> onEntry) {
@@ -34,21 +53,24 @@ final class Portals {
         ServerLevel level = summoner.serverLevel();
         Direction forward = summoner.getDirection();
         for (Direction direction : List.of(forward, forward.getClockWise(), forward.getCounterClockWise(), forward.getOpposite())) {
-            BlockPos ground = summoner.blockPosition().relative(direction, 4);
-            for (int offset : new int[] {0, 1, -1}) {
-                BlockPos feet = ground.offset(0, offset, 0);
-                BlockPos npcFeet = feet.relative(direction.getClockWise(), 2);
-                if (!safe(level, feet) || !safe(level, npcFeet)) continue;
+            for (int distance : new int[] {4, 5, 3, 6}) for (int offset : new int[] {0, 1, -1, 2, -2}) {
+                BlockPos feet = summoner.blockPosition().relative(direction, distance).offset(0, offset, 0);
+                BlockPos npcFeet = feet.relative(direction.getClockWise(), appearance.style.size() > 1.1f ? 3 : 2);
+                if (!safe(level, feet) || !safe(level, npcFeet)
+                    || !safe(level, feet.relative(direction)) || !safe(level, feet.relative(direction.getOpposite()))) continue;
                 Vec3 center = Vec3.atBottomCenterOf(feet);
                 boolean xAxis = direction.getAxis() == Direction.Axis.X;
-                double x = xAxis ? .3 : .9;
-                double z = xAxis ? .9 : .3;
-                AABB opening = new AABB(center.x - x, center.y, center.z - z, center.x + x, center.y + 2.4, center.z + z);
-                if (!level.noCollision(opening) || entrances.stream().anyMatch(gate ->
+                double wide = .9 * appearance.style.size();
+                double x = xAxis ? .3 : wide;
+                double z = xAxis ? wide : .3;
+                AABB opening = new AABB(center.x - x, center.y, center.z - z, center.x + x,
+                    center.y + 2.34 * appearance.style.size(), center.z + z);
+                if (!level.noCollision(opening.inflate(.13, 0, .13)) || entrances.stream().anyMatch(gate ->
                     gate.level == level && gate.opening.inflate(1.5).intersects(opening))) continue;
 
                 AdventureNpc npc = AdventureNpc.TYPE.get().create(level);
-                if (npc == null) return false;
+                PortalVisual visual = AdventureNpc.GATE.get().create(level);
+                if (npc == null || visual == null) return false;
                 npc.moveTo(Vec3.atBottomCenterOf(npcFeet));
                 npc.setCustomName(Component.literal(appearance.npc()));
                 npc.setCustomNameVisible(true);
@@ -56,14 +78,18 @@ final class Portals {
                 npc.setSilent(true);
                 npc.setInvulnerable(true);
                 npc.addTag(NPC_TAG);
+                visual.setPos(center.x, center.y, center.z);
+                visual.configure(appearance.style, xAxis);
                 if (!level.addFreshEntity(npc)) return false;
-
-                Entrance entrance = new Entrance(level, center, opening, xAxis, npc, appearance, available, onEntry);
+                if (!level.addFreshEntity(visual)) {
+                    npc.discard();
+                    return false;
+                }
+                Entrance entrance = new Entrance(level, center, opening, xAxis, npc, visual, appearance, available, onEntry);
                 entrance.refreshOccupants();
                 entrances.add(entrance);
                 level.playSound(null, feet, appearance.sound(), SoundSource.BLOCKS, .8f, .9f);
-                summoner.sendSystemMessage(Component.literal(appearance.npc() + " · " + appearance.invitation()));
-                summoner.sendSystemMessage(Component.literal("Walk through the gate to join. It opens in two seconds."));
+                summoner.displayClientMessage(Component.literal("Walk into the gate when it opens"), true);
                 return true;
             }
         }
@@ -81,13 +107,13 @@ final class Portals {
     void tick() {
         entrances.removeIf(gate -> {
             if (gate.tick()) return false;
-            gate.npc.discard();
+            gate.discard();
             return true;
         });
     }
 
     void close() {
-        entrances.forEach(gate -> gate.npc.discard());
+        entrances.forEach(Entrance::discard);
         entrances.clear();
     }
 
@@ -97,20 +123,23 @@ final class Portals {
         final AABB opening;
         final boolean xAxis;
         final AdventureNpc npc;
+        final PortalVisual visual;
         final Presentation appearance;
         final BooleanSupplier available;
         final Predicate<ServerPlayer> onEntry;
         final Set<UUID> occupants = new HashSet<>();
         final Set<UUID> joined = new HashSet<>();
         int age;
+        int ending = -1;
 
-        Entrance(ServerLevel level, Vec3 center, AABB opening, boolean xAxis, AdventureNpc npc,
+        Entrance(ServerLevel level, Vec3 center, AABB opening, boolean xAxis, AdventureNpc npc, PortalVisual visual,
                  Presentation appearance, BooleanSupplier available, Predicate<ServerPlayer> onEntry) {
             this.level = level;
             this.center = center;
             this.opening = opening;
             this.xAxis = xAxis;
             this.npc = npc;
+            this.visual = visual;
             this.appearance = appearance;
             this.available = available;
             this.onEntry = onEntry;
@@ -128,17 +157,30 @@ final class Portals {
             occupants.addAll(current);
         }
 
+        void discard() {
+            npc.discard();
+            visual.discard();
+        }
+
         boolean tick() {
-            if (++age >= appearance.duration() || npc.isRemoved() || !available.getAsBoolean()) return false;
+            age++;
+            if (ending >= 0) return age - ending < 18 && !visual.isRemoved();
+            if (visual.isRemoved()) return false;
+            if (age >= appearance.duration() || npc.isRemoved() || !available.getAsBoolean()) {
+                ending = age;
+                visual.close();
+                if (!npc.isRemoved()) level.playSound(null, BlockPos.containing(center), appearance.sound(), SoundSource.BLOCKS, .5f, .55f);
+                return true;
+            }
             refreshOccupants();
-            if (age % 3 == 0) {
-                double scale = Math.min(1, age / 40d);
-                for (int i = 0; i < 22; i++) {
-                    double angle = i * Math.PI / 11 + age * .028;
-                    double width = Math.cos(angle) * .89 * scale;
+            if (age % 5 == 0) {
+                double scale = Math.min(1, age / 40d) * appearance.style.size();
+                for (int i = 0; i < 6; i++) {
+                    double angle = i * Math.TAU / 6 + age * .048;
+                    double width = Math.cos(angle) * .92 * scale;
                     level.sendParticles(appearance.particle(), center.x + (xAxis ? 0 : width),
-                        center.y + 1.18 + Math.sin(angle) * 1.12 * scale,
-                        center.z + (xAxis ? width : 0), 1, .02, .025, .02, 0);
+                        center.y + 1.17 * appearance.style.size() + Math.sin(angle) * 1.15 * scale,
+                        center.z + (xAxis ? width : 0), 1, .04, .05, .04, 0);
                 }
             }
             return true;

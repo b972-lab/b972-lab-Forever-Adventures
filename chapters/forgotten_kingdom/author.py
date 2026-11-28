@@ -1,482 +1,444 @@
-"""The road from Thornmere village to the king's abandoned castle."""
-from math import cos, sin, hypot
-from pathlib import Path
-from random import Random
+"""The Forgotten Kingdom: the Bellward campaign for the River March engine."""
+
+from math import atan2, degrees, hypot
 from PIL import Image, ImageDraw
-from kingdom_assets import character_models
 
-ID = 'forgotten_kingdom'
-SIZE = (156, 70, 160)
+from actor_textures import make_skin
+from assemble_chapters import write
+from author_chapter import point, voice
+from bellward_map import (
+    ARENA, ARENA_LIGHTS, BASINS, BELL_LIGHTS, BELL_STONES, CASTLE_GATE,
+    KEEP_GATE, KEEP_SEALS, MILL_WHEELS, OUTER_WINCH, QUARRY_DOOR,
+    QUARRY_WHEELS, QUAY_LIGHTS, SIZE, START, architecture, box, build,
+)
+
+ID = "forgotten_kingdom"
+VOICE_PREFIX = "bellward_"
+TROPHY = "The Dawn Seal"
 COMPACT_LAYOUT = True
-VOICE_PREFIX = 'kingdom2_'
-VOICES = {'Sir Aldren': ('bm_george', .95), 'Mara': ('af_heart', .98),
-          'Oren': ('am_michael', 1.02), 'King Edrin': ('bm_lewis', .95)}
-MUSIC = {'chords': [(38, 45, 50, 57), (41, 45, 48, 55), (36, 43, 48, 55), (43, 50, 55, 59)],
-         'seed': 835, 'bell': .14}
-ROAD = ((9,55),(19,52),(27,56),(37,60),(46,66),(55,68),(63,76),(70,88),
-        (78,96),(88,96),(96,91),(104,85),(112,84),(153,84))
-STONE = ('stone_bricks','cracked_stone_bricks','andesite','mossy_stone_bricks')
-VILLAGE = ((45,30,13,11,'dark_oak','survivor'),(76,31,13,12,'spruce','smith'),
-           (33,42,11,9,'spruce','ruin'),(82,46,12,10,'dark_oak','chapel'),
-           (52,47,10,8,'spruce','ruin'),(37,52,10,9,'spruce','mill'))
+KNIGHT, HEARTH, STONE, SHEPHERD, CLERK, KING, VOW = (
+    "Sir Aldren", "Tessa", "Rook", "Nella", "Captain Sable", "King Edrin", "The Iron Vow"
+)
+VOICES = {
+    KNIGHT: ("bm_george", .94), HEARTH: ("af_heart", 1.01), STONE: ("am_michael", .93),
+    SHEPHERD: ("bf_emma", 1.02), CLERK: ("af_bella", .95), KING: ("bm_lewis", .91),
+    VOW: ("am_fenrir", .87),
+}
+SCORES = {
+    "bellward_rain_on_the_quay": {"seed":14403, "bell":.46, "chords":[[38,50,57,60],[41,53,57,60],[36,48,55,62],[34,46,53,57]]},
+    "bellward_steel_in_the_heather": {"seed":20290, "bell":.20, "chords":[[42,49,54,57],[38,45,54,57],[35,47,50,54],[37,44,52,56]]},
+    "bellward_no_more_oaths": {"seed":331, "bell":.66, "chords":[[31,43,47,54],[34,46,50,53],[37,49,52,58],[38,50,57,65]]},
+}
+ALDREN = (347,16,359)
+TESSA = (309,14,330)
+ROOK = (133,19,301)
+NELLA = (76,21,245)
+SABLE = (202,30,131)
+RETURNED = (256,30,106)
+QUARRY = (111,19,305)
+ABBEY = (148,23,201)
+CROFT = (92,21,256)
+ORCHARD = (146,27,124)
+FORECOURT = (175,30,103)
+MUSTER = (207,30,103)
+KEEP_ENTRY = (234,30,103)
 
-def grade(z):
-    return 9 if z < 19 else 10 if z < 24 else 11 if z < 56 else min(14, 11 + (z-54)//4) if z < 88 else min(20, 14+(z-88)//4)
 
-def foot(x,z):
-    return x, grade(z)+1, z
-
-def road(z):
-    for (a,x),(b,y) in zip(ROAD, ROAD[1:]):
-        if a <= z <= b: return x + (y-x)*(z-a)/(b-a)
-    return ROAD[0 if z < ROAD[0][0] else -1][1]
-
-def ellipse(x,z):
-    return ((x-76)/69)**2 + ((z-78)/80)**2
-
-def masonry(x,y,z):
-    patch = sin(x*.26+z*.19+y*.12)*cos(y*.59+z*.11)
-    if patch>.78 and y<27: return STONE[3]
-    if patch<-.85: return STONE[2]
-    if (x*131+y*19+z*67)%41==4: return STONE[1]
-    return STONE[0]
-
-def build(w):
-    rng=Random(13444)
-    for z in range(1,160):
-        for x in range(3,153):
-            edge = ellipse(x,z)
-            if edge > 1.015 + .071*sin(z*.13) + .051*cos(x*.16+z*.08): continue
-            distance=abs(x-road(z))
-            village=28 <= z <= 62 and 31 <= x <= 99
-            castle_terrace=106 <= z <= 154 and 55 <= x <= 116
-            rough=sin(x*.16+z*.065)*1.7+cos(z*.21-x*.06)*1.5+sin(x*.43-z*.35)*.7
-            bluff=max(0,(distance-21)*.23)*min(1.0,max(0.0,(edge-.45)*3))
-            y=grade(z) if village or castle_terrace or distance<=4 else grade(z)+round(rough+bluff)
-            dry_river = 49<=x<=127 and abs(z-(82 + 2*sin(x*.085))) < 3.1
-            if dry_river: y=10 if distance>4 else 11
-            patch=sin(x*.2+z*.18)*cos(z*.28-x*.1)
-            # Moss and coarse dirt retain their authored states during random ticks.
-            top = 'coarse_dirt' if patch<-.84 else 'moss_block'
-            if dry_river: top='blue_stained_glass' if patch>.1 else 'light_blue_stained_glass' if patch<-.55 else 'dark_prismarine'
-            elif distance <= 1.9 and 6<=z<=111:
-                top='packed_mud' if patch>-.55 else 'coarse_dirt' if patch>-.8 else 'cobblestone'
-            elif edge>.84 and not village and not castle_terrace and distance>8:
-                top='andesite' if patch>.52 else 'mossy_cobblestone' if patch<-.62 else 'stone'
-            depth = min(y, 3 + round(2*sin(z*.13)**2 + 3*edge))
-            rock = 'tuff' if edge>.83 and patch<-.3 else 'andesite' if edge>.86 and patch>.26 else 'stone'
-            w.column(x,max(0,y-depth),z,y-2,rock)
-            w.block((x,y-1,z),'coarse_dirt' if not dry_river else 'prismarine')
-            w.block((x,y,z),top)
-            if not dry_river and (distance>5 or z<7) and not village and not castle_terrace and rng.random()<.12:
-                w.block((x,y+1,z),rng.choice(('short_grass','fern','short_grass','azure_bluet','oxeye_daisy')))
-            if distance>8 and 4<z<109 and not village and not dry_river and edge<.95 and rng.random()<.014:
-                tree(w,x,y+1,z,rng)
-    # Three layers of embankment and the bridge deck make the water crossing legible.
-    for z in range(78,88):
-        w.box((94,14,z),(98,14,z),'spruce_planks')
-        w.block((94,15,z),'spruce_fence[north=true,south=true]')
-        w.block((98,15,z),'spruce_fence[north=true,south=true]')
-        for x in (94,98):
-            if z in (79,85):
-                w.column(x,11,z,14,'stripped_spruce_log')
-                w.block((x,16,z),'lantern')
-    barrier(w,96,86,15,'iron_bars[east=true,west=true]',2)
-    for x in (92,100):
-        w.column(x,14,86,18,'stripped_dark_oak_log')
-    w.box((92,18,86),(100,18,86),'stripped_dark_oak_log[axis=x]')
-    for x,z in ((53,14),(54,22),(58,27),(63,39),(69,48),(67,54),(74,62),(85,67),(94,75),(96,90),(91,99),(87,105)):
-        lantern(w,x,grade(z)+1,z)
-    for x,z,width,length,wood,style in VILLAGE:
-        cottage(w,x,11,z,width,length,wood,style,rng)
-    # Dark spokes and amber paddle ends make the mill a landmark from the wardstone path.
-    for dy in range(-3,4):
-        for dz in range(-3,4):
-            radius=hypot(dy,dz)
-            if 2.55 <= radius <= 3.25 or (dy==0 or dz==0) and radius<2.55:
-                wood='dark_oak_planks' if dy==0 or dz==0 else 'stripped_spruce_log[axis=x]'
-                w.block((47,16+dy,56+dz),wood)
-    w.block((47,16,56),'stripped_dark_oak_log[axis=x]')
-    # The well anchors the village square. The rope and wheel face the road.
-    w.box((62,11,37),(80,11,48),'cobblestone')
-    for x in range(62,81):
-        for z in range(37,49):
-            if rng.random()<.35: w.block((x,11,z),rng.choice(('andesite','mossy_cobblestone','stone_bricks')))
-    w.box((69,12,39),(72,12,42),'cobblestone_wall')
-    w.box((70,12,40),(71,12,41),'blue_stained_glass')
-    w.column(69,13,40,15,'stripped_spruce_log')
-    w.column(72,13,40,15,'stripped_spruce_log')
-    w.box((68,16,39),(73,16,42),'dark_oak_slab[type=bottom]')
-    w.block((70,15,40),'chain')
-    w.block((70,14,40),'lantern[hanging=true]')
-    for x,z,material in ((48,52,'tuff'),(74,43,'andesite'),(87,44,'calcite')):
-        w.block((x,11,z),material)
-        w.block((x,12,z),'forever_adventures:wardstone')
-        for offset in (-1,1): w.block((x+offset,11,z),'mossy_stone_bricks')
-    w.block((95,15,76),'forever_adventures:gate_winch')
-    w.block((86,15,69),'chiseled_stone_bricks')
-    w.block((86,16,69),'amethyst_block')
-    w.block((87,21,121),'chiseled_stone_bricks')
-    w.block((87,22,121),'amethyst_block')
-    # Chapel path and orchard distinguish the east side. A ruined cart breaks the square.
-    w.box((76,11,45),(85,11,46),'stone_bricks')
-    for x,z in ((31,47),(61,31),(91,38),(85,56),(95,46),(45,65),(111,92)):
-        tree(w,x,grade(z)+1,z,rng,wood='oak')
-    w.box((63,12,46),(64,12,47),'dark_oak_slab[type=bottom]')
-    for x in (62,65): w.block((x,12,46),'spruce_trapdoor[half=bottom,open=true,facing=south]')
-    w.block((63,13,47),'hay_block')
-    for x in range(61,65):
-        w.column(x,12,56,14,'mossy_cobblestone')
-    for x in range(71,76):
-        w.column(x,12,56,14,'mossy_cobblestone')
-    barrier(w,68,56,12,'spruce_planks',2)
-    w.box((65,15,56),(70,15,56),'stripped_spruce_log[axis=x]')
-    castle(w)
-
-def lantern(w,x,y,z):
-    w.column(x,y,z,y+1,'spruce_fence')
-    w.block((x,y+2,z),'lantern')
-
-def tree(w,x,y,z,rng,wood=None):
-    wood=wood or ('oak' if rng.random()>.3 else 'spruce')
-    if not (8<x<149 and 6<z<152): return
-    trunk=f'{wood}_log'
-    leaves=f'{wood}_leaves[persistent=true]'
-    h=rng.randint(5,8)
-    w.column(x,y,z,y+h,trunk)
-    if wood=='spruce':
-        for layer,radius in ((h-3,3),(h-1,2),(h+1,2),(h+2,1),(h+3,0)):
-            for dx in range(-radius,radius+1):
-                for dz in range(-radius,radius+1):
-                    if abs(dx)+abs(dz)<=radius+1 and (dx or dz or layer>h):
-                        w.block((x+dx,y+layer,z+dz),leaves)
-        return
-    sway=rng.choice((-1,1))
-    w.box((min(x,x+sway*2),y+h-2,z),(max(x,x+sway*2),y+h-2,z),f'{trunk}[axis=x]')
-    w.column(x+sway*2,y+h-1,z,y+h,trunk)
-    w.box((x,y+h-2,z-2),(x,y+h-2,z),f'{trunk}[axis=z]')
-    for cx,cy,cz,r in ((x-1,y+h,z-2,3),(x+sway*2,y+h+1,z+1,3),(x,y+h+3,z,2)):
-        for dx in range(-r,r+1):
-            for dz in range(-r,r+1):
-                for dy in range(-1,3):
-                    if (dx*dx+dz*dz+dy*dy*2.2)>r*r+.25 or rng.random()<.12: continue
-                    if dx==0 and dz==0 and cy+dy<=y+h and (cx,cz) in ((x,z),(x+sway*2,z)): continue
-                    w.block((cx+dx,cy+dy,cz+dz),leaves)
-
-def cottage(w,x,y,z,width,length,wood,style,rng):
-    ex,ez=x+width-1,z+length-1
-    mid=x+width//2
-    intact=style!='ruin'
-    tile='deepslate_tile' if style in ('chapel','smith') else wood
-    wall='packed_mud' if style in ('ruin','smith','mill') else 'white_terracotta'
-    w.box((x,y,z),(ex,y,ez),'spruce_planks')
-    w.box((x+1,y+1,z+1),(ex-1,y+4,ez-1),'air')
-    for px in range(x,ex+1):
-        for pz in range(z,ez+1):
-            if px not in (x,ex) and pz not in (z,ez): continue
-            if px==mid and pz==z: continue
-            beam=(px-x)%4==0 if pz in (z,ez) else (pz-z)%4==0
-            for py in range(1,6 if intact else rng.randint(2,6)):
-                if py==1:
-                    material=rng.choice(('cobblestone','mossy_cobblestone','andesite'))
-                elif beam:
-                    material=f'stripped_{wood}_log'
-                elif py in (3,4) and (pz in (z,ez) and px in (x+2,ex-2) or px in (x,ex) and pz==z+3):
-                    material='orange_stained_glass'
-                else: material=wall
-                w.block((px,y+py,pz),material)
-    if intact:
-        w.block((mid,y+3,z),'stripped_spruce_log[axis=x]')
-        w.block((mid,y+4,z),'lantern[hanging=true]')
-        for i in range((width+1)//2):
-            for xx,facing in ((x+i,'east'),(ex-i,'west')):
-                if xx==mid:
-                    w.box((xx,y+6+i,z-1),(xx,y+6+i,ez+1),'dark_oak_slab[type=bottom]')
-                else:
-                    w.box((xx,y+6+i,z-1),(xx,y+6+i,ez+1),f'{tile}_stairs[facing={facing}]')
-                    for end in (z,ez):
-                        for py in range(y+5,y+6+i):
-                            if py in (y+5,y+8):
-                                material=f'stripped_{wood}_log[axis=x]'
-                            elif py==y+5+i or i in (2,4):
-                                material=f'stripped_{wood}_log'
-                            elif style=='survivor' and i==3 and py>=y+7:
-                                material='yellow_stained_glass'
-                            else:
-                                material=wall
-                            w.block((xx,py,end),material)
-        for end in (z,ez):
-            w.column(mid,y+5,end,y+4+width//2,f'stripped_{wood}_log')
-        if style=='survivor':
-            w.box((mid-2,y+5,z-2),(mid+2,y+5,z-1),'dark_oak_slab[type=top]')
-            for side in (-2,2):
-                w.column(mid+side,y+1,z-1,y+4,'stripped_dark_oak_log')
-                w.block((mid+side,y+4,z-2),'lantern[hanging=true]')
-        if style=='chapel':
-            for px in range(mid-2,mid+3):
-                for pz in range(ez-3,ez+1):
-                    if px not in (mid-2,mid+2) and pz not in (ez-3,ez): continue
-                    w.column(px,y+9,pz,y+15,'stone_bricks')
-                    if px==mid: w.column(px,y+11,pz,y+13,'blue_stained_glass')
-            for rise,width in enumerate((2,2,1,1,0)):
-                w.box((mid-width,y+16+rise,ez-1-width),(mid+width,y+16+rise,ez-1+width),'deepslate_tiles')
-            w.block((mid,y+21,ez-1),'lightning_rod')
-    else:
-        for i in range(2):
-            w.box((x+i,y+5+i,z+5),(x+i,y+5+i,ez+1),f'{wood}_stairs[facing=east]')
-        w.box((ex-2,y+1,ez-3),(ex-1,y+1,ez-1),'mossy_cobblestone')
-        w.block((x+1,y+1,z+1),'spruce_trapdoor[half=bottom,open=false,facing=east]')
-    # Counter, benches, bedding and pantry shelving. All are ordinary non-inventory blocks.
-    if intact:
-        w.box((x+1,y+1,ez-1),(x+3,y+1,ez-1),'bookshelf')
-        w.box((ex-3,y+1,ez-1),(ex-1,y+1,ez-1),'spruce_slab[type=top]')
-        w.block((ex-1,y+2,ez-1),'lantern')
-        w.block((x+1,y+1,z+2),'spruce_stairs[facing=east]')
-        w.block((x+3,y+1,z+2),'oak_stairs[facing=west]')
-        w.block((x+2,y+1,z+2),'dark_oak_fence')
-        w.block((x+2,y+2,z+2),'spruce_pressure_plate')
-        for px in range(mid-1,mid+2):
-            for pz in range(z+3,ez-1):
-                w.block((px,y+1,pz),'brown_carpet' if style=='smith' else 'red_carpet')
-        if style in ('smith','survivor'):
-            w.column(ex-2,y+5,ez-2,y+11,'cobbled_deepslate')
-            w.block((ex-2,y+12,ez-2),'stone_brick_slab[type=bottom]')
-    for px,pz in ((x-1,z+1),(ex+1,z+2)):
-        w.block((px,y+1,pz),'coarse_dirt')
-        w.block((px,y+2,pz),'poppy' if intact else 'short_grass')
-
-def barrier(w,x,z,y,block,width):
-    w.box((x-width,y,z),(x+width,y+2,z),block)
-
-def gate(x,z,y,width=2):
-    return {'from':(x-width,y,z),'to':(x+width,y+2,z),'block':'air'}
-
-def castle(w):
-    w.box((62,20,109),(106,20,154),'stone_bricks')
-    w.box((80,19,107),(88,19,107),'stone_brick_stairs[facing=south]')
-    w.box((80,20,108),(88,20,108),'stone_brick_stairs[facing=south]')
-    for x in range(63,106):
-        for z in range(111,154):
-            if (x*31+z*19)%13<3 and 113<=z<=126:
-                w.block((x,20,z),'cracked_stone_bricks')
-    for x,z,r in ((66,112,5),(102,112,5),(65,149,5),(103,149,5),(76,110,4),(92,110,4)):
-        tower(w,x,z,r,21,37 if z<120 else 41)
-    for x in (62,106):
-        for z in range(114,150):
-            for y in range(21,33):
-                if y==32 and z%4 in (1,2): continue
-                w.block((x,y,z),masonry(x,y,z))
-            w.block((x+(1 if x==62 else -1),30,z),'stone_brick_slab[type=top]')
-    for x in range(66,103):
-        for y in range(21,34):
-            if 80<=x<=88 and (y<=25 or y<=27 and 82<=x<=86): continue
-            w.block((x,y,110),masonry(x,y,110))
-    for x in (80,88):
-        w.column(x,21,109,25,'polished_andesite')
-        w.block((x,25,108),'lantern[hanging=true]')
-    for x,z in ((72,116),(96,118),(76,121),(91,122)):
-        w.box((x,21,z),(x+1,22,z+1),'cobblestone')
-        w.block((x,23,z),'mossy_cobblestone_wall')
-    for x,z,q in ((64,118,13),(94,116,10)):
-        w.box((x,20,z),(x+5,20,z+q),'polished_andesite')
-        w.box((x,22,z+5),(x+4,22,z+q),'spruce_planks')
-        for a in range(3):
-            w.box((x,21+a,z+2+a),(x+4,21+a,z+2+a),'spruce_stairs[facing=south]')
-        for zz in range(z+5,z+q+1):
-            w.block((x,23,zz),'spruce_fence[north=true,south=true]')
-        w.block((x+1,23,z+q-1),'lantern')
-    # Imported original stone gate arch. Its geometry was modeled as a vanilla structure template.
-    w.import_structure(Path(__file__).with_name('structures') / 'keep_arch.nbt', (78,21,124))
-    barrier(w,84,124,21,'dark_oak_planks',2)
-    # Great hall, side ambulatories, tall stained-glass bays and a stone rib vault.
-    for x in (68,100):
-        inner=x+(1 if x==68 else -1)
-        for z in range(126,155):
-            for y in range(21,43):
-                bay=(z-127)%7
-                if bay in (2,3,4) and (27<=y<=36 or y==37 and bay==3):
-                    w.block((x,y,z), ('cyan_stained_glass','light_blue_stained_glass','purple_stained_glass')[(y+z)%3])
-                else:
-                    w.block((x,y,z),masonry(x,y,z))
-            if (z-126)%7==0:
-                w.column(inner,21,z,41,'polished_andesite')
-                w.column(inner+(1 if x==68 else -1),21,z,27,'stone_bricks')
-                w.block((inner+(2 if x==68 else -2),26,z),'soul_lantern[hanging=true]')
-    for z in (126,133,140,147,154):
-        for x in range(69,100):
-            rise=min(x-69,99-x)
-            y=41+rise//2
-            w.block((x,y,z),'polished_andesite')
-            w.block((x,y+1,z),'stone_brick_wall')
-    for x in range(68,101):
-        rise=min(x-68,100-x)
-        for z in range(125,156):
-            w.block((x,43+rise//2,z),'deepslate_tiles' if z%5 else 'polished_deepslate')
-        for y in range(21,43+rise//2):
-            if z==155 and 78 <= x <= 90 and 30 <= y <= 40 and hypot(x-84,y-35)<6:
-                material = 'orange_stained_glass' if abs(x-84)>2 else 'yellow_stained_glass'
-            else: material=masonry(x,y,155)
-            w.block((x,y,155),material)
-            if y>=28 or not (81<=x<=87 and y<=25):
-                w.block((x,y,126),masonry(x,y,126))
-    # Raised facade piers and rose tracery break the large field of masonry above the imported arch.
-    for x in (70,76,92,98):
-        w.column(x,21,125,42,'polished_andesite')
-        w.column(x,30,124,42,'polished_andesite')
-        w.block((x,43,125),'chiseled_stone_bricks')
-    for x in range(78,91):
-        for y in range(31,44):
-            ring=hypot(x-84,y-37)
-            if ring>6: continue
-            if ring>5 or x==84 or y==37:
-                material='polished_deepslate'
-            else:
-                material=('purple_stained_glass','magenta_stained_glass','orange_stained_glass')[(x+y)%3]
-            w.block((x,y,126),material)
-    w.box((72,29,125),(96,29,125),'chiseled_stone_bricks')
-    for x in (67,101):
-        for z in (133,140,147):
-            w.column(x,21,z,40,'polished_andesite')
-            w.block((x,41,z),'stone_brick_wall')
-    for z in range(128,153):
-        for x in range(70,99):
-            if abs(x-84) in (5,6) or (z%5==0 and abs(x-84)<5):
-                w.block((x,20,z),'polished_deepslate')
-            elif abs(x-84)<3:
-                w.block((x,20,z),'cut_red_sandstone')
-    for x in (74,94):
-        for z in (133,141,149):
-            w.column(x,21,z,23,'chiseled_stone_bricks')
-            w.block((x,24,z),'crying_obsidian')
-            w.block((x,21,z+1),'stone_brick_stairs[facing=south]')
-    w.box((78,21,150),(90,21,154),'polished_andesite')
-    w.box((80,22,151),(88,22,154),'polished_andesite')
-    w.box((82,23,152),(86,23,154),'red_wool')
-    w.box((82,24,154),(86,28,154),'polished_blackstone_bricks')
-    w.box((83,25,153),(85,25,153),'dark_oak_slab[type=bottom]')
-    for x in (72,96):
-        w.box((x,21,128),(x+1,21,130),'spruce_stairs[facing=south]')
-        w.block((x,22,130),'lantern')
-
-def tower(w,x,z,r,base,top):
-    for dz in range(-r,r+1):
-        for dx in range(-r,r+1):
-            d=hypot(dx,dz)
-            if d>r+.18: continue
-            w.block((x+dx,30,z+dz),'spruce_planks')
-            w.block((x+dx,top,z+dz),'polished_andesite')
-            if d<r-1.25: continue
-            for y in range(base,top):
-                if dx==0 and dz<0 and y in range(base+6,base+10): continue
-                w.block((x+dx,y,z+dz),masonry(x+dx,y,z+dz))
-            if (dx+dz)%3: w.column(x+dx,top+1,z+dz,top+2,'stone_bricks')
-    for layer in range(r+1):
-        rad=r-layer
-        for dx in range(-rad,rad+1):
-            for dz in range(-rad,rad+1):
-                if hypot(dx,dz)<=rad+.2: w.block((x+dx,top+2+layer,z+dz),'deepslate_tiles')
-    w.block((x,top+r+3,z),'lightning_rod')
-
-def enemy(kind,x,z,name,health,y=None,look=None):
-    result={'type':kind,'at':(x,y or grade(z)+1,z),'health':health,'name':name}
-    if look: result['look']=look
+def frame(tick, eye, aim, lens, easing="smooth", track=None):
+    x,y,z = eye
+    dx,dy,dz = (end-start for start,end in zip(eye,aim,strict=True))
+    result = dict(tick=tick, x=x, y=y, z=z, yaw=round(-degrees(atan2(dx,dz)),2),
+                  pitch=round(-degrees(atan2(dy,hypot(dx,dz))),2), fov=lens, easing=easing)
+    if track:
+        result["track"] = track
     return result
 
-def attack(kind,cooldown,windup,reach,width,damage,warning):
-    return dict(kind=kind,cooldown=cooldown,windup=windup,range=reach,width=width,damage=damage,warning=warning)
+
+def cut(*frames, cues=(), radius=22):
+    return dict(audienceRadius=radius, letterbox=10, fade=7, frames=list(frames), cues=list(cues))
+
+
+def particle(tick, name, position, count):
+    return dict(tick=tick, kind="particle", asset="minecraft:"+name, at=point(position), count=count)
+
+
+def sound(tick, name, position):
+    return dict(tick=tick, kind="sound", asset="minecraft:"+name, at=point(position))
+
+
+def edit(positions, material):
+    return [dict(at=p, block=material) for p in positions]
+
+
+def decorate(positions, material):
+    return [dict(at=point(p), block=material) for p in positions]
+
+
+def controls(*kinds):
+    return [dict(sound="minecraft:"+("block.copper.hit" if k=="winch" else "block.amethyst_block.chime"),
+                 particle="minecraft:"+("wax_on" if k=="winch" else "end_rod"),cooldown=10) for k in kinds]
+
+
+def unit(role, at, area, name, hp, squad=None):
+    weapons = dict(guard="iron_sword", archer="bow", heavy="iron_axe", assassin="iron_sword",
+                   mage="blaze_rod", commander="golden_sword")
+    armor = dict(guard="chainmail_chestplate", archer="leather_chestplate", heavy="iron_chestplate",
+                 assassin="leather_chestplate", mage="leather_chestplate", commander="golden_chestplate")
+    gear = dict(weapon="minecraft:"+weapons[role], chest="minecraft:"+armor[role])
+    if role in {"guard","commander"}:
+        gear["offhand"]="minecraft:shield"
+    combat = dict(area={"from":point(area[0]),"to":point(area[1])}, gear=gear)
+    if squad:
+        combat["squad"] = dict(id=squad, range=12, haste=.23)
+    return dict(type=role, at=at, name=name, health=hp, combat=combat, look="bellward_"+role)
+
+
+def pattern(kind, cooldown, windup, reach, width, damage, warning):
+    return dict(kind=kind, cooldown=cooldown, windup=windup, range=reach, width=width, damage=damage, warning=warning)
+
+
+def royal_encounter():
+    # Every shot is placed inside the new lantern tower, clear of its pillars.
+    focus=(253,33,103)
+    intro=cut(
+        frame(0,(235,34,104),focus,71,track="boss"),
+        frame(44,(241,40,95),focus,63,"ease_out","boss"),
+        frame(84,(257,38,97),focus,49,"cut","boss"),
+        frame(144,(246,34,110),focus,68,"ease_in","boss"),
+        cues=(sound(18,"block.bell.resonate",(253,34,103)),particle(36,"soul_fire_flame",(253,32,103),46),
+              particle(98,"dragon_breath",(253,34,103),48)),radius=24)
+    middle=cut(
+        frame(0,(259,32,94),focus,60,track="boss"),
+        frame(40,(257,37,100),focus,50,"ease_out","boss"),
+        frame(84,(248,34,96),focus,68,"cut","boss"),
+        cues=(sound(24,"entity.warden.heartbeat",ARENA),particle(35,"electric_spark",(253,34,103),48)))
+    last=cut(
+        frame(0,(247,32,108),focus,61,track="boss"),
+        frame(58,(248,36,98),focus,69,track="boss"),
+        cues=(sound(14,"block.amethyst_block.break",ARENA),particle(29,"ash",(253,33,103),48)))
+    return dict(managed=True, precision=True, leash=23, recovery=42,
+        intro=dict(ticks=144,pose="seated",scale=1.2,lift=4.1,animation="unbinding",camera=intro,
+                   dialogue=voice(VOICE_PREFIX+"vow_rises",VOW,"They rang a bell. I hear a challenge."),
+                   transform=decorate(ARENA_LIGHTS,"dark_prismarine")),
+        phases=[
+            dict(healthAtMost=1,attacks=[
+                pattern("combo",120,40,6,49,4,"Two wide cuts. Move clear of the lit fan."),
+                pattern("leap",110,40,9,2.1,5,"The king is leaping. Leave the marked lane."),
+                pattern("shockwave",130,40,10,0,4,"Jump as the ring reaches you, or walk away.")]),
+            dict(healthAtMost=.66,entrance=dict(ticks=84,look="bellward_vow_glassteel",scale=1.45,pose="cast",
+                  lift=2.1,animation="unbinding",camera=middle,
+                  dialogue=voice(VOICE_PREFIX+"vow_reckons",KING,"That bell. I remember telling them to run."),
+                  transform=decorate(ARENA_LIGHTS,"pearlescent_froglight")),
+                 attacks=[pattern("beam",130,40,15,1.45,5,"Leave the narrow strip of light."),
+                          pattern("volley",110,40,15,0,3,"Get behind a pillar or raise your shield."),
+                          pattern("mark",110,40,4,0,5,"Leave the marked circle at your feet.")]),
+            dict(healthAtMost=.29,entrance=dict(ticks=62,look="bellward_vow_broken",scale=1.25,pose="guard",
+                  animation="fracture",camera=last,
+                  dialogue=voice(VOICE_PREFIX+"vow_cracks",KING,"I can put it down. Give me one more opening."),
+                  transform=decorate(ARENA_LIGHTS,"sea_lantern")),
+                 attacks=[pattern("charge",110,30,12,1.7,5,"The king is charging. Step to either side."),
+                          pattern("slam",120,40,7,0,5,"Back away from the king's raised sword."),
+                          pattern("sweep",100,40,5,61,4,"Step behind the king before he swings.")])
+        ])
+
 
 def story(c):
-    c.manifest('The Forgotten Kingdom',
-        'Help a village trapped by a curse. Follow its survivors to the castle and bring their king home. Bring a sword, shield and food.',
-        foot(55,9),'Sir Aldren','kingdom_aldren','wax_on','block.amethyst_block.chime',
-        'King Edrin shut himself in the castle to save us. Now the curse is using him. Bring a sword and shield, then meet me at the lantern on the other side.',
-        scaling={'easy':.60,'normal':1.0,'hard':1.35,'perExtraPlayer':.22})
-    c.actor('aldren','Sir Aldren','kingdom_aldren',foot(51,15),
-        greeting='Take a breath. We will get the village out of this.',
-        lore='The king stayed behind when the rest of us fled. I should have gone back for him.')
-    c.actor('mara','Mara','kingdom_mara',(51,12,37),
-        greeting='If you are here to help, lower your sword. You are safe in my inn.',
-        lore='The well was the last place we all met before the curse. Now nobody dares leave their house.')
-    c.actor('oren','Oren','kingdom_oren',foot(90,71),
-        greeting='Watch that step. The ground has washed out beneath the old bridge.',
-        lore='I fixed the bridge wheel yesterday. The purple handle on the near bank still works.')
-    c.actor('king','King Edrin','kingdom_edrin',(84,22,150),
-        greeting='I owe the village an explanation. Will you come with me?', first_objective=10)
-    g=c.goal
-    g('Meet Sir Aldren','talk',foot(51,15),foot(55,9),
-      'Follow the lampposts along the path. Right-click Sir Aldren to talk.',actor='aldren',
-      outcome=('Sir Aldren','The curse has turned our guards against us. Follow the road down to the inn with the warm windows. Mara knows which villagers are still inside.'))
-    g('Find Mara at the inn','talk',(51,12,37),foot(55,26),
-      'Find the inn with gold windows and a timber porch. Right-click Mara inside.',actor='mara',
-      outcome=('Mara','The old guards are surrounding the well. Clear them out so the families can reach the forest shelter. Keep your shield up when they get close.'))
-    g('Clear the village square','combat',foot(67,43),foot(59,37),
-      'Defeat the cursed guards around the square. Use the well and cart to break up the group.',
-      enemies=[enemy('husk',64,39,'Cursed guard',16),enemy('husk',77,39,'Cursed guard',18),
-               enemy('husk',79,44,'Cursed guard',16),enemy('husk',66,48,'Cursed guard',17)],
-      outcome=('Mara','Good. There are three purple wardstones. Right-click each one to light it. Look by the mill, beside the well, and outside the chapel. The order does not matter.'))
-    g('Light the village wardstones','attune',(74,12,43),foot(67,45),
-      'Right-click the purple wardstone by the mill, the well and the chapel. Lit stones turn amber.',
-      switches=[(48,12,52),(74,12,43),(87,12,44)], labels=['Mill wardstone','Well wardstone','Chapel wardstone'],
-      open=[gate(68,56,12)],outcome=('Mara','All three are lit. The families can cross now. Follow the lanterns through the trees and find Oren at the bridge.'))
-    g('Find Oren at the bridge','talk',foot(90,71),foot(73,59),
-      'Follow the lantern path uphill. Right-click Oren on the near bank of the bridge.',actor='oren',
-      outcome=('Oren','The king locked himself in to keep the curse away from us. I saw it take him by the throne. Turn the purple wheel here and the bridge gate will lift.'))
-    g('Open the bridge gate','attune',(95,15,76),foot(93,73),
-      'Right-click the wheel with the purple hub before the bridge. The gate rises when it locks into place.',
-      switches=[(95,15,76)],labels=['Bridge winch'],open=[gate(96,86,15)],
-      outcome=('Oren','There you go. Follow the path to the castle. The archers are inside the gate, so cross the yard from cover to cover.'))
-    g('Clear the castle courtyard','combat',(84,21,119),foot(84,112),
-      'Defeat the archers in the courtyard. Use the stone screens for cover, and take the wooden steps to their platform.',
-      enemies=[enemy('skeleton',81,118,'Cursed archer',17,y=21),
-               enemy('skeleton',88,122,'Cursed archer',17,y=21),
-               enemy('skeleton',96,123,'Cursed archer',18,y=23)],
-      open=[gate(84,124,21)],outcome=('Sir Aldren','The hall is open. Edrin is still in there. Break the crown’s hold on him, and we can bring him home.'))
-    g('Enter the throne hall','reach',(84,21,130),(84,21,127),
-      'Walk under the carved arch and into the hall. Watch for orange attack outlines on the floor.',
-      outcome=('King Edrin','Please, stay back. When the crown flares, it can make me strike. Watch the floor. Move as soon as you see the warning.'))
-    g('Break the crown’s hold','boss',(84,21,139),(84,21,130),
-      'Fight Edrin. Move out of the marked areas, then attack. The boss bar shows how close you are.',
-      enemies=[enemy('duelist',84,142,'King Edrin · Cursed Crown',70,y=21,look='kingdom_cursed')],
-      boss={'phases':[
-          {'healthAtMost':1,'attacks':[attack('burst',140,40,4.7,0,4,'Move outside the marked circle.'),
-                                      attack('fan',130,40,9,36,4,'Move sideways or behind the king.')]},
-          {'healthAtMost':.52,'attacks':[attack('mark',120,40,3.3,0,5,'Leave the circle at your feet.'),
-                                        attack('lane',120,40,11,1.9,5,'Step sideways out of the marked lane.'),
-                                        attack('burst',120,40,5.3,0,5,'Move outside the marked circle.')]}]},
-      outcome=('King Edrin','It is gone. I can hear my own voice again. Come to the steps. Please tell me the village is safe.'))
-    g('Speak to the king','talk',(84,22,150),(84,21,144),
-      'Right-click King Edrin on the lower throne steps.',actor='king',
-      cutscene={'audienceRadius':16,'frames':[
-          {'tick':0,'x':85.5,'y':24.4,'z':146.2,'yaw':10,'pitch':11},
-          {'tick':110,'x':90.0,'y':27.5,'z':145.4,'yaw':48,'pitch':15},
-          {'tick':175,'x':88.5,'y':28.7,'z':146.1,'yaw':37,'pitch':5}]},
-      decorate=[{'at':(x,24,z),'block':'ochre_froglight'} for x in (74,94) for z in (133,141,149)],
-      outcome=('King Edrin','I thought keeping everyone out would keep them safe. You came back for me anyway. Let us go to Thornmere. I should be the one to open the doors this time.'))
-    c.secret('memorial',(86,16,69),'The names in the stone','Oren',
-             'Those are the names of the old watch. Mara put them there so we would remember the people we were trying to save.')
-    c.secret('tribute',(87,22,121),'The jar by the stairs','Sir Aldren',
-             'The king kept this little tribute from the village. It was a reminder of whom the castle was built to protect.')
-    c.finish('The Dawn Seal','kingdom2_thornmere_at_dawn')
+    c.manifest("The Forgotten Kingdom",
+        "Free the people of Bellward. Follow the quarry road, ring the abbey bell, and break the oath that has taken King Edrin. Bring armor, a sword, and food.",
+        START,KNIGHT,"bellward_aldren","wax_on","block.bell.resonate",
+        "An oath has turned our king's guard against his own people. Come with me. There are families trapped at the mill.",
+        scaling=dict(easy=.67,normal=.91,hard=1.24,perExtraPlayer=.23))
+    c.metadata.update(startYaw=145,connectBlocks=True,basins=BASINS)
+    c.metadata["portal"].update(seconds=180,style=dict(theme="rift",color="#e8b37a",scale=1.28,speed=1.20))
+    # The sky view stays clear for navigation and gives the lanterns distinct silhouettes.
+    c.actor("aldren",KNIGHT,"bellward_aldren",ALDREN)
+    c.actor("tessa",HEARTH,"bellward_tessa",TESSA,first_objective=5)
+    c.actor("rook",STONE,"bellward_rook",ROOK,first_objective=9)
+    c.actor("nella",SHEPHERD,"bellward_nella",NELLA,first_objective=11)
+    c.actor("sable",CLERK,"bellward_sable",SABLE,first_objective=17)
+    c.actor("edrin",KING,"bellward_edrin",RETURNED,first_objective=20)
 
-def actor_assets(folder):
-    character_models(folder)
+    c.goal("Meet Aldren at the salt steps","talk",ALDREN,START,
+           "Follow the short road downhill. Approach Sir Aldren under the lantern.",
+           actor="aldren",proximity=5,outcome=(KNIGHT,"See the white sails? The mill is still standing. Clear its yard so the families can come out."),
+           cutscene=cut(frame(0,(356,26,369),(344,23,349),68),frame(44,(356,34,355),(336,24,344),59,"ease_out"),
+                        frame(100,(340,35,363),(313,19,342),71)))
+    c.goal("Reach the mill courtyard","reach",(339,14,347),(348,16,359),
+           "Walk downhill to the white sails. Stop by the orange lights at the edge of the market.")
+    village_area=((296,12,335),(344,25,359))
+    c.goal("Clear a way for the mill families","combat",(328,14,347),(335,14,349),
+           "Fight in the open market. Use the awnings to block the archers' shots.",
+           enemies=[unit("guard",(332,14,344),village_area,"Mill gate guard",21),
+                    unit("archer",(320,14,341),village_area,"Rooftop marksman",18),
+                    unit("guard",(310,14,350),village_area,"Oathbound infantry",20),
+                    unit("heavy",(314,14,344),village_area,"Iron mill guard",26)],
+           outcome=(KNIGHT,"The yard is clear. Turn both copper wheels next to the mill. That will light the road to the inn."))
+    c.goal("Light the inn road","attune",MILL_WHEELS[0],(338,14,348),
+           "Right-click both copper wheels near the sails. Each wheel lights one of the stone posts.",
+           switches=MILL_WHEELS,labels=["Market wheel","South wheel"],controls=controls("winch","winch"),
+           decorate=edit(QUAY_LIGHTS,"ochre_froglight"),outcome=(HEARTH,"The road is lit. Come inside the red-roofed inn and I'll show you where to go."))
+    c.goal("Find Tessa in the red-roofed inn","talk",TESSA,(309,14,338),
+           "Find the long red roof on the north side of the market. Enter from the market and approach Tessa.",
+           actor="tessa",proximity=4,outcome=(HEARTH,"The miners dug a safe route for us. The king's guard sealed it. Follow the road west around the reservoir. Look for the stone shelves."))
+    c.goal("Follow the reservoir road to the quarry","reach",QUARRY,(309,14,340),
+           "Keep the water on your right. Follow the road west to the stepped stone quarry and timber cranes.",
+           cutscene=cut(frame(0,(158,31,324),(115,21,305),64),frame(49,(146,35,318),(111,21,304),58,"ease_out"),
+                        frame(94,(132,28,318),(121,21,303),64)))
+    quarry_area=((88,16,292),(123,28,323))
+    c.goal("Disarm the quarry escort","combat",(110,19,305),(117,19,319),
+           "Stay on the lower quarry floor. The pillars break sightlines. Watch for a runner coming around your side.",
+           enemies=[unit("assassin",(102,19,306),quarry_area,"Quarry runner",17),
+                    unit("guard",(117,19,302),quarry_area,"Quarry guard",20),
+                    unit("mage",(119,19,315),quarry_area,"Stone caster",21),
+                    unit("archer",(106,19,300),quarry_area,"Hoist bowman",17)],
+           outcome=(KNIGHT,"The crews marked three release levers. Slate first, then copper, then white. Use the color of the block beneath each lever."))
+    c.goal("Release the quarry grate","sequence",QUARRY,(110,19,305),
+           "Right-click the levers on dark slate, then orange copper, then white chalk. They are all on the quarry floor.",
+           switches=QUARRY_WHEELS,open=[box(*QUARRY_DOOR)],motion=dict(ticks=64),
+           cutscene=cut(frame(0,(121,23,307),(124,20,300),66),frame(45,(120,23,301),(125,21,300),57,"ease_out"),
+                        frame(92,(121,22,297),(125,21,300),68),
+                        cues=(particle(30,"wax_on",(124,22,300),24),)),
+           outcome=(STONE,"I'm through here, behind the grate. I heard the bell keeper asking for help."))
+    c.goal("Hear Rook's warning","talk",ROOK,(119,19,300),
+           "Go through the opened quarry grate. Approach Rook inside the record room.",
+           actor="rook",proximity=4,outcome=(STONE,"The king swore to protect this valley. His oath started treating anyone who left as an enemy. The abbey bell can remind him why he swore it. Ask Nella at the crofts."))
+    farm_area=((85,19,239),(112,29,274))
+    c.goal("Drive the hunters off Nella's land","combat",CROFT,(92,21,267),
+           "Take the north road to the crofts. Fight along the tracks between the fields. The sheep need no escort.",
+           enemies=[unit("assassin",(94,21,250),farm_area,"Field runner",17),
+                    unit("guard",(91,21,263),farm_area,"Oathbound hunter",20),
+                    unit("archer",(100,21,256),farm_area,"Field bowman",18)],
+           outcome=(SHEPHERD,"I'm safe on the west track, near the fenced sheep. Come here."))
+    c.goal("Ask Nella about the bell","talk",NELLA,(81,21,245),
+           "Approach Nella outside the west croft, north of the sheep pen.",
+           actor="nella",proximity=5,outcome=(SHEPHERD,"The abbey is uphill. Find the big bell under the copper roof. Set its three stones together. You can split up, or do all three yourself."))
+    c.goal("Tune the abbey bell","relay",ABBEY,(148,23,211),
+           "Find the three purple bell stones around the open cloister. Right-click them all before the first goes dark.",
+           switches=BELL_STONES,labels=["West bell stone","East bell stone","South bell stone"],
+           controls=controls("stone","stone","stone"),seconds=47,cooperativeSeconds=39,
+           decorate=edit(BELL_LIGHTS,"sea_lantern"),outcome=(SHEPHERD,"The stones are lit. Gather under the bell and stand there while its last note rings."))
+    c.goal("Ring the bell for the valley","sustain",ABBEY,(148,23,211),
+           "Stand on the pale floor beneath the bell. One party member must stay there for eight seconds.",
+           seconds=8,cutscene=cut(frame(0,(149,31,208),(147,33,201),62),
+                   frame(39,(150,32,196),(147,33,200),55,"cut"),frame(98,(144,39,199),(147,32,201),67,"cut"),
+                   cues=(sound(13,"block.bell.use",(147,34,201)),particle(45,"end_rod",(147,35,201),36))),
+           outcome=(SHEPHERD,"That should reach the king. Take the north road past the orchard to the gate with two square arms."))
+    orchard_area=((126,24,116),(166,33,149))
+    c.goal("Clear the orchard road","combat",ORCHARD,(133,27,123),
+           "Clear the orchard road before the castle. Use the low trees to close on the caster.",
+           enemies=[unit("mage",(147,27,122),orchard_area,"Oath caster",22),
+                    unit("guard",(148,27,137),orchard_area,"Orchard guard",21),
+                    unit("heavy",(157,27,132),orchard_area,"Orchard axeman",25)],
+           outcome=(KNIGHT,"The road is open. Look for the copper wheel beside the west gate."))
+    c.goal("Raise the west portcullis","attune",FORECOURT,(172,30,105),
+           "Right-click the copper wheel to the right of the west gate, then wait for the connected bars to lift.",
+           switches=[OUTER_WINCH],labels=["West gate wheel"],controls=controls("winch"),open=[box(*CASTLE_GATE)],motion=dict(ticks=80),
+           cutscene=cut(frame(0,(174,35,104),(181,33,103),68),frame(40,(175,35,102),(181,34,103),54,"ease_in"),
+                        frame(104,(187,34,104),(207,32,103),67,"cut"),
+                        cues=(particle(19,"wax_on",(181,32,103),24),)),
+           outcome=(CLERK,"Over here, behind the guard! Break the captain's formation and the others lose his support."))
+    yard=((190,28,88),(226,44,119))
+    c.goal("Break the marshal's formation","combat",MUSTER,(186,30,103),
+           "Use the low stone shelters for cover. Defeat the marshal in gold armor before the soldiers he rallies.",
+           enemies=[unit("commander",(212,30,103),yard,"The oath marshal",34,"marshal"),
+                    unit("guard",(198,30,98),yard,"West banner guard",22,"marshal"),
+                    unit("heavy",(219,30,109),yard,"Heavy banner guard",26,"marshal"),
+                    unit("archer",(201,30,91),yard,"North gallery bowman",18),
+                    unit("archer",(214,30,117),yard,"South gallery bowman",18)],
+           outcome=(CLERK,"I'm in the small guardhouse south of the yard. Follow the covered walk."))
+    c.goal("Meet Sable in the guardhouse","talk",SABLE,(198,30,138),
+           "Approach Sable at the south guardhouse. The roof is pale green copper.",
+           actor="sable",proximity=4,outcome=(CLERK,"He asked us to ring the bell if he forgot himself. It worked, for a moment. Light both purple seals and face him together."))
+    c.goal("Unseal the lantern tower","attune",MUSTER,(207,30,103),
+           "Right-click the purple seal on each side of the yard. The lantern tower grille will lift.",
+           switches=KEEP_SEALS,labels=["North tower seal","South tower seal"],controls=controls("stone","stone"),
+           open=[box(*KEEP_GATE)],motion=dict(ticks=74),
+           cutscene=cut(frame(0,(222,34,106),(229,33,103),59),frame(48,(224,35,100),(230,34,103),65,"ease_out"),
+                        frame(96,(235,34,103),(253,36,103),67,"cut")),
+           outcome=(CLERK,"Watch the lit floor. Get behind a pillar when he shoots, and move in when he drops his sword."))
+    c.goal("Break the Iron Vow","boss",ARENA,KEEP_ENTRY,
+           "Enter the lantern tower. Move out of the bright attack shapes and strike during the pauses. Pillars can shield you from arrows.",
+           enemies=[dict(type="duelist",at=ARENA,health=144,name="King Edrin · The Iron Vow",look="bellward_vow")],
+           boss=royal_encounter(),decorate=edit(ARENA_LIGHTS,"ochre_froglight"),
+           cutscene=cut(frame(0,(250,34,108),(253,32,103),60),frame(39,(252,35,97),(253,32,103),53,"cut"),
+                        frame(95,(246,36,96),(253,32,103),73),
+                        cues=(sound(16,"block.amethyst_block.break",ARENA),particle(28,"end_rod",(253,33,103),45))),
+           outcome=(KING,"I remember the bell. I remember what it was for."))
+    c.goal("Return the king to his people","talk",RETURNED,(248,30,103),
+           "Approach King Edrin beneath the warm lights. His protection of the valley is yours to witness.",
+           actor="edrin",proximity=5,
+           cutscene=cut(frame(0,(246,34,105),(256,32,106),61,track="edrin"),
+                        frame(61,(253,35,112),(256,32,106),53,"ease_in","edrin"),
+                        frame(126,(261,38,109),(256,32,106),70,track="edrin"),
+                        cues=(sound(18,"block.bell.use",RETURNED),particle(45,"wax_on",(256,32,106),36))),
+           outcome=(KING,"Open the gates and tell the families they can come home. Take the Dawn Seal. You kept my oath when I could not."))
+
+    c.secret("bellward_quay_token",(304,14,322),"A ferryman's tally",HEARTH,
+             "Every scratched line is a family who got away down the water. I kept counting after the soldiers arrived.")
+    c.secret("bellward_quarry_list",(136,19,304),"The last shift",STONE,
+             "They signed out together and left the tools where they stood. Everyone made it out before the grate fell.")
+    c.secret("bellward_sheeps_bell",(76,21,256),"A small brass bell",SHEPHERD,
+             "That one belongs to the oldest sheep. She gets lost in three steps if I take it off.")
+    c.secret("bellward_abbey_bench",(160,23,208),"The bell keeper's bench",SHEPHERD,
+             "You can see the copper tower through the arches. The abbey was built so the bells could answer each other.")
+    c.secret("bellward_captains_oath",(195,30,127),"A worn court oath",CLERK,
+             "That was the first oath. It says protect the people. It never said keep them inside.")
+    breeds=[("flock_a","sheep",(74,21,261),4),("flock_b","sheep",(76,21,265),4),
+            ("croft_cow","cow",(88,21,252),4),("hedge_hare","rabbit",(136,27,131),4),
+            ("south_fox","fox",(205,17,349),5),("reservoir_a","salmon",(271,10,307),8),
+            ("reservoir_b","salmon",(267,10,307),7),("field_hare","rabbit",(91,21,272),5)]
+    c.scenario["habitats"]=[dict(id=k,type=t,at=point(p),radius=r,activation=33) for k,t,p,r in breeds]
+    c.finish(TROPHY,"bellward_rain_on_the_quay")
+    c.scenario["music"]=dict(combat="bellward_steel_in_the_heather",boss="bellward_no_more_oaths")
+
+
+def navigation():
+    stages=[
+        ("salt_steps",START,None,False),("market",(313,14,343),None,False),
+        ("quarry",QUARRY,None,False),("records",ROOK,"release_the_quarry_grate",True),
+        ("crofts",CROFT,"hear_rook_s_warning",False),("bell_court",ABBEY,"ask_nella_about_the_bell",False),
+        ("orchard",ORCHARD,"ring_the_bell_for_the_valley",False),
+        ("barbican",FORECOURT,"clear_the_orchard_road",False),
+        ("muster",MUSTER,"raise_the_west_portcullis",True),
+        ("lantern_tower",ARENA,"unseal_the_lantern_tower",True)]
+    landmarks=[dict(id=name,at=point(p),**({"after":after} if after else {}),
+                    **({"locked":True} if locked else {})) for name,p,after,locked in stages]
+    links=[{"from":a[0],"to":b[0],**({"after":b[2]} if b[2] else {})} for a,b in zip(stages,stages[1:])]
+    return dict(landmarks=landmarks,links=links)
+
+
+def tests(chapter):
+    return dict(expectedObjectiveOrder=[goal["id"] for goal in chapter.scenario["goals"]],
+                minimumSecrets=5,expectedTrophy=TROPHY,
+                expectedEnemyRoles=["guard","archer","heavy","assassin","mage","commander"])
+
 
 def artwork():
-    im=Image.new('RGB',(128,108),'#162735')
-    d=ImageDraw.Draw(im)
-    for y in range(108):
-        t=y/108
-        d.line((0,y,127,y),fill=(int(25+t*152),int(43+t*68),int(63+t*25)))
-    d.ellipse((73,14,104,45),fill='#f5ce89')
-    d.polygon([(0,72),(20,33),(42,57),(59,33),(86,57),(102,39),(128,68),(128,108),(0,108)],fill='#475b62')
-    d.polygon([(0,91),(21,63),(48,69),(69,62),(102,70),(128,57),(128,108),(0,108)],fill='#304648')
-    for x,y,h in ((60,69,32),(76,68,44),(89,68,35),(102,70,29)):
-        d.rectangle((x,y-h,x+9,y),fill='#202b37')
-        d.polygon([(x-1,y-h),(x+4,y-h-11),(x+10,y-h)],fill='#19242e')
-        d.rectangle((x+4,y-h+5,x+5,y-h+8),fill='#fcc775')
-    d.rectangle((59,61,112,75),fill='#232d34')
-    d.polygon([(0,96),(28,78),(66,87),(100,78),(127,84),(127,108),(0,108)],fill='#233938')
-    d.polygon([(39,107),(52,97),(43,91),(69,87),(58,97),(65,107)],fill='#a19071')
-    d.rectangle((0,0,127,107),outline='#283131')
-    d.rectangle((2,2,125,105),outline='#d2a265')
-    return im
+    image=Image.new("RGB",(128,108),"#1c222a")
+    draw=ImageDraw.Draw(image)
+    for y in range(86):
+        draw.line((0,y,127,y),fill=(39+y,42+y//2,65+y//2))
+    draw.ellipse((79,13,103,37),fill="#eedcb2")
+    draw.polygon(((0,62),(23,43),(44,60),(67,44),(88,62),(111,43),(128,49),(128,108),(0,108)),fill="#42454c")
+    draw.polygon(((0,76),(24,69),(44,70),(65,64),(95,76),(128,67),(128,108),(0,108)),fill="#2f3c39")
+    draw.polygon(((0,102),(49,84),(58,85),(39,91),(61,96),(91,89),(122,90),(124,97),(81,104),(45,108)),fill="#4b8c8b")
+    for x,top,w in ((49,58,7),(58,52,8),(72,56,11),(87,49,8),(97,59,9)):
+        draw.rectangle((x,top,x+w,73),fill="#222d34")
+        draw.polygon(((x-1,top),(x+w//2,top-5),(x+w+1,top)),fill="#527370")
+        draw.line((x+w//2,top+3,x+w//2,top+8),fill="#ffd688")
+    draw.polygon(((67,55),(77,43),(88,55),(88,73),(68,73)),fill="#182628")
+    draw.polygon(((66,56),(77,43),(88,56),(77,51)),fill="#69958b")
+    draw.rectangle((76,55,79,64),fill="#efbd77")
+    draw.rectangle((24,76,29,96),fill="#916a4f")
+    draw.line((17,80,37,92),fill="#f3ddbd",width=3)
+    draw.line((20,95,34,77),fill="#f3ddbd",width=3)
+    return image
+
+
+def track(joint, *keys):
+    return dict(joint=joint,keys=[dict(zip(("at","pitch","yaw","roll"), k, strict=True)) for k in keys])
+
+
+def pose(*tracks):
+    return {"tracks":list(tracks)}
+
+
+def clips():
+    unfold=pose(track("head",(0,33,0,0),(.4,-27,9,-6),(1,0,0,0)),
+        track("body",(0,35,0,0),(.36,-18,0,0),(.69,-23,26,4),(1,9,0,0)),
+        track("right_arm",(0,-11,9,2),(.33,-142,-32,-36),(.69,-105,-34,-21),(1,-46,0,0)),
+        track("left_arm",(0,-11,-9,-2),(.33,-144,33,37),(.69,-106,34,21),(1,-46,0,0)),
+        track("right_leg",(0,-70,0,3),(.46,23,1,6),(1,0,0,0)),
+        track("left_leg",(0,-70,0,-3),(.46,18,1,-6),(1,0,0,0)))
+    fracture=pose(track("head",(0,-18,-17,4),(.28,19,20,-12),(.62,31,-15,7),(1,7,0,0)),
+        track("body",(0,0,0,0),(.35,33,12,0),(.68,16,-13,0),(1,4,0,0)),
+        track("left_arm",(0,-33,0,0),(.4,-101,20,17),(1,-38,0,0)))
+    sword_wind=pose(track("body",(0,6,0,0),(.55,-7,35,6),(1,6,58,1)),
+        track("right_arm",(0,-35,0,0),(.7,-112,35,-23),(1,-99,72,-16)),
+        track("left_arm",(0,2,0,7),(.65,-50,-12,33),(1,-53,-11,27)))
+    sword_strike=pose(track("body",(0,6,58,1),(.44,15,-41,-3),(1,18,-62,0)),
+        track("right_arm",(0,-99,72,-16),(.44,-82,-31,14),(1,-76,-64,10)),
+        track("left_arm",(0,-53,-11,27),(.44,-25,11,4),(1,-30,16,6)))
+    double=pose(track("body",(0,6,58,1),(.47,14,-62,0),(1,7,58,1)),
+        track("right_arm",(0,-99,72,-16),(.47,-76,-64,10),(1,-76,67,-10)),
+        track("left_arm",(0,-54,-11,26),(.47,-45,24,12),(1,-54,-24,28)))
+    above=pose(track("head",(0,1,0,0),(.75,-17,0,0),(1,-20,0,0)),
+        track("body",(0,0,0,0),(.7,-21,0,0),(1,-16,0,0)),
+        track("right_arm",(0,-25,0,0),(.7,-169,7,7),(1,-165,9,9)),
+        track("left_arm",(0,-25,0,0),(.7,-160,-7,-7),(1,-152,-9,-9)))
+    fall=pose(track("body",(0,-16,0,0),(.23,47,0,0),(1,22,0,0)),
+        track("right_arm",(0,-165,9,9),(.29,-45,0,4),(1,-48,0,0)),
+        track("left_arm",(0,-152,-9,-9),(.29,-50,0,4),(1,-42,0,0)))
+    dash=pose(track("body",(0,21,0,0),(.46,48,0,0),(1,31,0,0)),
+        track("right_arm",(0,-120,11,-24),(.59,-120,13,-21),(1,-49,1,-2)),
+        track("right_leg",(0,35,0,0),(.46,-46,0,0),(1,35,0,0)),
+        track("left_leg",(0,-42,0,0),(.46,42,0,0),(1,-36,0,0)))
+    spell=pose(track("body",(0,3,0,0),(.67,-16,21,9),(1,-18,7,0)),
+        track("right_arm",(0,-30,0,0),(.67,-111,22,-32),(1,-103,8,-23)),
+        track("left_arm",(0,-32,0,0),(.7,-105,-26,33),(1,-102,-8,22)))
+    release=pose(track("body",(0,-18,7,0),(.28,30,8,4),(1,8,0,0)),
+        track("right_arm",(0,-103,8,-23),(.25,-97,3,-4),(1,-55,0,0)),
+        track("left_arm",(0,-102,-8,22),(.25,-86,-3,8),(1,-43,0,0)))
+    result=dict(unbinding=unfold,fracture=fracture,combo_windup=sword_wind,combo_impact=double,
+                sweep_windup=sword_wind,sweep_impact=sword_strike)
+    for keys,wind,impact in ((("charge","leap"),above,dash),(("slam","shockwave"),above,fall),
+                             (("beam","volley","mark"),spell,release)):
+        for key in keys:
+            result[key+"_windup"]=wind
+            result[key+"_impact"]=impact
+    return result
+
+
+def actor_assets(target):
+    people={
+        "aldren":("#a87452","#536157","#293930","#d1a464"),
+        "tessa":("#ba856b","#8b4c45","#423031","#ffcb98"),
+        "rook":("#8a6049","#4c5d71","#292d40","#ab9d8c"),
+        "nella":("#ce9878","#74634f","#36362c","#e2d7ad"),
+        "sable":("#976956","#516b74","#373143","#9dcacc"),
+        "edrin":("#aa8875","#8f695b","#523e40","#edc49d"),
+        "guard":("#594f57","#4f5959","#292d3f","#c19b66"),
+        "archer":("#624f44","#52654e","#30392d","#ab9874"),
+        "heavy":("#655248","#655f58","#363734","#d0a769"),
+        "assassin":("#5e4f54","#5d475b","#282734","#bf8271"),
+        "mage":("#71515c","#776681","#3a2c41","#cdbec5"),
+        "commander":("#67505a","#886a4b","#3d3035","#e2b558"),
+        "vow":("#3c303d","#493a4c","#232335","#e1ab62"),
+        "vow_glassteel":("#414b68","#486871","#272238","#87e2de"),
+        "vow_broken":("#816361","#785065","#332431","#f9a29c"),
+    }
+    textures=target/"textures/entity/actor"
+    textures.mkdir(exist_ok=True,parents=True)
+    shoulder=[("left_arm",-1,-1,-3,6,3,6),("right_arm",-5,-1,-3,6,3,6)]
+    rings=[("head",-5,-9,-5,10,3,10),("head",-5,-13,-5,2,5,2),
+           ("head",3,-13,-5,2,5,2),("head",-2,-15,-5,4,7,2),
+           ("body",-6,2,3,12,16,2),("body",-5,2,-4,10,10,2),
+           ("right_arm",-7,-3,-4,8,5,8),("left_arm",-1,-3,-4,8,5,8)]
+    for name,colors in people.items():
+        look="bellward_"+name
+        image=make_skin(colors,look)
+        draw=ImageDraw.Draw(image)
+        if name.startswith("vow"):
+            draw.rectangle((9,11,14,12),fill=colors[3])
+            draw.polygon(((22,18),(27,18),(26,27),(24,29),(23,24)),fill=colors[3])
+            rig=rings.copy()
+            if name=="vow_glassteel":
+                rig += [("head",-7,-12,0,2,7,2),("head",5,-12,0,2,7,2),
+                        ("body",-8,3,4,16,8,2)]
+            elif name=="vow_broken":
+                rig=rig[1:]+[("body",-7,6,4,14,13,2)]
+        elif name in {"aldren","guard","heavy","commander","sable"}:
+            rig=[*shoulder,("body",-4,1,2,8,11,2)]
+        else:
+            rig=[("body",-4,2,-3,8,9,1)]
+            if name in {"nella","mage","assassin","rook"}:
+                rig.append(("head",-5,-9,-5,10,3,10))
+        image.save(textures/(look+".png"))
+        if not name.startswith("vow"):
+            draw.line((9,11,14,11),fill=colors[0])
+            image.save(textures/(look+"_blink.png"))
+        model=dict(boxes=[dict(joint=j,u=0,v=32,x=x,y=y,z=z,width=w,height=h,depth=d)
+                          for j,x,y,z,w,h,d in rig])
+        if name.startswith("vow"):
+            model["animations"]=clips()
+        write(target/"actor_models"/(look+".json"),model)

@@ -43,12 +43,16 @@ final class AdventureCatalog {
         }
     }
 
-    record Portal(String npc, String look, String invitation, String particle, String sound, int seconds, Scenario.Line voice) {}
+    record Portal(String npc, String look, String invitation, String particle, String sound, int seconds, Scenario.Line voice, Portals.Style style) {}
 
     record Manifest(int schema, String id, String title, String summary, String requires, int maxPlayers,
                     Point size, Point start, Portal portal, String inventory, List<AdventureInventory.Equipment> equipment,
-                    Scaling scaling) {
+                    Scaling scaling, Atmosphere atmosphere, Float startYaw, Boolean connectBlocks, List<AdventureWater.Basin> basins) {
         Scaling encounterScaling() { return scaling == null ? Scaling.DEFAULT : scaling; }
+    }
+
+    record Atmosphere(String fog, float near, float far) {
+        int color() { return Integer.parseInt(fog.substring(1), 16); }
     }
 
     record Scaling(double easy, double normal, double hard, double perExtraPlayer) {
@@ -72,7 +76,7 @@ final class AdventureCatalog {
     record ChunkLayout(int x, int z, List<Cell> cells) {}
 
     record Chapter(Manifest manifest, String revision, List<ChunkLayout> chunks, Portals.Presentation portal, Scenario scenario,
-                   Map<BlockPos, java.util.Set<BlockState>> alterations) {
+                   Map<BlockPos, java.util.Set<BlockState>> alterations, List<ChunkLayout> wetChunks, Map<String, AdventureGate.Plan> gates, java.util.Set<BlockPos> water) {
         boolean owns(Cell cell, BlockState state) {
             var alternate = alterations.get(cell.local());
             return cell.state() == state || alternate != null && alternate.contains(state);
@@ -88,7 +92,7 @@ final class AdventureCatalog {
 
     record Revision(String chapter, String digest) {}
 
-    record Catalog(Map<String, Chapter> latest, Map<Revision, Chapter> archived) {
+    record Catalog(Map<String, Chapter> latest, Map<Revision, Chapter> archived, java.util.Set<String> hidden) {
         Chapter resolve(String id, String digest) {
             var current = latest.get(id);
             if (current != null && current.revision().equals(digest)) return current;
@@ -126,13 +130,18 @@ final class AdventureCatalog {
                 require(seen.add(next), "Cyclic chapter prerequisite for " + chapter.manifest.id);
             }
         }
-        return new Catalog(Collections.unmodifiableMap(chapters), Collections.unmodifiableMap(archived));
+        var visibility = ForeverAdventures.id("adventures/visibility.json");
+        var hidden = server.getResourceManager().getResource(visibility).isEmpty() ? new String[0]
+            : decode(read(server, visibility, 8192), String[].class);
+        require(hidden != null && java.util.Arrays.stream(hidden).allMatch(chapters::containsKey), "Unknown hidden chapter");
+        return new Catalog(Collections.unmodifiableMap(chapters), Collections.unmodifiableMap(archived),
+            java.util.Set.copyOf(java.util.Arrays.asList(hidden)));
     }
 
     private static Chapter readChapter(MinecraftServer server, ResourceLocation key, String id) throws IOException {
         String path = key.getPath().substring(0, key.getPath().length() - "manifest.json".length());
         byte[] manifestBytes = read(server, key, 32_768);
-        byte[] layoutBytes = read(server, ForeverAdventures.id(path + "layout.json"), 4_000_000);
+        byte[] layoutBytes = read(server, ForeverAdventures.id(path + "layout.json"), 12_000_000);
         byte[] storyBytes = read(server, ForeverAdventures.id(path + "scenario.json"), 524_288);
         Manifest manifest = decode(manifestBytes, Manifest.class);
         validate(manifest, id);
@@ -147,9 +156,15 @@ final class AdventureCatalog {
                 }
             }
             if (goal.decorate() != null) for (var edit : goal.decorate()) {
-                require(authored(layout, edit.at()), "Decoration outside authored footprint");
-                var state = BuiltInRegistries.BLOCK.get(ResourceLocation.withDefaultNamespace(edit.block())).defaultBlockState();
-                alterations.computeIfAbsent(edit.at().offset(BlockPos.ZERO), ignored -> new java.util.HashSet<>()).add(state);
+                decoration(layout, alterations, edit);
+            }
+            if (goal.boss() != null) {
+                var intro = goal.boss().intro();
+                if (intro != null && intro.transform() != null) for (var edit : intro.transform()) decoration(layout, alterations, edit);
+                for (var phase : goal.boss().phases()) {
+                    var moment = phase.entrance();
+                    if (moment != null && moment.transform() != null) for (var edit : moment.transform()) decoration(layout, alterations, edit);
+                }
             }
             if (goal.circuit() != null) for (var indicator : goal.circuit().indicators()) {
                 require(authored(layout, indicator.at()), "Circuit indicator outside authored footprint");
@@ -162,7 +177,7 @@ final class AdventureCatalog {
         var particle = BuiltInRegistries.PARTICLE_TYPE.getOptional(ResourceLocation.parse(p.particle)).orElseThrow();
         require(particle instanceof SimpleParticleType, "Portal particle requires parameters");
         var sound = BuiltInRegistries.SOUND_EVENT.getOptional(ResourceLocation.parse(p.sound)).orElseThrow();
-        var presentation = new Portals.Presentation(p.npc, p.look, p.invitation, (SimpleParticleType) particle, sound, p.seconds * 20);
+        var presentation = new Portals.Presentation(p.npc, p.look, p.invitation, (SimpleParticleType) particle, sound, p.seconds * 20, p.style == null ? Portals.Style.DEFAULT : p.style);
         MessageDigest digest;
         try { digest = MessageDigest.getInstance("SHA-256"); }
         catch (NoSuchAlgorithmException exception) { throw new IllegalStateException(exception); }
@@ -171,10 +186,28 @@ final class AdventureCatalog {
         digest.update(layoutBytes);
         digest.update((byte) 0);
         digest.update(storyBytes);
-        var chunks = compile(layout);
+        var blocks = compile(layout);
+        if (Boolean.TRUE.equals(manifest.connectBlocks)) {
+            // Vec3i hashes cluster on wide, shallow maps. A chained map avoids
+            // low-entropy linear probing during dedicated-server startup.
+            var snapshot = new java.util.HashMap<>(blocks);
+            blocks.replaceAll((position, state) -> AdventureConstruction.connected(position, state, snapshot));
+        }
+        Map<String, AdventureGate.Plan> gates = new LinkedHashMap<>();
+        for (var goal : scenario.goals()) if (goal.motion() != null) {
+            gates.put(goal.id(), AdventureGate.compile(goal, manifest.size, blocks, alterations));
+        }
+        var water = AdventureWater.validate(manifest.basins, manifest.size, blocks, alterations.keySet());
+        var declared = new java.util.HashSet<BlockPos>();
+        for (var goal : scenario.goals()) if (goal.labels() != null) {
+            for (var point : goal.switches()) require(declared.add(point.offset(BlockPos.ZERO)), "Control declared twice");
+        }
         var controls = new java.util.HashSet<BlockPos>();
-        for (var chunk : chunks) for (Cell cell : chunk.cells()) {
-            if (cell.state().getBlock() instanceof AdventureControl) {
+        for (var entry : blocks.entrySet()) {
+            Cell cell = new Cell(entry.getKey(), entry.getValue());
+            if (cell.state().getBlock() instanceof AdventureControl
+                || declared.contains(cell.local()) && AdventureControl.supports(cell.state())) {
+                require(!AdventureControl.active(cell.state()), "Labeled controls must start inactive");
                 controls.add(cell.local());
                 alterations.computeIfAbsent(cell.local(), ignored -> new java.util.HashSet<>())
                     .add(AdventureControl.activate(cell.state(), true));
@@ -182,16 +215,9 @@ final class AdventureCatalog {
             var allowed = alterations.get(cell.local());
             if (allowed != null) allowed.add(cell.state());
         }
-        var declared = new java.util.HashSet<BlockPos>();
-        for (var goal : scenario.goals()) {
-            if (goal.labels() == null) continue;
-            for (var point : goal.switches()) {
-                var pos = point.offset(BlockPos.ZERO);
-                require(declared.add(pos) && controls.contains(pos), "Labeled controls must match their own placed block");
-            }
-        }
         require(controls.equals(declared), "Every custom control must be assigned to one labeled objective");
-        return new Chapter(manifest, HexFormat.of().formatHex(digest.digest()), chunks, presentation, scenario, Map.copyOf(alterations));
+        return new Chapter(manifest, HexFormat.of().formatHex(digest.digest()), chunks(blocks, water, false),
+            presentation, scenario, Map.copyOf(alterations), chunks(blocks, water, true), Map.copyOf(gates), water);
     }
 
     private static void validate(Manifest m, String id) throws IOException {
@@ -199,18 +225,23 @@ final class AdventureCatalog {
         require(m.id != null && m.id.matches("[a-z0-9_]{1,64}") && id.equals(m.id), "Chapter ID differs from folder");
         require(text(m.title, 49) && text(m.summary, 230), "Title or chapter summary has an invalid length");
         require(m.maxPlayers >= 1 && m.maxPlayers <= 8, "Unsupported party size");
-        require(m.size != null && m.size.x >= 8 && m.size.x <= 160 && m.size.y >= 4 && m.size.y <= 80
-            && m.size.z >= 8 && m.size.z <= 160, "Unsupported world bounds");
+        require(m.size != null && m.size.x >= 8 && m.size.x <= 448 && m.size.y >= 4 && m.size.y <= 80
+            && m.size.z >= 8 && m.size.z <= 448, "Unsupported world bounds");
         require(inside(m.start, m.size) && m.start.y > 0 && m.start.y + 2 < m.size.y, "Start outside the environment");
+        require(m.startYaw == null || Float.isFinite(m.startYaw) && Math.abs(m.startYaw) <= 180, "Invalid arrival direction");
         AdventureInventory.validate(m.inventory, m.equipment);
         require(m.scaling == null || m.scaling.valid(), "Invalid encounter scaling");
+        var atmosphere = m.atmosphere;
+        require(atmosphere == null || atmosphere.fog != null && atmosphere.fog.matches("#[0-9a-fA-F]{6}")
+            && atmosphere.near >= 4 && atmosphere.near < atmosphere.far && atmosphere.far <= 160, "Invalid authored fog");
         require(m.portal != null && text(m.portal.npc, 64) && text(m.portal.invitation, 250) && m.portal.seconds >= 45
             && m.portal.seconds <= 180 && AdventureNpc.validLook(m.portal.look), "Invalid portal presentation");
         Scenario.validate(m.portal.voice);
+        Portals.Style.validate(m.portal.style);
     }
 
     private static List<Placement> parseLayout(MinecraftServer server, Box[] boxes, Point size) throws IOException {
-        require(boxes != null && boxes.length > 0 && boxes.length <= 24_000, "Invalid layout length");
+        require(boxes != null && boxes.length > 0 && boxes.length <= 65_000, "Invalid layout length");
         List<Placement> layout = new ArrayList<>(boxes.length);
         int operations = 0;
         var lookup = server.registryAccess().lookupOrThrow(Registries.BLOCK);
@@ -223,11 +254,12 @@ final class AdventureCatalog {
                 require(ResourceLocation.parse(box.block.split("\\[", 2)[0]).getNamespace().equals("minecraft")
                     || state.getBlock() instanceof AdventureControl && !AdventureControl.active(state),
                     "Only vanilla layout blocks and inactive adventure controls are supported");
-                require(!state.hasBlockEntity() && state.getFluidState().isEmpty() && !(state.getBlock() instanceof FallingBlock),
+                require(!state.hasBlockEntity() && (state.getFluidState().isEmpty() || state.is(net.minecraft.world.level.block.Blocks.WATER))
+                    && !(state.getBlock() instanceof FallingBlock),
                     "Unsafe layout block " + box.block);
                 Placement placement = new Placement(a, b, state);
                 operations += placement.size();
-                require(operations <= 360_000, "Layout exceeds block write budget");
+                require(operations <= 720_000, "Layout exceeds block write budget");
                 layout.add(placement);
             } catch (com.mojang.brigadier.exceptions.CommandSyntaxException exception) {
                 throw new IOException("Unrecognized block state " + box.block, exception);
@@ -236,24 +268,38 @@ final class AdventureCatalog {
         return List.copyOf(layout);
     }
 
-    private static List<ChunkLayout> compile(List<Placement> layout) {
-        Map<ChunkPos, Map<BlockPos, BlockState>> chunks = new LinkedHashMap<>();
+    private static Map<BlockPos, BlockState> compile(List<Placement> layout) {
+        Map<BlockPos, BlockState> blocks = new LinkedHashMap<>();
         for (Placement placement : layout) {
             for (int i = 0; i < placement.size(); i++) {
-                BlockPos local = placement.pos(BlockPos.ZERO, i);
-                var chunk = new ChunkPos(local);
-                chunks.computeIfAbsent(chunk, ignored -> new LinkedHashMap<>()).put(local, placement.state);
+                blocks.put(placement.pos(BlockPos.ZERO, i), placement.state);
             }
         }
+        return blocks;
+    }
+
+    private static List<ChunkLayout> chunks(Map<BlockPos, BlockState> blocks, java.util.Set<BlockPos> water, boolean wet) {
+        Map<ChunkPos, List<Cell>> chunks = new LinkedHashMap<>();
+        for (var entry : blocks.entrySet()) {
+            if (wet != water.contains(entry.getKey())) continue;
+            var pos = entry.getKey();
+            chunks.computeIfAbsent(new ChunkPos(pos), ignored -> new ArrayList<>()).add(new Cell(pos, entry.getValue()));
+        }
         return chunks.entrySet().stream()
-            .map(entry -> new ChunkLayout(entry.getKey().x, entry.getKey().z, entry.getValue().entrySet().stream()
-                .map(cell -> new Cell(cell.getKey(), cell.getValue())).toList()))
+            .map(entry -> new ChunkLayout(entry.getKey().x, entry.getKey().z, List.copyOf(entry.getValue())))
             .toList();
     }
 
     private static boolean authored(List<Placement> layout, Point p) {
         return layout.stream().anyMatch(box ->
             box.from.x <= p.x && box.to.x >= p.x && box.from.y <= p.y && box.to.y >= p.y && box.from.z <= p.z && box.to.z >= p.z);
+    }
+
+    private static void decoration(List<Placement> layout, Map<BlockPos, java.util.Set<BlockState>> alterations,
+                                   Scenario.Decoration edit) throws IOException {
+        require(authored(layout, edit.at()), "Decoration outside authored footprint");
+        var state = BuiltInRegistries.BLOCK.get(ResourceLocation.withDefaultNamespace(edit.block())).defaultBlockState();
+        alterations.computeIfAbsent(edit.at().offset(BlockPos.ZERO), ignored -> new java.util.HashSet<>()).add(state);
     }
 
     static boolean inside(Point p, Point size) {

@@ -1,0 +1,139 @@
+{
+  "landmarks": [
+    {
+      "id": "salt_steps",
+      "at": {
+        "x": 356,
+        "y": 17,
+        "z": 369
+      }
+    },
+    {
+      "id": "market",
+      "at": {
+        "x": 313,
+        "y": 14,
+        "z": 343
+      }
+    },
+    {
+      "id": "quarry",
+      "at": {
+        "x": 111,
+        "y": 19,
+        "z": 305
+      }
+    },
+    {
+      "id": "records",
+      "at": {
+        "x": 133,
+        "y": 19,
+        "z": 301
+      },
+      "after": "release_the_quarry_grate",
+      "locked": true
+    },
+    {
+      "id": "crofts",
+      "at": {
+        "x": 92,
+        "y": 21,
+        "z": 256
+      },
+      "after": "hear_rook_s_warning"
+    },
+    {
+      "id": "bell_court",
+      "at": {
+        "x": 148,
+        "y": 23,
+        "z": 201
+      },
+      "after": "ask_nella_about_the_bell"
+    },
+    {
+      "id": "orchard",
+      "at": {
+        "x": 146,
+        "y": 27,
+        "z": 124
+      },
+      "after": "ring_the_bell_for_the_valley"
+    },
+    {
+      "id": "barbican",
+      "at": {
+        "x": 175,
+        "y": 30,
+        "z": 103
+      },
+      "after": "clear_the_orchard_road"
+    },
+    {
+      "id": "muster",
+      "at": {
+        "x": 207,
+        "y": 30,
+        "z": 103
+      },
+      "after": "raise_the_west_portcullis",
+      "locked": true
+    },
+    {
+      "id": "lantern_tower",
+      "at": {
+        "x": 253,
+        "y": 30,
+        "z": 103
+      },
+      "after": "unseal_the_lantern_tower",
+      "locked": true
+    }
+  ],
+  "links": [
+    {
+      "from": "salt_steps",
+      "to": "market"
+    },
+    {
+      "from": "market",
+      "to": "quarry"
+    },
+    {
+      "from": "quarry",
+      "to": "records",
+      "after": "release_the_quarry_grate"
+    },
+    {
+      "from": "records",
+      "to": "crofts",
+      "after": "hear_rook_s_warning"
+    },
+    {
+      "from": "crofts",
+      "to": "bell_court",
+      "after": "ask_nella_about_the_bell"
+    },
+    {
+      "from": "bell_court",
+      "to": "orchard",
+      "after": "ring_the_bell_for_the_valley"
+    },
+    {
+      "from": "orchard",
+      "to": "barbican",
+      "after": "clear_the_orchard_road"
+    },
+    {
+      "from": "barbican",
+      "to": "muster",
+      "after": "raise_the_west_portcullis"
+    },
+    {
+      "from": "muster",
+      "to": "lantern_tower",
+      "after": "unseal_the_lantern_tower"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+ff17ea9f0a21bb5969155725ff3376bc664e04ec1de12dc448f8a8989c7583e3  forever-adventures-1.0.3-bellward-playtest.1.jar
+ad8c47683389605c12790a8cc19541b281d3599382f3ba2662616dfe9f05b9e1  bellward-aerial-comparison.png
+2d14da05a729b91ca94df3b2eef63529e7634326ee2e2db9364f27b3f933c0ab  forever-adventures-1.0.3-bellward-playtest.1-source.zip
+41cce15b7a1c7d9923fcfb49ea455cf7dbdfcd35e07497f6ca99ec898b25ec83  forever-adventures-1.0.3-bellward-playtest.1-evidence.zip
+3d5a1fdedbaedf52cabf4a81b843ff74f6375722b5f9a5ba4b16474a4e9cfb45  BELLWARD_PLAYTEST.md

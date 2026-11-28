@@ -3,653 +3,2668 @@
     {
       "id": "aldren",
       "name": "Sir Aldren",
-      "look": "kingdom_aldren",
+      "look": "bellward_aldren",
       "at": {
-        "x": 51,
-        "y": 10,
-        "z": 15
+        "x": 347,
+        "y": 16,
+        "z": 359
       },
       "companion": false,
-      "greeting": {
-        "speaker": "Sir Aldren",
-        "text": "Take a breath. We will get the village out of this.",
-        "voice": "kingdom2_aldren_greeting",
-        "ticks": 68
-      },
-      "lore": {
-        "speaker": "Sir Aldren",
-        "text": "The king stayed behind when the rest of us fled. I should have gone back for him.",
-        "voice": "kingdom2_aldren_lore",
-        "ticks": 105
-      }
+      "greeting": null,
+      "lore": null
     },
     {
-      "id": "mara",
-      "name": "Mara",
-      "look": "kingdom_mara",
+      "id": "tessa",
+      "name": "Tessa",
+      "look": "bellward_tessa",
       "at": {
-        "x": 51,
-        "y": 12,
-        "z": 37
+        "x": 309,
+        "y": 14,
+        "z": 330
       },
       "companion": false,
-      "greeting": {
-        "speaker": "Mara",
-        "text": "If you are here to help, lower your sword. You are safe in my inn.",
-        "voice": "kingdom2_mara_greeting",
-        "ticks": 75
-      },
-      "lore": {
-        "speaker": "Mara",
-        "text": "The well was the last place we all met before the curse. Now nobody dares leave their house.",
-        "voice": "kingdom2_mara_lore",
-        "ticks": 113
-      }
-    },
-    {
-      "id": "oren",
-      "name": "Oren",
-      "look": "kingdom_oren",
-      "at": {
-        "x": 90,
-        "y": 15,
-        "z": 71
-      },
-      "companion": false,
-      "greeting": {
-        "speaker": "Oren",
-        "text": "Watch that step. The ground has washed out beneath the old bridge.",
-        "voice": "kingdom2_oren_greeting",
-        "ticks": 89
-      },
-      "lore": {
-        "speaker": "Oren",
-        "text": "I fixed the bridge wheel yesterday. The purple handle on the near bank still works.",
-        "voice": "kingdom2_oren_lore",
-        "ticks": 107
-      }
-    },
-    {
-      "id": "king",
-      "name": "King Edrin",
-      "look": "kingdom_edrin",
-      "at": {
-        "x": 84,
-        "y": 22,
-        "z": 150
-      },
-      "companion": false,
-      "greeting": {
-        "speaker": "King Edrin",
-        "text": "I owe the village an explanation. Will you come with me?",
-        "voice": "kingdom2_king_greeting",
-        "ticks": 77
-      },
+      "greeting": null,
       "lore": null,
-      "firstObjective": 10
+      "firstObjective": 5
+    },
+    {
+      "id": "rook",
+      "name": "Rook",
+      "look": "bellward_rook",
+      "at": {
+        "x": 133,
+        "y": 19,
+        "z": 301
+      },
+      "companion": false,
+      "greeting": null,
+      "lore": null,
+      "firstObjective": 9
+    },
+    {
+      "id": "nella",
+      "name": "Nella",
+      "look": "bellward_nella",
+      "at": {
+        "x": 76,
+        "y": 21,
+        "z": 245
+      },
+      "companion": false,
+      "greeting": null,
+      "lore": null,
+      "firstObjective": 11
+    },
+    {
+      "id": "sable",
+      "name": "Captain Sable",
+      "look": "bellward_sable",
+      "at": {
+        "x": 202,
+        "y": 30,
+        "z": 131
+      },
+      "companion": false,
+      "greeting": null,
+      "lore": null,
+      "firstObjective": 17
+    },
+    {
+      "id": "edrin",
+      "name": "King Edrin",
+      "look": "bellward_edrin",
+      "at": {
+        "x": 256,
+        "y": 30,
+        "z": 106
+      },
+      "companion": false,
+      "greeting": null,
+      "lore": null,
+      "firstObjective": 20
     }
   ],
   "goals": [
     {
-      "id": "meet_sir_aldren",
-      "title": "Meet Sir Aldren",
+      "id": "meet_aldren_at_the_salt_steps",
+      "title": "Meet Aldren at the salt steps",
       "kind": "talk",
       "target": {
-        "x": 51,
-        "y": 10,
-        "z": 15
+        "x": 347,
+        "y": 16,
+        "z": 359
       },
       "checkpoint": {
-        "x": 55,
-        "y": 10,
-        "z": 9
+        "x": 356,
+        "y": 17,
+        "z": 369
       },
-      "hint": "Follow the lampposts along the path. Right-click Sir Aldren to talk.",
+      "hint": "Follow the short road downhill. Approach Sir Aldren under the lantern.",
       "actor": "aldren",
+      "proximity": 5,
       "outcome": {
         "speaker": "Sir Aldren",
-        "text": "The curse has turned our guards against us. Follow the road down to the inn with the warm windows. Mara knows which villagers are still inside.",
-        "voice": "kingdom2_meet_sir_aldren_outcome",
-        "ticks": 191
+        "text": "See the white sails? The mill is still standing. Clear its yard so the families can come out.",
+        "voice": "bellward_meet_aldren_at_the_salt_steps_outcome",
+        "ticks": 129
+      },
+      "cutscene": {
+        "audienceRadius": 22,
+        "letterbox": 10,
+        "fade": 7,
+        "frames": [
+          {
+            "tick": 0,
+            "x": 356,
+            "y": 26,
+            "z": 369,
+            "yaw": 149.04,
+            "pitch": 7.33,
+            "fov": 68,
+            "easing": "smooth"
+          },
+          {
+            "tick": 44,
+            "x": 356,
+            "y": 34,
+            "z": 355,
+            "yaw": 118.81,
+            "pitch": 23.66,
+            "fov": 59,
+            "easing": "ease_out"
+          },
+          {
+            "tick": 100,
+            "x": 340,
+            "y": 35,
+            "z": 363,
+            "yaw": 127.87,
+            "pitch": 25.07,
+            "fov": 71,
+            "easing": "smooth"
+          }
+        ],
+        "cues": []
       }
     },
     {
-      "id": "find_mara_at_the_inn",
-      "title": "Find Mara at the inn",
-      "kind": "talk",
-      "target": {
-        "x": 51,
-        "y": 12,
-        "z": 37
-      },
-      "checkpoint": {
-        "x": 55,
-        "y": 12,
-        "z": 26
-      },
-      "hint": "Find the inn with gold windows and a timber porch. Right-click Mara inside.",
-      "actor": "mara",
-      "outcome": {
-        "speaker": "Mara",
-        "text": "The old guards are surrounding the well. Clear them out so the families can reach the forest shelter. Keep your shield up when they get close.",
-        "voice": "kingdom2_find_mara_at_the_inn_outcome",
-        "ticks": 161
-      }
-    },
-    {
-      "id": "clear_the_village_square",
-      "title": "Clear the village square",
-      "kind": "combat",
-      "target": {
-        "x": 67,
-        "y": 12,
-        "z": 43
-      },
-      "checkpoint": {
-        "x": 59,
-        "y": 12,
-        "z": 37
-      },
-      "hint": "Defeat the cursed guards around the square. Use the well and cart to break up the group.",
-      "enemies": [
-        {
-          "type": "husk",
-          "at": {
-            "x": 64,
-            "y": 12,
-            "z": 39
-          },
-          "health": 16,
-          "name": "Cursed guard"
-        },
-        {
-          "type": "husk",
-          "at": {
-            "x": 77,
-            "y": 12,
-            "z": 39
-          },
-          "health": 18,
-          "name": "Cursed guard"
-        },
-        {
-          "type": "husk",
-          "at": {
-            "x": 79,
-            "y": 12,
-            "z": 44
-          },
-          "health": 16,
-          "name": "Cursed guard"
-        },
-        {
-          "type": "husk",
-          "at": {
-            "x": 66,
-            "y": 12,
-            "z": 48
-          },
-          "health": 17,
-          "name": "Cursed guard"
-        }
-      ],
-      "outcome": {
-        "speaker": "Mara",
-        "text": "Good. There are three purple wardstones. Right-click each one to light it. Look by the mill, beside the well, and outside the chapel. The order does not matter.",
-        "voice": "kingdom2_clear_the_village_square_outcome",
-        "ticks": 197
-      }
-    },
-    {
-      "id": "light_the_village_wardstones",
-      "title": "Light the village wardstones",
-      "kind": "attune",
-      "target": {
-        "x": 74,
-        "y": 12,
-        "z": 43
-      },
-      "checkpoint": {
-        "x": 67,
-        "y": 12,
-        "z": 45
-      },
-      "hint": "Right-click the purple wardstone by the mill, the well and the chapel. Lit stones turn amber.",
-      "switches": [
-        {
-          "x": 48,
-          "y": 12,
-          "z": 52
-        },
-        {
-          "x": 74,
-          "y": 12,
-          "z": 43
-        },
-        {
-          "x": 87,
-          "y": 12,
-          "z": 44
-        }
-      ],
-      "labels": [
-        "Mill wardstone",
-        "Well wardstone",
-        "Chapel wardstone"
-      ],
-      "open": [
-        {
-          "from": {
-            "x": 66,
-            "y": 12,
-            "z": 56
-          },
-          "to": {
-            "x": 70,
-            "y": 14,
-            "z": 56
-          },
-          "block": "minecraft:air"
-        }
-      ],
-      "outcome": {
-        "speaker": "Mara",
-        "text": "All three are lit. The families can cross now. Follow the lanterns through the trees and find Oren at the bridge.",
-        "voice": "kingdom2_light_the_village_wardstones_outcome",
-        "ticks": 139
-      }
-    },
-    {
-      "id": "find_oren_at_the_bridge",
-      "title": "Find Oren at the bridge",
-      "kind": "talk",
-      "target": {
-        "x": 90,
-        "y": 15,
-        "z": 71
-      },
-      "checkpoint": {
-        "x": 73,
-        "y": 13,
-        "z": 59
-      },
-      "hint": "Follow the lantern path uphill. Right-click Oren on the near bank of the bridge.",
-      "actor": "oren",
-      "outcome": {
-        "speaker": "Oren",
-        "text": "The king locked himself in to keep the curse away from us. I saw it take him by the throne. Turn the purple wheel here and the bridge gate will lift.",
-        "voice": "kingdom2_find_oren_at_the_bridge_outcome",
-        "ticks": 183
-      }
-    },
-    {
-      "id": "open_the_bridge_gate",
-      "title": "Open the bridge gate",
-      "kind": "attune",
-      "target": {
-        "x": 95,
-        "y": 15,
-        "z": 76
-      },
-      "checkpoint": {
-        "x": 93,
-        "y": 15,
-        "z": 73
-      },
-      "hint": "Right-click the wheel with the purple hub before the bridge. The gate rises when it locks into place.",
-      "switches": [
-        {
-          "x": 95,
-          "y": 15,
-          "z": 76
-        }
-      ],
-      "labels": [
-        "Bridge winch"
-      ],
-      "open": [
-        {
-          "from": {
-            "x": 94,
-            "y": 15,
-            "z": 86
-          },
-          "to": {
-            "x": 98,
-            "y": 17,
-            "z": 86
-          },
-          "block": "minecraft:air"
-        }
-      ],
-      "outcome": {
-        "speaker": "Oren",
-        "text": "There you go. Follow the path to the castle. The archers are inside the gate, so cross the yard from cover to cover.",
-        "voice": "kingdom2_open_the_bridge_gate_outcome",
-        "ticks": 157
-      }
-    },
-    {
-      "id": "clear_the_castle_courtyard",
-      "title": "Clear the castle courtyard",
-      "kind": "combat",
-      "target": {
-        "x": 84,
-        "y": 21,
-        "z": 119
-      },
-      "checkpoint": {
-        "x": 84,
-        "y": 21,
-        "z": 112
-      },
-      "hint": "Defeat the archers in the courtyard. Use the stone screens for cover, and take the wooden steps to their platform.",
-      "enemies": [
-        {
-          "type": "skeleton",
-          "at": {
-            "x": 81,
-            "y": 21,
-            "z": 118
-          },
-          "health": 17,
-          "name": "Cursed archer"
-        },
-        {
-          "type": "skeleton",
-          "at": {
-            "x": 88,
-            "y": 21,
-            "z": 122
-          },
-          "health": 17,
-          "name": "Cursed archer"
-        },
-        {
-          "type": "skeleton",
-          "at": {
-            "x": 96,
-            "y": 23,
-            "z": 123
-          },
-          "health": 18,
-          "name": "Cursed archer"
-        }
-      ],
-      "open": [
-        {
-          "from": {
-            "x": 82,
-            "y": 21,
-            "z": 124
-          },
-          "to": {
-            "x": 86,
-            "y": 23,
-            "z": 124
-          },
-          "block": "minecraft:air"
-        }
-      ],
-      "outcome": {
-        "speaker": "Sir Aldren",
-        "text": "The hall is open. Edrin is still in there. Break the crown’s hold on him, and we can bring him home.",
-        "voice": "kingdom2_clear_the_castle_courtyard_outcome",
-        "ticks": 143
-      }
-    },
-    {
-      "id": "enter_the_throne_hall",
-      "title": "Enter the throne hall",
+      "id": "reach_the_mill_courtyard",
+      "title": "Reach the mill courtyard",
       "kind": "reach",
       "target": {
-        "x": 84,
-        "y": 21,
-        "z": 130
+        "x": 339,
+        "y": 14,
+        "z": 347
       },
       "checkpoint": {
-        "x": 84,
-        "y": 21,
-        "z": 127
+        "x": 348,
+        "y": 16,
+        "z": 359
       },
-      "hint": "Walk under the carved arch and into the hall. Watch for orange attack outlines on the floor.",
+      "hint": "Walk downhill to the white sails. Stop by the orange lights at the edge of the market."
+    },
+    {
+      "id": "clear_a_way_for_the_mill_families",
+      "title": "Clear a way for the mill families",
+      "kind": "combat",
+      "target": {
+        "x": 328,
+        "y": 14,
+        "z": 347
+      },
+      "checkpoint": {
+        "x": 335,
+        "y": 14,
+        "z": 349
+      },
+      "hint": "Fight in the open market. Use the awnings to block the archers' shots.",
+      "enemies": [
+        {
+          "type": "guard",
+          "at": {
+            "x": 332,
+            "y": 14,
+            "z": 344
+          },
+          "name": "Mill gate guard",
+          "health": 21,
+          "combat": {
+            "area": {
+              "from": {
+                "x": 296,
+                "y": 12,
+                "z": 335
+              },
+              "to": {
+                "x": 344,
+                "y": 25,
+                "z": 359
+              }
+            },
+            "gear": {
+              "weapon": "minecraft:iron_sword",
+              "chest": "minecraft:chainmail_chestplate",
+              "offhand": "minecraft:shield"
+            }
+          },
+          "look": "bellward_guard"
+        },
+        {
+          "type": "archer",
+          "at": {
+            "x": 320,
+            "y": 14,
+            "z": 341
+          },
+          "name": "Rooftop marksman",
+          "health": 18,
+          "combat": {
+            "area": {
+              "from": {
+                "x": 296,
+                "y": 12,
+                "z": 335
+              },
+              "to": {
+                "x": 344,
+                "y": 25,
+                "z": 359
+              }
+            },
+            "gear": {
+              "weapon": "minecraft:bow",
+              "chest": "minecraft:leather_chestplate"
+            }
+          },
+          "look": "bellward_archer"
+        },
+        {
+          "type": "guard",
+          "at": {
+            "x": 310,
+            "y": 14,
+            "z": 350
+          },
+          "name": "Oathbound infantry",
+          "health": 20,
+          "combat": {
+            "area": {
+              "from": {
+                "x": 296,
+                "y": 12,
+                "z": 335
+              },
+              "to": {
+                "x": 344,
+                "y": 25,
+                "z": 359
+              }
+            },
+            "gear": {
+              "weapon": "minecraft:iron_sword",
+              "chest": "minecraft:chainmail_chestplate",
+              "offhand": "minecraft:shield"
+            }
+          },
+          "look": "bellward_guard"
+        },
+        {
+          "type": "heavy",
+          "at": {
+            "x": 314,
+            "y": 14,
+            "z": 344
+          },
+          "name": "Iron mill guard",
+          "health": 26,
+          "combat": {
+            "area": {
+              "from": {
+                "x": 296,
+                "y": 12,
+                "z": 335
+              },
+              "to": {
+                "x": 344,
+                "y": 25,
+                "z": 359
+              }
+            },
+            "gear": {
+              "weapon": "minecraft:iron_axe",
+              "chest": "minecraft:iron_chestplate"
+            }
+          },
+          "look": "bellward_heavy"
+        }
+      ],
       "outcome": {
-        "speaker": "King Edrin",
-        "text": "Please, stay back. When the crown flares, it can make me strike. Watch the floor. Move as soon as you see the warning.",
-        "voice": "kingdom2_enter_the_throne_hall_outcome",
-        "ticks": 157
+        "speaker": "Sir Aldren",
+        "text": "The yard is clear. Turn both copper wheels next to the mill. That will light the road to the inn.",
+        "voice": "bellward_clear_a_way_for_the_mill_families_outcome",
+        "ticks": 131
       }
     },
     {
-      "id": "break_the_crown_s_hold",
-      "title": "Break the crown’s hold",
-      "kind": "boss",
+      "id": "light_the_inn_road",
+      "title": "Light the inn road",
+      "kind": "attune",
       "target": {
-        "x": 84,
-        "y": 21,
-        "z": 139
+        "x": 332,
+        "y": 14,
+        "z": 340
       },
       "checkpoint": {
-        "x": 84,
-        "y": 21,
-        "z": 130
+        "x": 338,
+        "y": 14,
+        "z": 348
       },
-      "hint": "Fight Edrin. Move out of the marked areas, then attack. The boss bar shows how close you are.",
+      "hint": "Right-click both copper wheels near the sails. Each wheel lights one of the stone posts.",
+      "switches": [
+        {
+          "x": 332,
+          "y": 14,
+          "z": 340
+        },
+        {
+          "x": 334,
+          "y": 14,
+          "z": 354
+        }
+      ],
+      "labels": [
+        "Market wheel",
+        "South wheel"
+      ],
+      "controls": [
+        {
+          "sound": "minecraft:block.copper.hit",
+          "particle": "minecraft:wax_on",
+          "cooldown": 10
+        },
+        {
+          "sound": "minecraft:block.copper.hit",
+          "particle": "minecraft:wax_on",
+          "cooldown": 10
+        }
+      ],
+      "decorate": [
+        {
+          "at": {
+            "x": 337,
+            "y": 17,
+            "z": 342
+          },
+          "block": "ochre_froglight"
+        },
+        {
+          "at": {
+            "x": 338,
+            "y": 17,
+            "z": 353
+          },
+          "block": "ochre_froglight"
+        }
+      ],
+      "outcome": {
+        "speaker": "Tessa",
+        "text": "The road is lit. Come inside the red-roofed inn and I'll show you where to go.",
+        "voice": "bellward_light_the_inn_road_outcome",
+        "ticks": 89
+      }
+    },
+    {
+      "id": "find_tessa_in_the_red_roofed_inn",
+      "title": "Find Tessa in the red-roofed inn",
+      "kind": "talk",
+      "target": {
+        "x": 309,
+        "y": 14,
+        "z": 330
+      },
+      "checkpoint": {
+        "x": 309,
+        "y": 14,
+        "z": 338
+      },
+      "hint": "Find the long red roof on the north side of the market. Enter from the market and approach Tessa.",
+      "actor": "tessa",
+      "proximity": 4,
+      "outcome": {
+        "speaker": "Tessa",
+        "text": "The miners dug a safe route for us. The king's guard sealed it. Follow the road west around the reservoir. Look for the stone shelves.",
+        "voice": "bellward_find_tessa_in_the_red_roofed_inn_outcome",
+        "ticks": 163
+      }
+    },
+    {
+      "id": "follow_the_reservoir_road_to_the_quarry",
+      "title": "Follow the reservoir road to the quarry",
+      "kind": "reach",
+      "target": {
+        "x": 111,
+        "y": 19,
+        "z": 305
+      },
+      "checkpoint": {
+        "x": 309,
+        "y": 14,
+        "z": 340
+      },
+      "hint": "Keep the water on your right. Follow the road west to the stepped stone quarry and timber cranes.",
+      "cutscene": {
+        "audienceRadius": 22,
+        "letterbox": 10,
+        "fade": 7,
+        "frames": [
+          {
+            "tick": 0,
+            "x": 158,
+            "y": 31,
+            "z": 324,
+            "yaw": 113.84,
+            "pitch": 12.01,
+            "fov": 64,
+            "easing": "smooth"
+          },
+          {
+            "tick": 49,
+            "x": 146,
+            "y": 35,
+            "z": 318,
+            "yaw": 111.8,
+            "pitch": 20.37,
+            "fov": 58,
+            "easing": "ease_out"
+          },
+          {
+            "tick": 94,
+            "x": 132,
+            "y": 28,
+            "z": 318,
+            "yaw": 143.75,
+            "pitch": 20.62,
+            "fov": 64,
+            "easing": "smooth"
+          }
+        ],
+        "cues": []
+      }
+    },
+    {
+      "id": "disarm_the_quarry_escort",
+      "title": "Disarm the quarry escort",
+      "kind": "combat",
+      "target": {
+        "x": 110,
+        "y": 19,
+        "z": 305
+      },
+      "checkpoint": {
+        "x": 117,
+        "y": 19,
+        "z": 319
+      },
+      "hint": "Stay on the lower quarry floor. The pillars break sightlines. Watch for a runner coming around your side.",
+      "enemies": [
+        {
+          "type": "assassin",
+          "at": {
+            "x": 102,
+            "y": 19,
+            "z": 306
+          },
+          "name": "Quarry runner",
+          "health": 17,
+          "combat": {
+            "area": {
+              "from": {
+                "x": 88,
+                "y": 16,
+                "z": 292
+              },
+              "to": {
+                "x": 123,
+                "y": 28,
+                "z": 323
+              }
+            },
+            "gear": {
+              "weapon": "minecraft:iron_sword",
+              "chest": "minecraft:leather_chestplate"
+            }
+          },
+          "look": "bellward_assassin"
+        },
+        {
+          "type": "guard",
+          "at": {
+            "x": 117,
+            "y": 19,
+            "z": 302
+          },
+          "name": "Quarry guard",
+          "health": 20,
+          "combat": {
+            "area": {
+              "from": {
+                "x": 88,
+                "y": 16,
+                "z": 292
+              },
+              "to": {
+                "x": 123,
+                "y": 28,
+                "z": 323
+              }
+            },
+            "gear": {
+              "weapon": "minecraft:iron_sword",
+              "chest": "minecraft:chainmail_chestplate",
+              "offhand": "minecraft:shield"
+            }
+          },
+          "look": "bellward_guard"
+        },
+        {
+          "type": "mage",
+          "at": {
+            "x": 119,
+            "y": 19,
+            "z": 315
+          },
+          "name": "Stone caster",
+          "health": 21,
+          "combat": {
+            "area": {
+              "from": {
+                "x": 88,
+                "y": 16,
+                "z": 292
+              },
+              "to": {
+                "x": 123,
+                "y": 28,
+                "z": 323
+              }
+            },
+            "gear": {
+              "weapon": "minecraft:blaze_rod",
+              "chest": "minecraft:leather_chestplate"
+            }
+          },
+          "look": "bellward_mage"
+        },
+        {
+          "type": "archer",
+          "at": {
+            "x": 106,
+            "y": 19,
+            "z": 300
+          },
+          "name": "Hoist bowman",
+          "health": 17,
+          "combat": {
+            "area": {
+              "from": {
+                "x": 88,
+                "y": 16,
+                "z": 292
+              },
+              "to": {
+                "x": 123,
+                "y": 28,
+                "z": 323
+              }
+            },
+            "gear": {
+              "weapon": "minecraft:bow",
+              "chest": "minecraft:leather_chestplate"
+            }
+          },
+          "look": "bellward_archer"
+        }
+      ],
+      "outcome": {
+        "speaker": "Sir Aldren",
+        "text": "The crews marked three release levers. Slate first, then copper, then white. Use the color of the block beneath each lever.",
+        "voice": "bellward_disarm_the_quarry_escort_outcome",
+        "ticks": 173
+      }
+    },
+    {
+      "id": "release_the_quarry_grate",
+      "title": "Release the quarry grate",
+      "kind": "sequence",
+      "target": {
+        "x": 111,
+        "y": 19,
+        "z": 305
+      },
+      "checkpoint": {
+        "x": 110,
+        "y": 19,
+        "z": 305
+      },
+      "hint": "Right-click the levers on dark slate, then orange copper, then white chalk. They are all on the quarry floor.",
+      "switches": [
+        {
+          "x": 105,
+          "y": 19,
+          "z": 305
+        },
+        {
+          "x": 115,
+          "y": 19,
+          "z": 298
+        },
+        {
+          "x": 119,
+          "y": 19,
+          "z": 308
+        }
+      ],
+      "open": [
+        {
+          "from": {
+            "x": 124,
+            "y": 19,
+            "z": 298
+          },
+          "to": {
+            "x": 124,
+            "y": 22,
+            "z": 302
+          },
+          "block": "minecraft:air"
+        }
+      ],
+      "motion": {
+        "ticks": 64
+      },
+      "cutscene": {
+        "audienceRadius": 22,
+        "letterbox": 10,
+        "fade": 7,
+        "frames": [
+          {
+            "tick": 0,
+            "x": 121,
+            "y": 23,
+            "z": 307,
+            "yaw": -156.8,
+            "pitch": 21.5,
+            "fov": 66,
+            "easing": "smooth"
+          },
+          {
+            "tick": 45,
+            "x": 120,
+            "y": 23,
+            "z": 301,
+            "yaw": -101.31,
+            "pitch": 21.42,
+            "fov": 57,
+            "easing": "ease_out"
+          },
+          {
+            "tick": 92,
+            "x": 121,
+            "y": 22,
+            "z": 297,
+            "yaw": -53.13,
+            "pitch": 11.31,
+            "fov": 68,
+            "easing": "smooth"
+          }
+        ],
+        "cues": [
+          {
+            "tick": 30,
+            "kind": "particle",
+            "asset": "minecraft:wax_on",
+            "at": {
+              "x": 124,
+              "y": 22,
+              "z": 300
+            },
+            "count": 24
+          }
+        ]
+      },
+      "outcome": {
+        "speaker": "Rook",
+        "text": "I'm through here, behind the grate. I heard the bell keeper asking for help.",
+        "voice": "bellward_release_the_quarry_grate_outcome",
+        "ticks": 103
+      }
+    },
+    {
+      "id": "hear_rook_s_warning",
+      "title": "Hear Rook's warning",
+      "kind": "talk",
+      "target": {
+        "x": 133,
+        "y": 19,
+        "z": 301
+      },
+      "checkpoint": {
+        "x": 119,
+        "y": 19,
+        "z": 300
+      },
+      "hint": "Go through the opened quarry grate. Approach Rook inside the record room.",
+      "actor": "rook",
+      "proximity": 4,
+      "outcome": {
+        "speaker": "Rook",
+        "text": "The king swore to protect this valley. His oath started treating anyone who left as an enemy. The abbey bell can remind him why he swore it. Ask Nella at the crofts.",
+        "voice": "bellward_hear_rook_s_warning_outcome",
+        "ticks": 241
+      }
+    },
+    {
+      "id": "drive_the_hunters_off_nella_s_land",
+      "title": "Drive the hunters off Nella's land",
+      "kind": "combat",
+      "target": {
+        "x": 92,
+        "y": 21,
+        "z": 256
+      },
+      "checkpoint": {
+        "x": 92,
+        "y": 21,
+        "z": 267
+      },
+      "hint": "Take the north road to the crofts. Fight along the tracks between the fields. The sheep need no escort.",
+      "enemies": [
+        {
+          "type": "assassin",
+          "at": {
+            "x": 94,
+            "y": 21,
+            "z": 250
+          },
+          "name": "Field runner",
+          "health": 17,
+          "combat": {
+            "area": {
+              "from": {
+                "x": 85,
+                "y": 19,
+                "z": 239
+              },
+              "to": {
+                "x": 112,
+                "y": 29,
+                "z": 274
+              }
+            },
+            "gear": {
+              "weapon": "minecraft:iron_sword",
+              "chest": "minecraft:leather_chestplate"
+            }
+          },
+          "look": "bellward_assassin"
+        },
+        {
+          "type": "guard",
+          "at": {
+            "x": 91,
+            "y": 21,
+            "z": 263
+          },
+          "name": "Oathbound hunter",
+          "health": 20,
+          "combat": {
+            "area": {
+              "from": {
+                "x": 85,
+                "y": 19,
+                "z": 239
+              },
+              "to": {
+                "x": 112,
+                "y": 29,
+                "z": 274
+              }
+            },
+            "gear": {
+              "weapon": "minecraft:iron_sword",
+              "chest": "minecraft:chainmail_chestplate",
+              "offhand": "minecraft:shield"
+            }
+          },
+          "look": "bellward_guard"
+        },
+        {
+          "type": "archer",
+          "at": {
+            "x": 100,
+            "y": 21,
+            "z": 256
+          },
+          "name": "Field bowman",
+          "health": 18,
+          "combat": {
+            "area": {
+              "from": {
+                "x": 85,
+                "y": 19,
+                "z": 239
+              },
+              "to": {
+                "x": 112,
+                "y": 29,
+                "z": 274
+              }
+            },
+            "gear": {
+              "weapon": "minecraft:bow",
+              "chest": "minecraft:leather_chestplate"
+            }
+          },
+          "look": "bellward_archer"
+        }
+      ],
+      "outcome": {
+        "speaker": "Nella",
+        "text": "I'm safe on the west track, near the fenced sheep. Come here.",
+        "voice": "bellward_drive_the_hunters_off_nella_s_land_outcome",
+        "ticks": 71
+      }
+    },
+    {
+      "id": "ask_nella_about_the_bell",
+      "title": "Ask Nella about the bell",
+      "kind": "talk",
+      "target": {
+        "x": 76,
+        "y": 21,
+        "z": 245
+      },
+      "checkpoint": {
+        "x": 81,
+        "y": 21,
+        "z": 245
+      },
+      "hint": "Approach Nella outside the west croft, north of the sheep pen.",
+      "actor": "nella",
+      "proximity": 5,
+      "outcome": {
+        "speaker": "Nella",
+        "text": "The abbey is uphill. Find the big bell under the copper roof. Set its three stones together. You can split up, or do all three yourself.",
+        "voice": "bellward_ask_nella_about_the_bell_outcome",
+        "ticks": 151
+      }
+    },
+    {
+      "id": "tune_the_abbey_bell",
+      "title": "Tune the abbey bell",
+      "kind": "relay",
+      "target": {
+        "x": 148,
+        "y": 23,
+        "z": 201
+      },
+      "checkpoint": {
+        "x": 148,
+        "y": 23,
+        "z": 211
+      },
+      "hint": "Find the three purple bell stones around the open cloister. Right-click them all before the first goes dark.",
+      "switches": [
+        {
+          "x": 138,
+          "y": 23,
+          "z": 196
+        },
+        {
+          "x": 156,
+          "y": 23,
+          "z": 199
+        },
+        {
+          "x": 147,
+          "y": 23,
+          "z": 214
+        }
+      ],
+      "labels": [
+        "West bell stone",
+        "East bell stone",
+        "South bell stone"
+      ],
+      "controls": [
+        {
+          "sound": "minecraft:block.amethyst_block.chime",
+          "particle": "minecraft:end_rod",
+          "cooldown": 10
+        },
+        {
+          "sound": "minecraft:block.amethyst_block.chime",
+          "particle": "minecraft:end_rod",
+          "cooldown": 10
+        },
+        {
+          "sound": "minecraft:block.amethyst_block.chime",
+          "particle": "minecraft:end_rod",
+          "cooldown": 10
+        }
+      ],
+      "seconds": 47,
+      "cooperativeSeconds": 39,
+      "decorate": [
+        {
+          "at": {
+            "x": 145,
+            "y": 28,
+            "z": 198
+          },
+          "block": "sea_lantern"
+        },
+        {
+          "at": {
+            "x": 150,
+            "y": 28,
+            "z": 198
+          },
+          "block": "sea_lantern"
+        },
+        {
+          "at": {
+            "x": 145,
+            "y": 28,
+            "z": 206
+          },
+          "block": "sea_lantern"
+        },
+        {
+          "at": {
+            "x": 150,
+            "y": 28,
+            "z": 206
+          },
+          "block": "sea_lantern"
+        }
+      ],
+      "outcome": {
+        "speaker": "Nella",
+        "text": "The stones are lit. Gather under the bell and stand there while its last note rings.",
+        "voice": "bellward_tune_the_abbey_bell_outcome",
+        "ticks": 95
+      }
+    },
+    {
+      "id": "ring_the_bell_for_the_valley",
+      "title": "Ring the bell for the valley",
+      "kind": "sustain",
+      "target": {
+        "x": 148,
+        "y": 23,
+        "z": 201
+      },
+      "checkpoint": {
+        "x": 148,
+        "y": 23,
+        "z": 211
+      },
+      "hint": "Stand on the pale floor beneath the bell. One party member must stay there for eight seconds.",
+      "seconds": 8,
+      "cutscene": {
+        "audienceRadius": 22,
+        "letterbox": 10,
+        "fade": 7,
+        "frames": [
+          {
+            "tick": 0,
+            "x": 149,
+            "y": 31,
+            "z": 208,
+            "yaw": 164.05,
+            "pitch": -15.36,
+            "fov": 62,
+            "easing": "smooth"
+          },
+          {
+            "tick": 39,
+            "x": 150,
+            "y": 32,
+            "z": 196,
+            "yaw": 36.87,
+            "pitch": -11.31,
+            "fov": 55,
+            "easing": "cut"
+          },
+          {
+            "tick": 98,
+            "x": 144,
+            "y": 39,
+            "z": 199,
+            "yaw": -56.31,
+            "pitch": 62.75,
+            "fov": 67,
+            "easing": "cut"
+          }
+        ],
+        "cues": [
+          {
+            "tick": 13,
+            "kind": "sound",
+            "asset": "minecraft:block.bell.use",
+            "at": {
+              "x": 147,
+              "y": 34,
+              "z": 201
+            }
+          },
+          {
+            "tick": 45,
+            "kind": "particle",
+            "asset": "minecraft:end_rod",
+            "at": {
+              "x": 147,
+              "y": 35,
+              "z": 201
+            },
+            "count": 36
+          }
+        ]
+      },
+      "outcome": {
+        "speaker": "Nella",
+        "text": "That should reach the king. Take the north road past the orchard to the gate with two square arms.",
+        "voice": "bellward_ring_the_bell_for_the_valley_outcome",
+        "ticks": 105
+      }
+    },
+    {
+      "id": "clear_the_orchard_road",
+      "title": "Clear the orchard road",
+      "kind": "combat",
+      "target": {
+        "x": 146,
+        "y": 27,
+        "z": 124
+      },
+      "checkpoint": {
+        "x": 133,
+        "y": 27,
+        "z": 123
+      },
+      "hint": "Clear the orchard road before the castle. Use the low trees to close on the caster.",
+      "enemies": [
+        {
+          "type": "mage",
+          "at": {
+            "x": 147,
+            "y": 27,
+            "z": 122
+          },
+          "name": "Oath caster",
+          "health": 22,
+          "combat": {
+            "area": {
+              "from": {
+                "x": 126,
+                "y": 24,
+                "z": 116
+              },
+              "to": {
+                "x": 166,
+                "y": 33,
+                "z": 149
+              }
+            },
+            "gear": {
+              "weapon": "minecraft:blaze_rod",
+              "chest": "minecraft:leather_chestplate"
+            }
+          },
+          "look": "bellward_mage"
+        },
+        {
+          "type": "guard",
+          "at": {
+            "x": 148,
+            "y": 27,
+            "z": 137
+          },
+          "name": "Orchard guard",
+          "health": 21,
+          "combat": {
+            "area": {
+              "from": {
+                "x": 126,
+                "y": 24,
+                "z": 116
+              },
+              "to": {
+                "x": 166,
+                "y": 33,
+                "z": 149
+              }
+            },
+            "gear": {
+              "weapon": "minecraft:iron_sword",
+              "chest": "minecraft:chainmail_chestplate",
+              "offhand": "minecraft:shield"
+            }
+          },
+          "look": "bellward_guard"
+        },
+        {
+          "type": "heavy",
+          "at": {
+            "x": 157,
+            "y": 27,
+            "z": 132
+          },
+          "name": "Orchard axeman",
+          "health": 25,
+          "combat": {
+            "area": {
+              "from": {
+                "x": 126,
+                "y": 24,
+                "z": 116
+              },
+              "to": {
+                "x": 166,
+                "y": 33,
+                "z": 149
+              }
+            },
+            "gear": {
+              "weapon": "minecraft:iron_axe",
+              "chest": "minecraft:iron_chestplate"
+            }
+          },
+          "look": "bellward_heavy"
+        }
+      ],
+      "outcome": {
+        "speaker": "Sir Aldren",
+        "text": "The road is open. Look for the copper wheel beside the west gate.",
+        "voice": "bellward_clear_the_orchard_road_outcome",
+        "ticks": 97
+      }
+    },
+    {
+      "id": "raise_the_west_portcullis",
+      "title": "Raise the west portcullis",
+      "kind": "attune",
+      "target": {
+        "x": 175,
+        "y": 30,
+        "z": 103
+      },
+      "checkpoint": {
+        "x": 172,
+        "y": 30,
+        "z": 105
+      },
+      "hint": "Right-click the copper wheel to the right of the west gate, then wait for the connected bars to lift.",
+      "switches": [
+        {
+          "x": 175,
+          "y": 30,
+          "z": 108
+        }
+      ],
+      "labels": [
+        "West gate wheel"
+      ],
+      "controls": [
+        {
+          "sound": "minecraft:block.copper.hit",
+          "particle": "minecraft:wax_on",
+          "cooldown": 10
+        }
+      ],
+      "open": [
+        {
+          "from": {
+            "x": 181,
+            "y": 30,
+            "z": 99
+          },
+          "to": {
+            "x": 181,
+            "y": 34,
+            "z": 107
+          },
+          "block": "minecraft:air"
+        }
+      ],
+      "motion": {
+        "ticks": 80
+      },
+      "cutscene": {
+        "audienceRadius": 22,
+        "letterbox": 10,
+        "fade": 7,
+        "frames": [
+          {
+            "tick": 0,
+            "x": 174,
+            "y": 35,
+            "z": 104,
+            "yaw": -98.13,
+            "pitch": 15.79,
+            "fov": 68,
+            "easing": "smooth"
+          },
+          {
+            "tick": 40,
+            "x": 175,
+            "y": 35,
+            "z": 102,
+            "yaw": -80.54,
+            "pitch": 9.34,
+            "fov": 54,
+            "easing": "ease_in"
+          },
+          {
+            "tick": 104,
+            "x": 187,
+            "y": 34,
+            "z": 104,
+            "yaw": -92.86,
+            "pitch": 5.7,
+            "fov": 67,
+            "easing": "cut"
+          }
+        ],
+        "cues": [
+          {
+            "tick": 19,
+            "kind": "particle",
+            "asset": "minecraft:wax_on",
+            "at": {
+              "x": 181,
+              "y": 32,
+              "z": 103
+            },
+            "count": 24
+          }
+        ]
+      },
+      "outcome": {
+        "speaker": "Captain Sable",
+        "text": "Over here, behind the guard! Break the captain's formation and the others lose his support.",
+        "voice": "bellward_raise_the_west_portcullis_outcome",
+        "ticks": 119
+      }
+    },
+    {
+      "id": "break_the_marshal_s_formation",
+      "title": "Break the marshal's formation",
+      "kind": "combat",
+      "target": {
+        "x": 207,
+        "y": 30,
+        "z": 103
+      },
+      "checkpoint": {
+        "x": 186,
+        "y": 30,
+        "z": 103
+      },
+      "hint": "Use the low stone shelters for cover. Defeat the marshal in gold armor before the soldiers he rallies.",
+      "enemies": [
+        {
+          "type": "commander",
+          "at": {
+            "x": 212,
+            "y": 30,
+            "z": 103
+          },
+          "name": "The oath marshal",
+          "health": 34,
+          "combat": {
+            "area": {
+              "from": {
+                "x": 190,
+                "y": 28,
+                "z": 88
+              },
+              "to": {
+                "x": 226,
+                "y": 44,
+                "z": 119
+              }
+            },
+            "gear": {
+              "weapon": "minecraft:golden_sword",
+              "chest": "minecraft:golden_chestplate",
+              "offhand": "minecraft:shield"
+            },
+            "squad": {
+              "id": "marshal",
+              "range": 12,
+              "haste": 0.23
+            }
+          },
+          "look": "bellward_commander"
+        },
+        {
+          "type": "guard",
+          "at": {
+            "x": 198,
+            "y": 30,
+            "z": 98
+          },
+          "name": "West banner guard",
+          "health": 22,
+          "combat": {
+            "area": {
+              "from": {
+                "x": 190,
+                "y": 28,
+                "z": 88
+              },
+              "to": {
+                "x": 226,
+                "y": 44,
+                "z": 119
+              }
+            },
+            "gear": {
+              "weapon": "minecraft:iron_sword",
+              "chest": "minecraft:chainmail_chestplate",
+              "offhand": "minecraft:shield"
+            },
+            "squad": {
+              "id": "marshal",
+              "range": 12,
+              "haste": 0.23
+            }
+          },
+          "look": "bellward_guard"
+        },
+        {
+          "type": "heavy",
+          "at": {
+            "x": 219,
+            "y": 30,
+            "z": 109
+          },
+          "name": "Heavy banner guard",
+          "health": 26,
+          "combat": {
+            "area": {
+              "from": {
+                "x": 190,
+                "y": 28,
+                "z": 88
+              },
+              "to": {
+                "x": 226,
+                "y": 44,
+                "z": 119
+              }
+            },
+            "gear": {
+              "weapon": "minecraft:iron_axe",
+              "chest": "minecraft:iron_chestplate"
+            },
+            "squad": {
+              "id": "marshal",
+              "range": 12,
+              "haste": 0.23
+            }
+          },
+          "look": "bellward_heavy"
+        },
+        {
+          "type": "archer",
+          "at": {
+            "x": 201,
+            "y": 30,
+            "z": 91
+          },
+          "name": "North gallery bowman",
+          "health": 18,
+          "combat": {
+            "area": {
+              "from": {
+                "x": 190,
+                "y": 28,
+                "z": 88
+              },
+              "to": {
+                "x": 226,
+                "y": 44,
+                "z": 119
+              }
+            },
+            "gear": {
+              "weapon": "minecraft:bow",
+              "chest": "minecraft:leather_chestplate"
+            }
+          },
+          "look": "bellward_archer"
+        },
+        {
+          "type": "archer",
+          "at": {
+            "x": 214,
+            "y": 30,
+            "z": 117
+          },
+          "name": "South gallery bowman",
+          "health": 18,
+          "combat": {
+            "area": {
+              "from": {
+                "x": 190,
+                "y": 28,
+                "z": 88
+              },
+              "to": {
+                "x": 226,
+                "y": 44,
+                "z": 119
+              }
+            },
+            "gear": {
+              "weapon": "minecraft:bow",
+              "chest": "minecraft:leather_chestplate"
+            }
+          },
+          "look": "bellward_archer"
+        }
+      ],
+      "outcome": {
+        "speaker": "Captain Sable",
+        "text": "I'm in the small guardhouse south of the yard. Follow the covered walk.",
+        "voice": "bellward_break_the_marshal_s_formation_outcome",
+        "ticks": 87
+      }
+    },
+    {
+      "id": "meet_sable_in_the_guardhouse",
+      "title": "Meet Sable in the guardhouse",
+      "kind": "talk",
+      "target": {
+        "x": 202,
+        "y": 30,
+        "z": 131
+      },
+      "checkpoint": {
+        "x": 198,
+        "y": 30,
+        "z": 138
+      },
+      "hint": "Approach Sable at the south guardhouse. The roof is pale green copper.",
+      "actor": "sable",
+      "proximity": 4,
+      "outcome": {
+        "speaker": "Captain Sable",
+        "text": "He asked us to ring the bell if he forgot himself. It worked, for a moment. Light both purple seals and face him together.",
+        "voice": "bellward_meet_sable_in_the_guardhouse_outcome",
+        "ticks": 163
+      }
+    },
+    {
+      "id": "unseal_the_lantern_tower",
+      "title": "Unseal the lantern tower",
+      "kind": "attune",
+      "target": {
+        "x": 207,
+        "y": 30,
+        "z": 103
+      },
+      "checkpoint": {
+        "x": 207,
+        "y": 30,
+        "z": 103
+      },
+      "hint": "Right-click the purple seal on each side of the yard. The lantern tower grille will lift.",
+      "switches": [
+        {
+          "x": 209,
+          "y": 30,
+          "z": 91
+        },
+        {
+          "x": 214,
+          "y": 30,
+          "z": 112
+        }
+      ],
+      "labels": [
+        "North tower seal",
+        "South tower seal"
+      ],
+      "controls": [
+        {
+          "sound": "minecraft:block.amethyst_block.chime",
+          "particle": "minecraft:end_rod",
+          "cooldown": 10
+        },
+        {
+          "sound": "minecraft:block.amethyst_block.chime",
+          "particle": "minecraft:end_rod",
+          "cooldown": 10
+        }
+      ],
+      "open": [
+        {
+          "from": {
+            "x": 229,
+            "y": 30,
+            "z": 99
+          },
+          "to": {
+            "x": 229,
+            "y": 34,
+            "z": 107
+          },
+          "block": "minecraft:air"
+        }
+      ],
+      "motion": {
+        "ticks": 74
+      },
+      "cutscene": {
+        "audienceRadius": 22,
+        "letterbox": 10,
+        "fade": 7,
+        "frames": [
+          {
+            "tick": 0,
+            "x": 222,
+            "y": 34,
+            "z": 106,
+            "yaw": -113.2,
+            "pitch": 7.48,
+            "fov": 59,
+            "easing": "smooth"
+          },
+          {
+            "tick": 48,
+            "x": 224,
+            "y": 35,
+            "z": 100,
+            "yaw": -63.43,
+            "pitch": 8.48,
+            "fov": 65,
+            "easing": "ease_out"
+          },
+          {
+            "tick": 96,
+            "x": 235,
+            "y": 34,
+            "z": 103,
+            "yaw": -90.0,
+            "pitch": -6.34,
+            "fov": 67,
+            "easing": "cut"
+          }
+        ],
+        "cues": []
+      },
+      "outcome": {
+        "speaker": "Captain Sable",
+        "text": "Watch the lit floor. Get behind a pillar when he shoots, and move in when he drops his sword.",
+        "voice": "bellward_unseal_the_lantern_tower_outcome",
+        "ticks": 115
+      }
+    },
+    {
+      "id": "break_the_iron_vow",
+      "title": "Break the Iron Vow",
+      "kind": "boss",
+      "target": {
+        "x": 253,
+        "y": 30,
+        "z": 103
+      },
+      "checkpoint": {
+        "x": 234,
+        "y": 30,
+        "z": 103
+      },
+      "hint": "Enter the lantern tower. Move out of the bright attack shapes and strike during the pauses. Pillars can shield you from arrows.",
       "enemies": [
         {
           "type": "duelist",
           "at": {
-            "x": 84,
-            "y": 21,
-            "z": 142
+            "x": 253,
+            "y": 30,
+            "z": 103
           },
-          "health": 70,
-          "name": "King Edrin · Cursed Crown",
-          "look": "kingdom_cursed"
+          "health": 144,
+          "name": "King Edrin · The Iron Vow",
+          "look": "bellward_vow"
         }
       ],
       "boss": {
+        "managed": true,
+        "precision": true,
+        "leash": 23,
+        "recovery": 42,
+        "intro": {
+          "ticks": 144,
+          "pose": "seated",
+          "scale": 1.2,
+          "lift": 4.1,
+          "animation": "unbinding",
+          "camera": {
+            "audienceRadius": 24,
+            "letterbox": 10,
+            "fade": 7,
+            "frames": [
+              {
+                "tick": 0,
+                "x": 235,
+                "y": 34,
+                "z": 104,
+                "yaw": -93.18,
+                "pitch": 3.17,
+                "fov": 71,
+                "easing": "smooth",
+                "track": "boss"
+              },
+              {
+                "tick": 44,
+                "x": 241,
+                "y": 40,
+                "z": 95,
+                "yaw": -56.31,
+                "pitch": 25.89,
+                "fov": 63,
+                "easing": "ease_out",
+                "track": "boss"
+              },
+              {
+                "tick": 84,
+                "x": 257,
+                "y": 38,
+                "z": 97,
+                "yaw": 33.69,
+                "pitch": 34.74,
+                "fov": 49,
+                "easing": "cut",
+                "track": "boss"
+              },
+              {
+                "tick": 144,
+                "x": 246,
+                "y": 34,
+                "z": 110,
+                "yaw": -135.0,
+                "pitch": 5.77,
+                "fov": 68,
+                "easing": "ease_in",
+                "track": "boss"
+              }
+            ],
+            "cues": [
+              {
+                "tick": 18,
+                "kind": "sound",
+                "asset": "minecraft:block.bell.resonate",
+                "at": {
+                  "x": 253,
+                  "y": 34,
+                  "z": 103
+                }
+              },
+              {
+                "tick": 36,
+                "kind": "particle",
+                "asset": "minecraft:soul_fire_flame",
+                "at": {
+                  "x": 253,
+                  "y": 32,
+                  "z": 103
+                },
+                "count": 46
+              },
+              {
+                "tick": 98,
+                "kind": "particle",
+                "asset": "minecraft:dragon_breath",
+                "at": {
+                  "x": 253,
+                  "y": 34,
+                  "z": 103
+                },
+                "count": 48
+              }
+            ]
+          },
+          "dialogue": {
+            "speaker": "The Iron Vow",
+            "text": "They rang a bell. I hear a challenge.",
+            "voice": "bellward_vow_rises",
+            "ticks": 47
+          },
+          "transform": [
+            {
+              "at": {
+                "x": 267,
+                "y": 31,
+                "z": 103
+              },
+              "block": "dark_prismarine"
+            },
+            {
+              "at": {
+                "x": 267,
+                "y": 35,
+                "z": 103
+              },
+              "block": "dark_prismarine"
+            },
+            {
+              "at": {
+                "x": 267,
+                "y": 40,
+                "z": 103
+              },
+              "block": "dark_prismarine"
+            },
+            {
+              "at": {
+                "x": 239,
+                "y": 31,
+                "z": 103
+              },
+              "block": "dark_prismarine"
+            },
+            {
+              "at": {
+                "x": 239,
+                "y": 35,
+                "z": 103
+              },
+              "block": "dark_prismarine"
+            },
+            {
+              "at": {
+                "x": 239,
+                "y": 40,
+                "z": 103
+              },
+              "block": "dark_prismarine"
+            },
+            {
+              "at": {
+                "x": 253,
+                "y": 31,
+                "z": 117
+              },
+              "block": "dark_prismarine"
+            },
+            {
+              "at": {
+                "x": 253,
+                "y": 35,
+                "z": 117
+              },
+              "block": "dark_prismarine"
+            },
+            {
+              "at": {
+                "x": 253,
+                "y": 40,
+                "z": 117
+              },
+              "block": "dark_prismarine"
+            },
+            {
+              "at": {
+                "x": 253,
+                "y": 31,
+                "z": 89
+              },
+              "block": "dark_prismarine"
+            },
+            {
+              "at": {
+                "x": 253,
+                "y": 35,
+                "z": 89
+              },
+              "block": "dark_prismarine"
+            },
+            {
+              "at": {
+                "x": 253,
+                "y": 40,
+                "z": 89
+              },
+              "block": "dark_prismarine"
+            }
+          ]
+        },
         "phases": [
           {
             "healthAtMost": 1,
             "attacks": [
               {
-                "kind": "burst",
-                "cooldown": 140,
+                "kind": "combo",
+                "cooldown": 120,
                 "windup": 40,
-                "range": 4.7,
-                "width": 0,
+                "range": 6,
+                "width": 49,
                 "damage": 4,
-                "warning": "Move outside the marked circle."
+                "warning": "Two wide cuts. Move clear of the lit fan."
               },
               {
-                "kind": "fan",
-                "cooldown": 130,
+                "kind": "leap",
+                "cooldown": 110,
                 "windup": 40,
                 "range": 9,
-                "width": 36,
+                "width": 2.1,
+                "damage": 5,
+                "warning": "The king is leaping. Leave the marked lane."
+              },
+              {
+                "kind": "shockwave",
+                "cooldown": 130,
+                "windup": 40,
+                "range": 10,
+                "width": 0,
                 "damage": 4,
-                "warning": "Move sideways or behind the king."
+                "warning": "Jump as the ring reaches you, or walk away."
               }
             ]
           },
           {
-            "healthAtMost": 0.52,
+            "healthAtMost": 0.66,
+            "entrance": {
+              "ticks": 84,
+              "look": "bellward_vow_glassteel",
+              "scale": 1.45,
+              "pose": "cast",
+              "lift": 2.1,
+              "animation": "unbinding",
+              "camera": {
+                "audienceRadius": 22,
+                "letterbox": 10,
+                "fade": 7,
+                "frames": [
+                  {
+                    "tick": 0,
+                    "x": 259,
+                    "y": 32,
+                    "z": 94,
+                    "yaw": 33.69,
+                    "pitch": -5.28,
+                    "fov": 60,
+                    "easing": "smooth",
+                    "track": "boss"
+                  },
+                  {
+                    "tick": 40,
+                    "x": 257,
+                    "y": 37,
+                    "z": 100,
+                    "yaw": 53.13,
+                    "pitch": 38.66,
+                    "fov": 50,
+                    "easing": "ease_out",
+                    "track": "boss"
+                  },
+                  {
+                    "tick": 84,
+                    "x": 248,
+                    "y": 34,
+                    "z": 96,
+                    "yaw": -35.54,
+                    "pitch": 6.63,
+                    "fov": 68,
+                    "easing": "cut",
+                    "track": "boss"
+                  }
+                ],
+                "cues": [
+                  {
+                    "tick": 24,
+                    "kind": "sound",
+                    "asset": "minecraft:entity.warden.heartbeat",
+                    "at": {
+                      "x": 253,
+                      "y": 30,
+                      "z": 103
+                    }
+                  },
+                  {
+                    "tick": 35,
+                    "kind": "particle",
+                    "asset": "minecraft:electric_spark",
+                    "at": {
+                      "x": 253,
+                      "y": 34,
+                      "z": 103
+                    },
+                    "count": 48
+                  }
+                ]
+              },
+              "dialogue": {
+                "speaker": "King Edrin",
+                "text": "That bell. I remember telling them to run.",
+                "voice": "bellward_vow_reckons",
+                "ticks": 62
+              },
+              "transform": [
+                {
+                  "at": {
+                    "x": 267,
+                    "y": 31,
+                    "z": 103
+                  },
+                  "block": "pearlescent_froglight"
+                },
+                {
+                  "at": {
+                    "x": 267,
+                    "y": 35,
+                    "z": 103
+                  },
+                  "block": "pearlescent_froglight"
+                },
+                {
+                  "at": {
+                    "x": 267,
+                    "y": 40,
+                    "z": 103
+                  },
+                  "block": "pearlescent_froglight"
+                },
+                {
+                  "at": {
+                    "x": 239,
+                    "y": 31,
+                    "z": 103
+                  },
+                  "block": "pearlescent_froglight"
+                },
+                {
+                  "at": {
+                    "x": 239,
+                    "y": 35,
+                    "z": 103
+                  },
+                  "block": "pearlescent_froglight"
+                },
+                {
+                  "at": {
+                    "x": 239,
+                    "y": 40,
+                    "z": 103
+                  },
+                  "block": "pearlescent_froglight"
+                },
+                {
+                  "at": {
+                    "x": 253,
+                    "y": 31,
+                    "z": 117
+                  },
+                  "block": "pearlescent_froglight"
+                },
+                {
+                  "at": {
+                    "x": 253,
+                    "y": 35,
+                    "z": 117
+                  },
+                  "block": "pearlescent_froglight"
+                },
+                {
+                  "at": {
+                    "x": 253,
+                    "y": 40,
+                    "z": 117
+                  },
+                  "block": "pearlescent_froglight"
+                },
+                {
+                  "at": {
+                    "x": 253,
+                    "y": 31,
+                    "z": 89
+                  },
+                  "block": "pearlescent_froglight"
+                },
+                {
+                  "at": {
+                    "x": 253,
+                    "y": 35,
+                    "z": 89
+                  },
+                  "block": "pearlescent_froglight"
+                },
+                {
+                  "at": {
+                    "x": 253,
+                    "y": 40,
+                    "z": 89
+                  },
+                  "block": "pearlescent_froglight"
+                }
+              ]
+            },
             "attacks": [
               {
+                "kind": "beam",
+                "cooldown": 130,
+                "windup": 40,
+                "range": 15,
+                "width": 1.45,
+                "damage": 5,
+                "warning": "Leave the narrow strip of light."
+              },
+              {
+                "kind": "volley",
+                "cooldown": 110,
+                "windup": 40,
+                "range": 15,
+                "width": 0,
+                "damage": 3,
+                "warning": "Get behind a pillar or raise your shield."
+              },
+              {
                 "kind": "mark",
-                "cooldown": 120,
+                "cooldown": 110,
                 "windup": 40,
-                "range": 3.3,
+                "range": 4,
                 "width": 0,
                 "damage": 5,
-                "warning": "Leave the circle at your feet."
-              },
-              {
-                "kind": "lane",
-                "cooldown": 120,
-                "windup": 40,
-                "range": 11,
-                "width": 1.9,
-                "damage": 5,
-                "warning": "Step sideways out of the marked lane."
-              },
-              {
-                "kind": "burst",
-                "cooldown": 120,
-                "windup": 40,
-                "range": 5.3,
-                "width": 0,
-                "damage": 5,
-                "warning": "Move outside the marked circle."
+                "warning": "Leave the marked circle at your feet."
               }
             ]
-          }
-        ]
-      },
-      "outcome": {
-        "speaker": "King Edrin",
-        "text": "It is gone. I can hear my own voice again. Come to the steps. Please tell me the village is safe.",
-        "voice": "kingdom2_break_the_crown_s_hold_outcome",
-        "ticks": 137
-      }
-    },
-    {
-      "id": "speak_to_the_king",
-      "title": "Speak to the king",
-      "kind": "talk",
-      "target": {
-        "x": 84,
-        "y": 22,
-        "z": 150
-      },
-      "checkpoint": {
-        "x": 84,
-        "y": 21,
-        "z": 144
-      },
-      "hint": "Right-click King Edrin on the lower throne steps.",
-      "actor": "king",
-      "cutscene": {
-        "audienceRadius": 16,
-        "frames": [
-          {
-            "tick": 0,
-            "x": 85.5,
-            "y": 24.4,
-            "z": 146.2,
-            "yaw": 10,
-            "pitch": 11
           },
           {
-            "tick": 110,
-            "x": 90.0,
-            "y": 27.5,
-            "z": 145.4,
-            "yaw": 48,
-            "pitch": 15
-          },
-          {
-            "tick": 175,
-            "x": 88.5,
-            "y": 28.7,
-            "z": 146.1,
-            "yaw": 37,
-            "pitch": 5
+            "healthAtMost": 0.29,
+            "entrance": {
+              "ticks": 62,
+              "look": "bellward_vow_broken",
+              "scale": 1.25,
+              "pose": "guard",
+              "animation": "fracture",
+              "camera": {
+                "audienceRadius": 22,
+                "letterbox": 10,
+                "fade": 7,
+                "frames": [
+                  {
+                    "tick": 0,
+                    "x": 247,
+                    "y": 32,
+                    "z": 108,
+                    "yaw": -129.81,
+                    "pitch": -7.3,
+                    "fov": 61,
+                    "easing": "smooth",
+                    "track": "boss"
+                  },
+                  {
+                    "tick": 58,
+                    "x": 248,
+                    "y": 36,
+                    "z": 98,
+                    "yaw": -45.0,
+                    "pitch": 22.99,
+                    "fov": 69,
+                    "easing": "smooth",
+                    "track": "boss"
+                  }
+                ],
+                "cues": [
+                  {
+                    "tick": 14,
+                    "kind": "sound",
+                    "asset": "minecraft:block.amethyst_block.break",
+                    "at": {
+                      "x": 253,
+                      "y": 30,
+                      "z": 103
+                    }
+                  },
+                  {
+                    "tick": 29,
+                    "kind": "particle",
+                    "asset": "minecraft:ash",
+                    "at": {
+                      "x": 253,
+                      "y": 33,
+                      "z": 103
+                    },
+                    "count": 48
+                  }
+                ]
+              },
+              "dialogue": {
+                "speaker": "King Edrin",
+                "text": "I can put it down. Give me one more opening.",
+                "voice": "bellward_vow_cracks",
+                "ticks": 69
+              },
+              "transform": [
+                {
+                  "at": {
+                    "x": 267,
+                    "y": 31,
+                    "z": 103
+                  },
+                  "block": "sea_lantern"
+                },
+                {
+                  "at": {
+                    "x": 267,
+                    "y": 35,
+                    "z": 103
+                  },
+                  "block": "sea_lantern"
+                },
+                {
+                  "at": {
+                    "x": 267,
+                    "y": 40,
+                    "z": 103
+                  },
+                  "block": "sea_lantern"
+                },
+                {
+                  "at": {
+                    "x": 239,
+                    "y": 31,
+                    "z": 103
+                  },
+                  "block": "sea_lantern"
+                },
+                {
+                  "at": {
+                    "x": 239,
+                    "y": 35,
+                    "z": 103
+                  },
+                  "block": "sea_lantern"
+                },
+                {
+                  "at": {
+                    "x": 239,
+                    "y": 40,
+                    "z": 103
+                  },
+                  "block": "sea_lantern"
+                },
+                {
+                  "at": {
+                    "x": 253,
+                    "y": 31,
+                    "z": 117
+                  },
+                  "block": "sea_lantern"
+                },
+                {
+                  "at": {
+                    "x": 253,
+                    "y": 35,
+                    "z": 117
+                  },
+                  "block": "sea_lantern"
+                },
+                {
+                  "at": {
+                    "x": 253,
+                    "y": 40,
+                    "z": 117
+                  },
+                  "block": "sea_lantern"
+                },
+                {
+                  "at": {
+                    "x": 253,
+                    "y": 31,
+                    "z": 89
+                  },
+                  "block": "sea_lantern"
+                },
+                {
+                  "at": {
+                    "x": 253,
+                    "y": 35,
+                    "z": 89
+                  },
+                  "block": "sea_lantern"
+                },
+                {
+                  "at": {
+                    "x": 253,
+                    "y": 40,
+                    "z": 89
+                  },
+                  "block": "sea_lantern"
+                }
+              ]
+            },
+            "attacks": [
+              {
+                "kind": "charge",
+                "cooldown": 110,
+                "windup": 30,
+                "range": 12,
+                "width": 1.7,
+                "damage": 5,
+                "warning": "The king is charging. Step to either side."
+              },
+              {
+                "kind": "slam",
+                "cooldown": 120,
+                "windup": 40,
+                "range": 7,
+                "width": 0,
+                "damage": 5,
+                "warning": "Back away from the king's raised sword."
+              },
+              {
+                "kind": "sweep",
+                "cooldown": 100,
+                "windup": 40,
+                "range": 5,
+                "width": 61,
+                "damage": 4,
+                "warning": "Step behind the king before he swings."
+              }
+            ]
           }
         ]
       },
       "decorate": [
         {
           "at": {
-            "x": 74,
-            "y": 24,
-            "z": 133
+            "x": 267,
+            "y": 31,
+            "z": 103
           },
           "block": "ochre_froglight"
         },
         {
           "at": {
-            "x": 74,
-            "y": 24,
-            "z": 141
+            "x": 267,
+            "y": 35,
+            "z": 103
           },
           "block": "ochre_froglight"
         },
         {
           "at": {
-            "x": 74,
-            "y": 24,
-            "z": 149
+            "x": 267,
+            "y": 40,
+            "z": 103
           },
           "block": "ochre_froglight"
         },
         {
           "at": {
-            "x": 94,
-            "y": 24,
-            "z": 133
+            "x": 239,
+            "y": 31,
+            "z": 103
           },
           "block": "ochre_froglight"
         },
         {
           "at": {
-            "x": 94,
-            "y": 24,
-            "z": 141
+            "x": 239,
+            "y": 35,
+            "z": 103
           },
           "block": "ochre_froglight"
         },
         {
           "at": {
-            "x": 94,
-            "y": 24,
-            "z": 149
+            "x": 239,
+            "y": 40,
+            "z": 103
+          },
+          "block": "ochre_froglight"
+        },
+        {
+          "at": {
+            "x": 253,
+            "y": 31,
+            "z": 117
+          },
+          "block": "ochre_froglight"
+        },
+        {
+          "at": {
+            "x": 253,
+            "y": 35,
+            "z": 117
+          },
+          "block": "ochre_froglight"
+        },
+        {
+          "at": {
+            "x": 253,
+            "y": 40,
+            "z": 117
+          },
+          "block": "ochre_froglight"
+        },
+        {
+          "at": {
+            "x": 253,
+            "y": 31,
+            "z": 89
+          },
+          "block": "ochre_froglight"
+        },
+        {
+          "at": {
+            "x": 253,
+            "y": 35,
+            "z": 89
+          },
+          "block": "ochre_froglight"
+        },
+        {
+          "at": {
+            "x": 253,
+            "y": 40,
+            "z": 89
           },
           "block": "ochre_froglight"
         }
       ],
+      "cutscene": {
+        "audienceRadius": 22,
+        "letterbox": 10,
+        "fade": 7,
+        "frames": [
+          {
+            "tick": 0,
+            "x": 250,
+            "y": 34,
+            "z": 108,
+            "yaw": -149.04,
+            "pitch": 18.93,
+            "fov": 60,
+            "easing": "smooth"
+          },
+          {
+            "tick": 39,
+            "x": 252,
+            "y": 35,
+            "z": 97,
+            "yaw": -9.46,
+            "pitch": 26.25,
+            "fov": 53,
+            "easing": "cut"
+          },
+          {
+            "tick": 95,
+            "x": 246,
+            "y": 36,
+            "z": 96,
+            "yaw": -45.0,
+            "pitch": 22.0,
+            "fov": 73,
+            "easing": "smooth"
+          }
+        ],
+        "cues": [
+          {
+            "tick": 16,
+            "kind": "sound",
+            "asset": "minecraft:block.amethyst_block.break",
+            "at": {
+              "x": 253,
+              "y": 30,
+              "z": 103
+            }
+          },
+          {
+            "tick": 28,
+            "kind": "particle",
+            "asset": "minecraft:end_rod",
+            "at": {
+              "x": 253,
+              "y": 33,
+              "z": 103
+            },
+            "count": 45
+          }
+        ]
+      },
       "outcome": {
         "speaker": "King Edrin",
-        "text": "I thought keeping everyone out would keep them safe. You came back for me anyway. Let us go to Thornmere. I should be the one to open the doors this time.",
-        "voice": "kingdom2_speak_to_the_king_outcome",
-        "ticks": 191
+        "text": "I remember the bell. I remember what it was for.",
+        "voice": "bellward_break_the_iron_vow_outcome",
+        "ticks": 73
+      }
+    },
+    {
+      "id": "return_the_king_to_his_people",
+      "title": "Return the king to his people",
+      "kind": "talk",
+      "target": {
+        "x": 256,
+        "y": 30,
+        "z": 106
+      },
+      "checkpoint": {
+        "x": 248,
+        "y": 30,
+        "z": 103
+      },
+      "hint": "Approach King Edrin beneath the warm lights. His protection of the valley is yours to witness.",
+      "actor": "edrin",
+      "proximity": 5,
+      "cutscene": {
+        "audienceRadius": 22,
+        "letterbox": 10,
+        "fade": 7,
+        "frames": [
+          {
+            "tick": 0,
+            "x": 246,
+            "y": 34,
+            "z": 105,
+            "yaw": -84.29,
+            "pitch": 11.26,
+            "fov": 61,
+            "easing": "smooth",
+            "track": "edrin"
+          },
+          {
+            "tick": 61,
+            "x": 253,
+            "y": 35,
+            "z": 112,
+            "yaw": -153.43,
+            "pitch": 24.09,
+            "fov": 53,
+            "easing": "ease_in",
+            "track": "edrin"
+          },
+          {
+            "tick": 126,
+            "x": 261,
+            "y": 38,
+            "z": 109,
+            "yaw": 120.96,
+            "pitch": 45.82,
+            "fov": 70,
+            "easing": "smooth",
+            "track": "edrin"
+          }
+        ],
+        "cues": [
+          {
+            "tick": 18,
+            "kind": "sound",
+            "asset": "minecraft:block.bell.use",
+            "at": {
+              "x": 256,
+              "y": 30,
+              "z": 106
+            }
+          },
+          {
+            "tick": 45,
+            "kind": "particle",
+            "asset": "minecraft:wax_on",
+            "at": {
+              "x": 256,
+              "y": 32,
+              "z": 106
+            },
+            "count": 36
+          }
+        ]
+      },
+      "outcome": {
+        "speaker": "King Edrin",
+        "text": "Open the gates and tell the families they can come home. Take the Dawn Seal. You kept my oath when I could not.",
+        "voice": "bellward_return_the_king_to_his_people_outcome",
+        "ticks": 153
       }
     }
   ],
   "secrets": [
     {
-      "id": "memorial",
+      "id": "bellward_quay_token",
       "at": {
-        "x": 86,
-        "y": 16,
-        "z": 69
+        "x": 304,
+        "y": 14,
+        "z": 322
       },
-      "name": "The names in the stone",
+      "name": "A ferryman's tally",
       "clue": {
-        "speaker": "Oren",
-        "text": "Those are the names of the old watch. Mara put them there so we would remember the people we were trying to save.",
-        "voice": "kingdom2_memorial",
-        "ticks": 143
+        "speaker": "Tessa",
+        "text": "Every scratched line is a family who got away down the water. I kept counting after the soldiers arrived.",
+        "voice": "bellward_bellward_quay_token",
+        "ticks": 131
       }
     },
     {
-      "id": "tribute",
+      "id": "bellward_quarry_list",
       "at": {
-        "x": 87,
-        "y": 22,
-        "z": 121
+        "x": 136,
+        "y": 19,
+        "z": 304
       },
-      "name": "The jar by the stairs",
+      "name": "The last shift",
       "clue": {
-        "speaker": "Sir Aldren",
-        "text": "The king kept this little tribute from the village. It was a reminder of whom the castle was built to protect.",
-        "voice": "kingdom2_tribute",
-        "ticks": 147
+        "speaker": "Rook",
+        "text": "They signed out together and left the tools where they stood. Everyone made it out before the grate fell.",
+        "voice": "bellward_bellward_quarry_list",
+        "ticks": 133
+      }
+    },
+    {
+      "id": "bellward_sheeps_bell",
+      "at": {
+        "x": 76,
+        "y": 21,
+        "z": 256
+      },
+      "name": "A small brass bell",
+      "clue": {
+        "speaker": "Nella",
+        "text": "That one belongs to the oldest sheep. She gets lost in three steps if I take it off.",
+        "voice": "bellward_bellward_sheeps_bell",
+        "ticks": 99
+      }
+    },
+    {
+      "id": "bellward_abbey_bench",
+      "at": {
+        "x": 160,
+        "y": 23,
+        "z": 208
+      },
+      "name": "The bell keeper's bench",
+      "clue": {
+        "speaker": "Nella",
+        "text": "You can see the copper tower through the arches. The abbey was built so the bells could answer each other.",
+        "voice": "bellward_bellward_abbey_bench",
+        "ticks": 111
+      }
+    },
+    {
+      "id": "bellward_captains_oath",
+      "at": {
+        "x": 195,
+        "y": 30,
+        "z": 127
+      },
+      "name": "A worn court oath",
+      "clue": {
+        "speaker": "Captain Sable",
+        "text": "That was the first oath. It says protect the people. It never said keep them inside.",
+        "voice": "bellward_bellward_captains_oath",
+        "ticks": 113
       }
     }
   ],
+  "habitats": [
+    {
+      "id": "flock_a",
+      "type": "sheep",
+      "at": {
+        "x": 74,
+        "y": 21,
+        "z": 261
+      },
+      "radius": 4,
+      "activation": 33
+    },
+    {
+      "id": "flock_b",
+      "type": "sheep",
+      "at": {
+        "x": 76,
+        "y": 21,
+        "z": 265
+      },
+      "radius": 4,
+      "activation": 33
+    },
+    {
+      "id": "croft_cow",
+      "type": "cow",
+      "at": {
+        "x": 88,
+        "y": 21,
+        "z": 252
+      },
+      "radius": 4,
+      "activation": 33
+    },
+    {
+      "id": "hedge_hare",
+      "type": "rabbit",
+      "at": {
+        "x": 136,
+        "y": 27,
+        "z": 131
+      },
+      "radius": 4,
+      "activation": 33
+    },
+    {
+      "id": "south_fox",
+      "type": "fox",
+      "at": {
+        "x": 205,
+        "y": 17,
+        "z": 349
+      },
+      "radius": 5,
+      "activation": 33
+    },
+    {
+      "id": "reservoir_a",
+      "type": "salmon",
+      "at": {
+        "x": 271,
+        "y": 10,
+        "z": 307
+      },
+      "radius": 8,
+      "activation": 33
+    },
+    {
+      "id": "reservoir_b",
+      "type": "salmon",
+      "at": {
+        "x": 267,
+        "y": 10,
+        "z": 307
+      },
+      "radius": 7,
+      "activation": 33
+    },
+    {
+      "id": "field_hare",
+      "type": "rabbit",
+      "at": {
+        "x": 91,
+        "y": 21,
+        "z": 272
+      },
+      "radius": 5,
+      "activation": 33
+    }
+  ],
   "trophy": "The Dawn Seal",
-  "score": "kingdom2_thornmere_at_dawn",
-  "scoreTicks": 960
+  "score": "bellward_rain_on_the_quay",
+  "scoreTicks": 960,
+  "music": {
+    "combat": "bellward_steel_in_the_heather",
+    "boss": "bellward_no_more_oaths"
+  }
 }
