@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "id": "forgotten_kingdom",
+  "title": "The Forgotten Kingdom",
+  "summary": "Cross a flooded valley, light the watchfires, and rescue King Edrin from the crown that has taken him. Bring a sword, shield, and food.",
+  "requires": null,
+  "maxPlayers": 5,
+  "size": {
+    "x": 152,
+    "y": 64,
+    "z": 156
+  },
+  "start": {
+    "x": 96,
+    "y": 12,
+    "z": 145
+  },
+  "inventory": "keep",
+  "portal": {
+    "npc": "Sir Aldren",
+    "look": "crownroad_aldren",
+    "invitation": "The river gates are shut, and the crown has turned our king against us. Come with me. The village is still alive.",
+    "particle": "minecraft:enchant",
+    "sound": "minecraft:block.respawn_anchor.charge",
+    "seconds": 135,
+    "voice": {
+      "speaker": "Sir Aldren",
+      "text": "The river gates are shut, and the crown has turned our king against us. Come with me. The village is still alive.",
+      "voice": "kingdom3_portal",
+      "ticks": 149
+    },
+    "style": {
+      "theme": "rift",
+      "color": "#41efd1",
+      "scale": 1.24,
+      "speed": 1.28
+    }
+  },
+  "scaling": {
+    "easy": 0.66,
+    "normal": 0.95,
+    "hard": 1.32,
+    "perExtraPlayer": 0.24
+  },
+  "atmosphere": {
+    "fog": "#a9bcc5",
+    "near": 43,
+    "far": 134
+  },
+  "startYaw": 150
+}

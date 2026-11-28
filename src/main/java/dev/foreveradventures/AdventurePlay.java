@@ -2,8 +2,10 @@ package dev.foreveradventures;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -12,11 +14,16 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.level.TicketType;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
@@ -27,6 +34,9 @@ final class AdventurePlay {
     private static final String PREFIX = "fa_slot:";
     private static final String ACTOR = "fa_actor:";
     private static final String ENEMY = "fa_enemy:";
+    private static final String SHOT = "fa_combat_shot";
+    private static final String HABITAT = "fa_habitat:";
+    private static final TicketType<Integer> ENCOUNTER = TicketType.create("forever_adventures_encounter", Integer::compare, 60);
     private final AdventureSessions service;
     private final Map<Integer, Runtime> runtime = new HashMap<>();
 
@@ -36,18 +46,39 @@ final class AdventurePlay {
 
     static final class Runtime {
         final Map<String, Entity> entities = new HashMap<>();
+        final Set<ChunkPos> encounterChunks = new HashSet<>();
         int stage = -1;
         int heldTicks;
         int activeTicks;
         int relayDeadline;
         final Map<UUID, UseInput> interactions = new HashMap<>();
+        final Map<UUID, Set<String>> greeted = new HashMap<>();
+        final Map<String, Integer> speaking = new HashMap<>();
+        final Map<String, AdventureGate.Opening> gates = new HashMap<>();
+        int conversationUntil;
+        int transformAt;
+        List<Scenario.Decoration> transform;
         int finale = 360;
         boolean foreignEditLogged;
         final AdventureBoss.Fight boss = new AdventureBoss.Fight();
     }
 
     void tick(int now) {
-        if (now % INTERVAL != 0) return;
+        if (now % INTERVAL != 0) {
+            for (var session : service.state().sessions.values()) {
+                var cache = runtime.get(session.slot);
+                if (cache == null || cache.stage != session.objective || session.stage != AdventureJournal.Stage.READY) continue;
+                var chapter = service.compatible(session);
+                if (chapter == null || session.objective >= chapter.scenario().goals().size()) continue;
+                var goal = chapter.scenario().goals().get(session.objective);
+                if (goal.boss() == null || !goal.boss().precise()) continue;
+                var boss = cache.entities.get(ENEMY + session.objective + ":0");
+                if (!(boss instanceof Mob mob) || !mob.isAlive()) continue;
+                var party = service.level().getPlayers(player -> service.current(player) == session);
+                if (!party.isEmpty()) new Scene(session, chapter, party, cache, now).tickBoss(mob, goal.enemies().getFirst());
+            }
+            return;
+        }
         Map<Integer, List<ServerPlayer>> groups = new HashMap<>();
         for (ServerPlayer player : List.copyOf(service.level().players())) {
             var session = service.current(player);
@@ -76,15 +107,20 @@ final class AdventurePlay {
             }
             if (party.isEmpty()) {
                 cache.boss.close();
+                releaseEncounterChunks(session.slot, cache);
                 continue;
             }
             Scene scene = new Scene(session, chapter, party, cache, now);
+            scene.gates();
             if (cache.stage != session.objective) {
                 cache.stage = session.objective;
                 cache.heldTicks = 0;
                 cache.activeTicks = 0;
                 cache.relayDeadline = 0;
+                cache.conversationUntil = 0;
+                cache.transform = null;
                 cache.boss.close();
+                releaseEncounterChunks(session.slot, cache);
                 scene.reapplyChanges();
                 scene.paintControls(scene.goal(), false);
                 scene.removeObsoleteEnemies();
@@ -96,12 +132,14 @@ final class AdventurePlay {
                 scene.markers();
             }
             scene.actors();
-            for (ServerPlayer player : party) service.audio.score(player, chapter);
+            if (now % 10 == 0) scene.populate(now % 20 == 0);
+            for (ServerPlayer player : party) service.audio.score(player, chapter, scene.goal().kind());
             AdventureMechanics.get(scene.goal().kind()).tick(scene);
         }
         runtime.entrySet().removeIf(entry -> {
             if (service.state().sessions.containsKey(entry.getKey())) return false;
             entry.getValue().boss.close();
+            releaseEncounterChunks(entry.getKey(), entry.getValue());
             return true;
         });
     }
@@ -129,18 +167,27 @@ final class AdventurePlay {
 
     void block(ServerPlayer player, BlockPos pos) {
         var scene = scene(player);
-        if (scene == null || !scene.useAllowed(player, pos)) return;
+        if (scene == null) return;
+        var options = scene.controlAt(pos);
+        if (!scene.useAllowed(player, pos, options)) return;
+        if (options != null && options.requiredItem() != null) {
+            var item = BuiltInRegistries.ITEM.get(ResourceLocation.parse(options.requiredItem()));
+            if (!player.getMainHandItem().is(item) && !player.getOffhandItem().is(item)) {
+                player.displayClientMessage(Component.literal("Hold ").append(item.getDescription()), true);
+                return;
+            }
+        }
         for (var secret : scene.chapter.scenario().secrets()) {
             if (!secret.at().offset(scene.origin()).equals(pos)) continue;
             var profile = service.state().profiles.computeIfAbsent(player.getUUID(), ignored -> new AdventureJournal.Profile());
             if (profile.secrets.add(scene.session.chapter + ":" + secret.id()) && service.commit()) {
-                AdventureSessions.say(player, "Discovery recorded · " + secret.name());
+                player.displayClientMessage(Component.literal("Discovery · " + secret.name()), true);
                 scene.line(player, secret.clue());
             }
             return;
         }
         if (scene.level().getBlockState(pos).getBlock() instanceof AdventureControl && scene.switchAt(pos) < 0) {
-            AdventureSessions.say(player, "This control is for another objective. Use /fa journal to see your next step.");
+            player.displayClientMessage(Component.literal("This control is inactive"), true);
             return;
         }
         AdventureMechanics.get(scene.goal().kind()).block(scene, player, pos);
@@ -151,7 +198,7 @@ final class AdventurePlay {
         if (scene == null || slot(actor) != scene.session.slot) return;
         String id = suffix(actor, ACTOR);
         if (id == null) return;
-        if (actor instanceof AdventureNpc npc) npc.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
+        if (actor instanceof AdventureNpc npc) scene.gesture(npc, player, id);
         boolean objectiveActor = id.equals(scene.goal().actor());
         if (objectiveActor) AdventureMechanics.get(scene.goal().kind()).actor(scene, player, id);
         for (var definition : scene.chapter.scenario().actors()) {
@@ -185,7 +232,10 @@ final class AdventurePlay {
 
     void clean(AdventureJournal.Session session) {
         Runtime cached = runtime.get(session.slot);
-        if (cached != null) cached.boss.close();
+        if (cached != null) {
+            cached.boss.close();
+            releaseEncounterChunks(session.slot, cached);
+        }
         for (Entity entity : List.copyOf(ownedEntities(session.slot))) entity.discard();
     }
 
@@ -193,6 +243,19 @@ final class AdventurePlay {
         int slot = slot(entity);
         var session = service.state().sessions.get(slot);
         return session != null && session.stage == AdventureJournal.Stage.READY;
+    }
+
+    boolean activeEnemy(Entity entity) {
+        int slot = slot(entity);
+        var session = service.state().sessions.get(slot);
+        var key = suffix(entity, ENEMY);
+        return service.failure() == null && entity.isAlive() && session != null && session.stage == AdventureJournal.Stage.READY
+            && key != null && key.startsWith(session.objective + ":") && !session.flags.contains("kill:" + key);
+    }
+
+    private void releaseEncounterChunks(int slot, Runtime cache) {
+        for (ChunkPos chunk : cache.encounterChunks) service.level().getChunkSource().removeRegionTicket(ENCOUNTER, chunk, 2, slot);
+        cache.encounterChunks.clear();
     }
 
     private List<Entity> ownedEntities(int slot) {
@@ -204,6 +267,23 @@ final class AdventurePlay {
     }
 
     static boolean owned(Entity entity) { return entity.getTags().contains(OWNED); }
+
+    AdventureNpc cinematicActor(int slot, String id) {
+        for (Entity entity : ownedEntities(slot)) {
+            if (entity instanceof AdventureNpc actor && actor.isAlive()
+                && (id.equals(suffix(actor, ACTOR)) || id.equals("boss") && actor.scriptedBoss() && activeEnemy(actor))) return actor;
+        }
+        return null;
+    }
+
+    static boolean combatShot(Entity entity) { return entity.getTags().contains(SHOT); }
+    static boolean ambient(Entity entity) { return suffix(entity, HABITAT) != null && owned(entity); }
+
+    static void markProjectile(Entity entity, int slot) {
+        entity.addTag(OWNED);
+        entity.addTag(PREFIX + slot);
+        entity.addTag(SHOT);
+    }
 
     static int slot(Entity entity) {
         String suffix = suffix(entity, PREFIX);
@@ -257,13 +337,20 @@ final class AdventurePlay {
         ServerLevel level() { return service.level(); }
         boolean commit() { return service.commit(); }
 
-        boolean useAllowed(ServerPlayer player, BlockPos pos) {
+        Scenario.Control controlAt(BlockPos pos) {
+            if (goal().controls() == null) return null;
+            int index = switchAt(pos);
+            return index < 0 ? null : goal().controls().get(index);
+        }
+
+        boolean useAllowed(ServerPlayer player, BlockPos pos, Scenario.Control options) {
             var input = new UseInput(pos.immutable(), now);
             var last = cache.interactions.put(player.getUUID(), input);
             if (last == null) return true;
             // Holding Use repeats packets. A held switch should supply one deliberate input.
             int elapsed = now - last.tick();
-            return elapsed >= (last.position().equals(pos) ? 10 : 4);
+            int repeat = options == null || options.cooldown() == null ? 10 : options.cooldown();
+            return elapsed >= (last.position().equals(pos) ? repeat : 4);
         }
 
         boolean near(AdventureCatalog.Point local, double radius) {
@@ -273,6 +360,10 @@ final class AdventurePlay {
 
         void announce(String message) {
             party.forEach(player -> AdventureSessions.say(player, message));
+        }
+
+        void feedback(String message) {
+            party.forEach(player -> player.displayClientMessage(Component.literal(message), true));
         }
 
         void line(ServerPlayer player, Scenario.Line line) {
@@ -286,7 +377,12 @@ final class AdventurePlay {
         void showObjective() {
             Component current = Component.literal(goal().title() + counter() + "  (" + (session.objective + 1) + "/"
                 + chapter.scenario().goals().size() + ")");
-            party.forEach(player -> player.displayClientMessage(current, true));
+            party.forEach(player -> {
+                if (player.connection.hasChannel(BookNetwork.Objective.TYPE)) {
+                    net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(player,
+                        new BookNetwork.Objective(current.getString(), goal().hint()));
+                } else player.displayClientMessage(current, true);
+            });
         }
 
         String counter() {
@@ -328,20 +424,24 @@ final class AdventurePlay {
                 seconds = goal().cooperativeSeconds() == null ? Math.max(12, seconds * 2 / 3) : goal().cooperativeSeconds();
             }
             cache.relayDeadline = now + seconds * 20;
-            announce("Signal charged for " + seconds + " seconds.");
+            feedback("Signal charged for " + seconds + " seconds.");
         }
 
         int relayTimeRemaining() {
             if (session.progress == 0) return 0;
             int remaining = cache.relayDeadline - now;
             if (cache.relayDeadline != 0 && remaining > 0) {
-                if (remaining % 100 == 0) announce("Signal expires in " + remaining / 20 + " seconds.");
+                if (remaining % 100 == 0) feedback("Signal expires in " + remaining / 20 + " seconds.");
                 return (remaining + 19) / 20;
             }
             cache.relayDeadline = 0;
             session.progress = 0;
             session.flags.removeIf(flag -> flag.startsWith("switch:"));
-            if (service.commit()) announce("The signal faded. Charge the relays again.");
+            if (service.commit()) {
+                paintControls(goal(), false);
+                showObjective();
+                feedback("The signal faded. Charge the relays again.");
+            }
             return 0;
         }
 
@@ -355,20 +455,26 @@ final class AdventurePlay {
                 if (service.failure() != null) return;
                 var pos = objective.switches().get(pressed).offset(origin());
                 var center = Vec3.atCenterOf(pos);
-                level().sendParticles(ParticleTypes.WAX_ON,center.x,center.y + .32,center.z,25,.28,.43,.28,.08);
-                level().playSound(null,pos,SoundEvents.AMETHYST_BLOCK_CHIME,SoundSource.BLOCKS,1.1f,1.05f);
-                announce(objective.labels().get(pressed) + " activated · " + count + "/" + objective.labels().size());
+                var options = objective.controls() == null ? null : objective.controls().get(pressed);
+                var particle = options == null || options.particle() == null ? ParticleTypes.WAX_ON
+                    : (net.minecraft.core.particles.SimpleParticleType) BuiltInRegistries.PARTICLE_TYPE.get(ResourceLocation.parse(options.particle()));
+                var sound = options == null || options.sound() == null ? SoundEvents.AMETHYST_BLOCK_CHIME
+                    : BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.parse(options.sound()));
+                level().sendParticles(particle,center.x,center.y + .32,center.z,25,.28,.43,.28,.08);
+                level().playSound(null,pos,sound,SoundSource.BLOCKS,1.1f,1.05f);
                 if (!completed) showObjective();
                 return;
             }
             if (count >= goal().switches().size()) advance();
             else if (service.commit()) {
-                AdventureSessions.say(player, "Switches activated " + count + "/" + goal().switches().size());
+                showObjective();
                 player.playNotifySound(SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, .7f, 1.2f);
             }
         }
 
-        void advance() {
+        void advance() { advance(false); }
+
+        private void advance(boolean voiced) {
             var previous = goal();
             session.objective++;
             session.progress = 0;
@@ -382,21 +488,27 @@ final class AdventurePlay {
                 }
             }
             if (!service.commit()) return;
+            if (previous.motion() != null) {
+                cache.gates.put(previous.id(), new AdventureGate.Opening(now, 0));
+                level().playSound(null, previous.open().getFirst().from().offset(origin()),
+                    SoundEvents.IRON_DOOR_OPEN, SoundSource.BLOCKS, .95f, .62f);
+            }
             apply(previous);
             for (ServerPlayer player : party) {
-                service.audio.story(player, session.chapter, previous.outcome(), previous.cutscene() == null ? null : viewer -> {
+                java.util.function.Consumer<ServerPlayer> show = previous.cutscene() == null ? null : viewer -> {
                     if (service.current(viewer) == session) {
                         service.cinematics.play(viewer, previous.cutscene(), origin(), previous.target());
                     }
-                });
+                };
+                if (previous.motion() != null) {
+                    if (show != null) show.accept(player);
+                    service.audio.timed(player, session.chapter, previous.outcome());
+                } else service.audio.story(player, session.chapter, voiced ? null : previous.outcome(), show);
             }
             if (done) {
                 announce("Chapter complete · Trophy recorded: " + chapter.scenario().trophy());
                 announce("The gate returns the party shortly. Use /fa trophies to see your collection.");
             } else {
-                announce("Objective complete · " + previous.title());
-                announce("Next · " + goal().title());
-                announce(goal().hint());
                 showObjective();
             }
         }
@@ -419,12 +531,29 @@ final class AdventurePlay {
             level().setBlock(pos, desired, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
         }
 
+        boolean editable(BlockPos pos, net.minecraft.world.level.block.state.BlockState current) {
+            return chapter.allowsScriptEdit(pos.subtract(origin()), current);
+        }
+
+        void gates() {
+            var iter = cache.gates.entrySet().iterator();
+            while (iter.hasNext()) {
+                var entry = iter.next();
+                var plan = chapter.gates().get(entry.getKey());
+                var active = entry.getValue();
+                int next = plan.stepAt(now - active.tick());
+                if (next == active.step() || !plan.place(this, next)) continue;
+                if (next == plan.frames().size() - 1) iter.remove();
+                else entry.setValue(new AdventureGate.Opening(active.tick(), next));
+            }
+        }
+
         void paintControls(Scenario.Goal objective, boolean completed) {
             if (objective.labels() == null) return;
             for (int i = 0; i < objective.switches().size(); i++) {
                 var pos = objective.switches().get(i).offset(origin());
                 var current = level().getBlockState(pos);
-                if (current.getBlock() instanceof AdventureControl) {
+                if (AdventureControl.supports(current)) {
                     editBlock(pos, AdventureControl.activate(current, completed || session.flags.contains("switch:" + i)));
                 }
             }
@@ -433,9 +562,15 @@ final class AdventurePlay {
         private void apply(Scenario.Goal completed) {
             paintControls(completed, true);
             if (completed.circuit() != null) AdventureCircuit.paint(this, completed.circuit(), completed.circuit().desired());
-            if (completed.decorate() != null) for (var edit : completed.decorate()) {
-                var material = BuiltInRegistries.BLOCK.get(ResourceLocation.withDefaultNamespace(edit.block())).defaultBlockState();
-                editBlock(edit.at().offset(origin()), material);
+            paint(completed.decorate());
+            if (completed.motion() != null) {
+                if (!cache.gates.containsKey(completed.id())) {
+                    var plan = chapter.gates().get(completed.id());
+                    if (!plan.place(this, plan.frames().size() - 1)) {
+                        cache.gates.put(completed.id(), new AdventureGate.Opening(now - plan.ticks(), -1));
+                    }
+                }
+                return;
             }
             if (completed.open() == null) return;
             for (var box : completed.open()) {
@@ -443,6 +578,41 @@ final class AdventurePlay {
                     editBlock(p, Blocks.AIR.defaultBlockState());
                 }
             }
+        }
+
+        private void paint(List<Scenario.Decoration> edits) {
+            if (edits != null) for (var edit : edits) {
+                var material = BuiltInRegistries.BLOCK.get(ResourceLocation.withDefaultNamespace(edit.block())).defaultBlockState();
+                editBlock(edit.at().offset(origin()), material);
+            }
+        }
+
+        void gesture(AdventureNpc actor, ServerPlayer player, String id) {
+            actor.getLookControl().setLookAt(player, 36, 30);
+            actor.combatPose(AdventureNpc.TALK);
+            cache.speaking.put(id, now + 40);
+        }
+
+        void proximityConversation() {
+            var objective = goal();
+            if (objective.proximity() == null) return;
+            String started = "dialogue:" + objective.id();
+            if (session.flags.contains(started)) {
+                if (cache.conversationUntil == 0) cache.conversationUntil = now + objective.outcome().ticks();
+                if (now - cache.conversationUntil >= 0) advance(true);
+                return;
+            }
+            if (!(find(ACTOR + objective.actor()) instanceof AdventureNpc speaker)) return;
+            int range = objective.proximity();
+            var listener = party.stream().filter(player -> player.distanceToSqr(speaker) <= range * range
+                && player.hasLineOfSight(speaker)).min(java.util.Comparator.comparingDouble(speaker::distanceToSqr)).orElse(null);
+            if (listener == null || party.stream().anyMatch(player -> service.audio.hasDialogue(player, now))) return;
+            session.flags.add(started);
+            if (!service.commit()) return;
+            gesture(speaker, listener, objective.actor());
+            cache.speaking.put(objective.actor(), now + objective.outcome().ticks());
+            cache.conversationUntil = now + objective.outcome().ticks() + 5;
+            for (var player : party) service.audio.story(player, session.chapter, objective.outcome(), null);
         }
 
         void actors() {
@@ -456,6 +626,23 @@ final class AdventurePlay {
                         npc.getNavigation().moveTo(closest, .78);
                     }
                 }
+                if (existing instanceof AdventureNpc present) {
+                    Integer until = cache.speaking.get(actor.id());
+                    if (until != null && now - until >= 0) {
+                        if (present.combatPose() == AdventureNpc.TALK) present.combatPose(AdventureCombat.IDLE);
+                        cache.speaking.remove(actor.id());
+                    }
+                    if (actor.approach() != null) {
+                        int radius = actor.approachRange() == null ? 4 : actor.approachRange();
+                        for (var player : party) {
+                            if (player.distanceToSqr(present) <= radius * radius && player.hasLineOfSight(present)
+                                && cache.greeted.computeIfAbsent(player.getUUID(), ignored -> new HashSet<>()).add(actor.id())) {
+                                gesture(present, player, actor.id());
+                                line(player, actor.approach());
+                            }
+                        }
+                    }
+                }
                 if (existing != null) continue;
                 var npc = AdventureNpc.TYPE.get().create(level());
                 if (npc == null) continue;
@@ -463,6 +650,46 @@ final class AdventurePlay {
                 npc.look(actor.look());
                 npc.setSilent(true);
                 place(npc, actor.at(), actor.name(), key);
+            }
+        }
+
+        void populate(boolean spawn) {
+            var habitats = chapter.scenario().habitats();
+            if (habitats == null) return;
+            for (var habitat : habitats) {
+                var key = HABITAT + habitat.id();
+                BlockPos home = habitat.at().offset(origin());
+                var center = Vec3.atBottomCenterOf(home);
+                var existing = cache.entities.get(key);
+                boolean nearby = near(habitat.at(), habitat.activation());
+                if (!nearby && existing != null) {
+                    existing.discard();
+                    cache.entities.remove(key);
+                    continue;
+                }
+                if (!nearby) continue;
+                existing = find(key);
+                if (existing instanceof Mob mob) {
+                    if (!mob.isWithinRestriction(home)) mob.restrictTo(home, habitat.radius());
+                    if (mob.distanceToSqr(center) > habitat.radius() * habitat.radius() || mob.getY() < home.getY() - 2) {
+                        mob.getNavigation().stop();
+                        mob.teleportTo(center.x, center.y, center.z);
+                        mob.setDeltaMovement(Vec3.ZERO);
+                    }
+                    continue;
+                }
+                if (!spawn || !level().hasChunkAt(home)) continue;
+                var candidate = BuiltInRegistries.ENTITY_TYPE.get(ResourceLocation.withDefaultNamespace(habitat.type())).create(level());
+                if (!(candidate instanceof Mob animal)) continue;
+                animal.setPos(center.x, center.y, center.z);
+                if (!level().noCollision(animal, animal.getBoundingBox())) continue;
+                animal.setInvulnerable(true);
+                animal.restrictTo(home, habitat.radius());
+                animal.setPersistenceRequired();
+                animal.addTag(OWNED);
+                animal.addTag(PREFIX + session.slot);
+                animal.addTag(key);
+                if (level().addFreshEntity(animal)) cache.entities.put(key, animal);
             }
         }
 
@@ -501,8 +728,10 @@ final class AdventurePlay {
             var objective = goal();
             if (!near(objective.target(), 40)) {
                 if (boss) cache.boss.close();
+                releaseEncounterChunks(session.slot, cache);
                 return;
             }
+            if (!prepareCombatChunks(objective.enemies())) return;
             var scaling = chapter.manifest().encounterScaling();
             double scale = scaling.forDifficulty(session.difficulty);
             int dead = 0;
@@ -517,11 +746,21 @@ final class AdventurePlay {
                 Entity existing = find(key);
                 if (existing == null) {
                     Entity entity;
-                    if ("duelist".equals(enemy.type())) {
+                    if (enemy.combat() != null) {
+                        var actor = AdventureNpc.TYPE.get().create(level());
+                        if (actor != null) {
+                            bindCombat(actor, enemy, scale, scaling.perExtraPlayer(), true);
+                            place(actor, enemy.at(), enemy.name(), key);
+                        }
+                        continue;
+                    } else if ("duelist".equals(enemy.type())) {
                         var duelist = AdventureNpc.TYPE.get().create(level());
                         if (duelist != null) {
                             duelist.look(enemy.look());
-                            duelist.armAsBoss();
+                            if (objective.boss() != null && objective.boss().choreographed()) {
+                                duelist.armScriptedBoss();
+                                duelist.setInvulnerable(true);
+                            } else duelist.armAsBoss();
                         }
                         entity = duelist;
                     } else {
@@ -530,26 +769,91 @@ final class AdventurePlay {
                     if (entity instanceof Mob mob) {
                         var health = mob.getAttribute(Attributes.MAX_HEALTH);
                         if (health != null) {
-                            double value = Math.min(1024, enemy.health() * scale * (1 + scaling.perExtraPlayer() * (Math.max(1, party.size()) - 1)));
+                            double value = AdventureCombat.scaledHealth(enemy, scale, scaling.perExtraPlayer(), party.size());
                             health.setBaseValue(value);
                             mob.setHealth((float) value);
                         }
                         var damage = mob.getAttribute(Attributes.ATTACK_DAMAGE);
                         if (damage != null) damage.setBaseValue(Math.min(7, Math.max(2, damage.getBaseValue() * scale)));
                         if (mob instanceof net.minecraft.world.entity.monster.Zombie zombie) {
-                            zombie.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD,
-                                new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.LEATHER_HELMET));
+                            zombie.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.LEATHER_HELMET));
                         }
+                        legacyBow(mob);
                         place(mob, enemy.at(), enemy.name(), key);
                     }
                 } else if (boss && existing instanceof Mob mob) {
-                    cache.boss.tick(mob, party, objective.boss(), scale, now);
+                    tickBoss(mob, enemy);
+                } else if (enemy.combat() != null && existing instanceof AdventureNpc actor) {
+                    if (actor.combat() == null || !actor.combat().matches(enemy)) {
+                        bindCombat(actor, enemy, scale, scaling.perExtraPlayer(), false);
+                    }
+                } else if (existing instanceof Mob mob) {
+                    legacyBow(mob);
+                    var at = enemy.at().offset(origin());
+                    if (mob.distanceToSqr(Vec3.atBottomCenterOf(at)) > 20 * 20 || mob.getY() < at.getY() - 6) {
+                        mob.getNavigation().stop();
+                        mob.setTarget(null);
+                        mob.teleportTo(at.getX() + .5, at.getY(), at.getZ() + .5);
+                        mob.setDeltaMovement(Vec3.ZERO);
+                        mob.resetFallDistance();
+                    }
                 }
             }
             if (dead == objective.enemies().size()) {
                 if (boss) cache.boss.close();
                 advance();
             }
+        }
+
+        private void bossMoment(AdventureBoss.Moment moment, AdventureCatalog.Point focus) {
+            cache.transform = moment.transform();
+            cache.transformAt = now + moment.ticks() / 3;
+            for (ServerPlayer player : party) {
+                if (moment.camera() != null) service.cinematics.play(player, moment.camera(), origin(), focus);
+                service.audio.timed(player, session.chapter, moment.dialogue());
+            }
+        }
+
+        private void tickBoss(Mob boss, Scenario.Enemy definition) {
+            if (cache.transform != null && now >= cache.transformAt) {
+                paint(cache.transform);
+                cache.transform = null;
+            }
+            double scale = chapter.manifest().encounterScaling().forDifficulty(session.difficulty);
+            cache.boss.tick(boss, party, goal().boss(), scale, now, session.slot,
+                Vec3.atBottomCenterOf(definition.at().offset(origin())), moment -> bossMoment(moment, definition.at()));
+        }
+
+        private void bindCombat(AdventureNpc actor, Scenario.Enemy enemy, double scale, double partyScale, boolean fresh) {
+            var combat = new AdventureCombat(actor, service, enemy, session.slot, session.chapter);
+            combat.outfit(scale, partyScale, party.size(), fresh);
+            actor.combat(combat);
+        }
+
+        private static void legacyBow(Mob mob) {
+            if (mob instanceof net.minecraft.world.entity.monster.AbstractSkeleton && mob.getMainHandItem().isEmpty()) {
+                mob.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.BOW));
+            }
+        }
+
+        private boolean prepareCombatChunks(List<Scenario.Enemy> enemies) {
+            if (cache.encounterChunks.isEmpty()) {
+                for (var enemy : enemies) {
+                    if (enemy.combat() == null) continue;
+                    var area = enemy.combat().area();
+                    var from = new ChunkPos(area.from().offset(origin()));
+                    var to = new ChunkPos(area.to().offset(origin()));
+                    for (int x = from.x; x <= to.x; x++) for (int z = from.z; z <= to.z; z++) {
+                        cache.encounterChunks.add(new ChunkPos(x, z));
+                    }
+                }
+            }
+            boolean loaded = true;
+            for (ChunkPos chunk : cache.encounterChunks) {
+                level().getChunkSource().addRegionTicket(ENCOUNTER, chunk, 2, session.slot);
+                if (!level().areEntitiesLoaded(chunk.toLong())) loaded = false;
+            }
+            return loaded;
         }
     }
 }

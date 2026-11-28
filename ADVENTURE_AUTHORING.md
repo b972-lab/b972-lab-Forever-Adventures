@@ -70,6 +70,23 @@ Before editing a shipped chapter, run `python3 tools/archive_revision.py <chapte
 - Use a stable actor look ID and a 64 × 64 PNG in `assets/textures/entity/actor/`. Add an optional `_blink.png` variant. To attach visible original geometry, ship `assets/actor_models/<look>.json` with bounded cuboids attached to the head, body, arms, or legs. Each box specifies `joint`, `u`, `v`, signed local `x`, `y`, `z`, `width`, `height`, and `depth`. The game animates these attachments with their joints. An optional `actor_assets(assets)` function in the authoring source can generate both resources.
 - A `linked_circuit` goal uses ordinary switch coordinates, a list of named indicators, one XOR effect mask per switch, and a desired mask. The Python and Java validators reject unsolvable targets. Indicator blocks and `decorate` edits must occupy the authored terrain footprint so cleanup stays within the session.
 
+## Encounter enemies
+
+Use `guard`, `archer`, `heavy`, `assassin`, `mage` or `commander` as an enemy's `type` in a normal `combat` objective. Keep `at`, `health` and `name`. Add an optional `look` to choose an actor skin and model, otherwise the role uses its built-in appearance. Legacy creature IDs and the existing `duelist` boss continue to load for archived chapters.
+
+| `combat` field | Meaning |
+| --- | --- |
+| `area` | Required inclusive chapter-local `from` and `to` points. Use the natural walkable perimeter and enough vertical space for platforms and knockback. An encounter can cover up to 36 authored chunks. |
+| `gear` | Optional `weapon`, `offhand`, `head`, `chest`, `legs`, `feet` item IDs. Omitted slots use role defaults. Set `none` to clear a slot. Armor must fit its slot and an arrow attack requires a bow. |
+| `speed`, `damage`, `detection`, `pursuit` | Movement attribute, base damage, sight-based acquisition range and horizontal distance from `at`. Both the area and pursuit limit apply. |
+| `patrol`, `posts` | Ordered optional waypoint lists. Patrols loop before engagement. A ranged enemy can choose a defensive post when its line of sight is blocked. Author walkable floor and headroom along each route. |
+| `attacks` | Optional one to six cyclic attacks. Each has `kind`, `windup`, `cooldown`, `range`, and `multiplier`. Kinds are `slash`, `arrow`, `cleave`, `lunge`, `bolt`, and `rally`. Times are server ticks. Keep the archer's arrow, mage's bolt and commander's rally when overriding their patterns. |
+| `squad` | Optional `id`, `range`, and `haste` from 0 to 0.45. A rally affects living allies sharing this ID in the current session. |
+| `scaling` | Optional `health`, `damage`, `perExtraPlayer`. Spawn health uses the chapter difficulty and party multiplier. Damage uses difficulty and any local party override. Health is retained when an enemy reloads. |
+| `sounds`, `dialogue`, `animation` | Optional registered `engage`, `windup` and `impact` sound IDs, one chapter-voiced line on first acquisition, and `role`, `subtle` or `bold` animation styling. The chosen attack still determines the action pose. |
+
+Validate the chapter with `tools/validate_chapters.py` and `/fa admin validate`. Watch each enemy equip, pursue and attack in Survival. Walk beyond its boundary and confirm it returns to its post. Fight each enemy with normal inputs and check that its defeat advances the journal. For archers and mages, confirm physical projectiles and impacts. For commanders, confirm a rally reaches a matching ally before defeating the squad.
+
 ## Verified single-prompt example
 
 [The Tideglass Lockhouse brief](chapters/tideglass_lockhouse/PROMPT.md) was the single brief used to author the proof chapter in this development pass. The agent translated it into story, a custom actor mesh and textures, built terrain, a new linked-channel mechanic, merchant stock, voiced dialogue, music and a cinematic. The following command regenerates those resources, runs validation and compilation, and writes a separate proof JAR with a checksum.
@@ -118,3 +135,112 @@ Use `VOICES` in `author.py` to select a voice ID and speech speed for each speak
 - Finish a session with ordinary random ticks enabled and inspect cleanup for changed terrain. Prefer stable states for authored ground. For example, vanilla grass and dirt can convert to each other over a playthrough, while moss blocks and coarse dirt retain their authored states. Keep the engine's block ownership checks intact.
 - Review the encoded dialogue by listening. Check the opening and each voice for pronunciation, natural breaks, intelligibility under music and complete subtitles. Log whose clips were heard and what changed.
 - Have a person unfamiliar with the route finish through the actual client without coordination, teleports, command assistance or hints from the author. Record the time, moments of confusion, deaths and feedback. Repeat with a casual cooperative group. Build candidates can ship separately from this evidence.
+
+## Composing terrain, structures and routes
+
+Use `tools/map_composer.py` from a chapter's existing `author.py` build step. Start with original or licensed Minecraft structures when architectural detail matters. Export Java structure NBT or Sponge v2/v3. Keep a record of the original asset, author, redistribution terms and any conversions. Build the surrounding land after deciding where players start, what they can see and where they need to go.
+
+```python
+from map_composer import Composer, Entrance, Terrain
+
+composer = Composer((96, 40, 96), layout)
+composer.terrain(Terrain(base=9, relief=6, seed=85, island=True), (2, 2), (93, 93))
+placed = composer.place(
+    source_dir / "structures" / "wayhouse.nbt",
+    Entrance((3, 1, 0), "north"),  # Source threshold and direction pointing out
+    Entrance((30, 10, 42), "east"),  # Preferred chapter-local threshold and direction
+    max_foundation=4, radius=3, include_air=False,
+)
+composer.road((40, 10, 38), placed.approach, "packed_mud")  # Start must be walkable
+```
+
+The coordinates are chapter-local. Select a verified walkable starting point and design visible approaches. The composer tests rotations that face the required direction and can look for a nearby fit. It rejects map overflow, obstructed headroom, collisions and excessive foundations before applying edits. A zero search radius fixes the threshold precisely. Use `manual=True` for intentional overlap after checking your composition. Bounds and a walkable entrance still apply. Set `include_air=False` to preserve the surrounding terrain unless the source needs to clear a room. Export chests, entities, water and other special features separately through supported chapter systems. Unsupported data produces an error rather than a partially imported structure.
+
+The terrain sampler supports seeded elevation, rough island shores and material palettes. The composer supports bounded passage carving and level cardinal bridges. Use a declared water volume wherever players will see, cross or swim in water. Author cliffs, beaches, winding rivers, forests, tall interiors and other detailed forms with original imports and deliberate local edits. A generated road follows existing walkable surfaces. Change the terrain or add a bridge or stairs first when the route has no walkable connection.
+
+Add optional `navigation.json` next to the scenario. This example checks a connection after the objective with the stable ID `unbolt_castle_gate` is solved.
+
+```json
+{
+  "landmarks": [
+    {"id": "village", "at": {"x": 14, "y": 10, "z": 12}},
+    {"id": "castle", "at": {"x": 31, "y": 13, "z": 42}, "after": "unbolt_castle_gate"}
+  ],
+  "links": [{"from": "village", "to": "castle", "after": "unbolt_castle_gate"}]
+}
+```
+
+The validator applies the chapter's scripted gate edits as objectives complete. The graph checks server-style walking and steps against the resulting block layout. It cannot judge visual guidance or predict every vanilla and modded mob navigation decision. Check each route at eye level in the game. Walk it unassisted with a player who has never seen the map. Keep a ground-level entrance view, an interior view and a wide view.
+
+Run `PYTHONPATH=tools python tools/fixtures/map_lab.py` after installing `nbtlib` as documented above. The demo exports an original medieval wayhouse as Java NBT and a small sci-fi airlock as Sponge v3. Both exercise the same placement and walkability checks. Results are under `build/map-lab`.
+
+## Managed bosses and scene timing
+
+Set `"managed": true` in a boss objective’s `boss` definition to opt in to telegraphed, bounded boss state management. Archived scenarios continue to use their pinned definitions. Start phases at `healthAtMost: 1`, then add decreasing thresholds such as `0.45`. Each phase has an `attacks` array and may have an `entrance`. A sample attack is below.
+
+```json
+{"kind": "charge", "cooldown": 100, "windup": 30, "range": 8,
+ "width": 1.4, "damage": 4, "warning": "Step away from the marked lane."}
+```
+
+Supported managed patterns include `sweep`, `slam`, `shockwave`, `charge`, `leap`, `volley`, `beam`, `blast`, and the existing `burst`, `mark`, `fan` and `lane`. All timing is in ticks. Width is the half angle in degrees for sweeps and fans, the half width in blocks for directional lanes, and zero for radial attacks. Use `recovery` for the post-attack opening and `leash` for the boss's distance from its home. The fight aims attacks during windup and resolves them using the selected pattern. Train players to read each warning before combining moves. Use the current Kingdom `scenario.json` for a working two-phase configuration. Design additional boss patterns only when the built-in behaviors cannot express the attack. Add them to the runtime execution, outline, data validation and tests together.
+
+An intro or phase moment can specify `ticks`, `look`, `pose`, `dialogue` and `camera`. The moment must last at least as long as its camera timeline. A scene supports these optional presentation fields and timed cues.
+
+```json
+{
+  "audienceRadius": 16,
+  "letterbox": 11,
+  "fade": 6,
+  "frames": [
+    {"tick": 0, "x": 20, "y": 10, "z": 30, "yaw": 0, "pitch": 0, "fov": 72},
+    {"tick": 60, "x": 22, "y": 10, "z": 35, "yaw": 15, "pitch": 4,
+     "fov": 54, "track": "boss", "easing": "cut"}
+  ],
+  "cues": [{"tick": 20, "kind": "pose", "actor": "boss", "pose": "idle"}]
+}
+```
+
+Valid cue kinds are `pose`, `move`, `voice`, `sound`, `music` and `particle`. Actors use their scenario IDs, with `boss` in the boss context. Use `at` for a destination or positional effect, `asset` for a registered sound or simple particle, and `line` for a voiced dialogue object. Available presets cover character movement and gestures, including `idle`, `signal`, `kneel`, `guard`, `cast`, `talk` and `seated` where applicable. Players can skip the local camera with Backspace. Scheduled cues still run for the encounter. Keep the camera local and several blocks clear of walls. Review occlusion, framing, held items, captions and HUD restoration from both clients with appropriate player consent.
+
+## Portals, dialogue and atmosphere
+
+Set optional `manifest.portal.style` fields `theme`, `color`, `scale` and `speed`. Themes are `arcane`, `tech`, `rift`, `cosmic`, `haunted` and `elemental`. Use a six-digit hex color including the leading `#`. The visual scale is 0.75–1.35 and the animation speed is 0.35–2.5. Gate placement searches loaded terrain with walkable ground, enough headroom, approach space and a safe adjacent NPC position.
+
+Use short recorded lines and time captions against the final Ogg files. A clear sentence should tell players what to do before asking them to interact. Prefer short dialogue turns and reserve priority interruptions for the current action. Journal instructions remain available through `/fa journal`. Players can adjust `subtitleScale`, `subtitleOpacity`, `voiceGain` and `musicGain` in `config/forever_adventures-client.toml`. Enable `conversationHistory` for local F8 history. `portalDetail = 0` uses a minimal gateway fallback and `authoredFog = false` opts out of chapter fog.
+
+Optional `manifest.atmosphere` supplies local fog. Optional scenario `music.combat` and `music.boss` choose chapter-specific audio in combat. Register actual audio assets and check their licensing. This build uses shared vanilla sky, weather and time within the adventure dimension.
+
+## Reauthoring a published chapter
+
+The new Forgotten Kingdom demonstrates a full replacement under an existing chapter ID. Archive the currently published definition before editing. Keep the archive's referenced textures, actor rigs, dialogue and all soundtrack IDs. Give the new dialogue and looks fresh resource IDs. Keep the trophy's identity and display name when its meaning stays the same.
+
+Keep the premise and the first-turn player motivation in the authoring brief. Design the route, sightlines and required gates first. Design each landmark from player height. Use original NBT template assets for buildings, with explicit entry anchors and solid approaches. Give timed controls distinct labels and a rehearsal opportunity before the challenge. A `navigation.json` landmark can set `locked: true` with its `after` objective. The validator then checks the landmark is unreachable before that objective and reachable afterwards. Use this on genuinely closed routes.
+
+Authors can export original Java NBT from a block plan with `write_java_structure` in `tools/structure_import.py`. Keep the exported geometry alongside the recipe. A chapter can supply `navigation()` and `tests(chapter)` to emit its data and assertions during authoring. A manifest may set `startYaw` between −180 and 180 degrees so first-time arrivals face the authored approach. A timed `relay` may use the same named controls as `attune`. A managed boss moment may change `scale` from 0.8 to 1.7 along with its look or pose. Test the model's clearance at each size.
+
+Use `SCORES` in the authoring recipe for separate exploration, combat and boss score recipes. The audio tool resolves new and archived score IDs. To build the source tree, use the three commands below after configuring Kokoro and the authoring dependencies.
+
+```bash
+python3 tools/author_chapter.py forgotten_kingdom
+python3 tools/chapter_media.py forgotten_kingdom
+python3 tools/package_release.py
+```
+
+The package tool takes the artifact's version from `gradle.properties`. Check that a new reservation in a disposable test world uses the current definition hash. An existing saved adventure continues to use its pinned definition.
+
+## River March construction and encounter schema
+
+Set `connectBlocks` on a new manifest to resolve pane, bar, fence and stair connections against the assembled blueprint. Omit it on older revisions to preserve their existing block states. The authoring `Composer.place(..., mirror=True)` mirrors a structure and its entrance on local X before rotating. In `architecture.json`, name the structures and list their `windows`, `roofs` and `approaches` as pairs of `from` and `to` points. The checker reports incomplete frames, detached roof cells and inaccessible approaches. Author suspended features outside the roof volume when they are intentional.
+
+`Occupancy.reserve(name, Volume(...))` reserves a footprint or set volume. `Occupancy.tree` accepts a complete trunk and canopy only over eligible soil with room for the whole tree. Set aside road, doorway and roof volumes before planting. The River March recipe demonstrates supported gables, a bridge without underwater piers, and an outer landscape. A horizontal size up to 448 fits the existing 512-block stride, and the write budget is 720,000. Chapter generation and cleanup still run through the configured per-tick scheduler. Use sparse backing for distant scenery and check server cost on a representative deployment.
+
+Use `water_feature` with a sequence of `Volume` instances, stable solid lining, and source coordinates. Write the returned basin volumes into manifest `basins`. Each wet cell must be explicit water or air, and every side and bottom neighbor must be another wet cell or a stable full-collision dry block. Mark all possible receiving cells for flowing water. Keep scripted terrain edits outside the fluid volume and its lining. The engine builds lining first, confines spread from owned water, then plugs and clears during cleanup. This schema supports free water sources and flowing water. Lava, waterlogged blueprints and modded fluids fail validation.
+
+For an animated portcullis, define one existing `open` box containing iron bars and add `"motion":{"ticks":60}` to the goal. Reserve an equally tall air shaft immediately above the closed frame using explicit `air` entries. Mount solid side posts and a lintel outside the shaft. A cutscene begins with the lift. The rows keep their real block collision as they rise. On restart, the journaled goal is reapplied to the open state. Other physical door and bridge types require a future motion implementation.
+
+For a mandatory voiced talk goal, set `proximity` from 2 to 10 and give it an `outcome` recording. The NPC speaks once per session after a party member has both line of sight and the configured distance. The next goal advances after the recording duration. Leave `proximity` absent for right-click discussions and optional interactions. The current chapter reuses its original Kokoro recordings and the actor's nearby dialogue overlay.
+
+Use `habitats` in the scenario for ambient vanilla animals. Each entry has `id`, `type`, `at`, `radius` and `activation`. Keep land creatures on walkable ground far from doors and encounter lanes. Put aquatic types in an owned basin. There are up to 24 authored spawns. Valid types include rabbit, sheep, cow, fox, cod and salmon. These entities cannot be bred, harvested, or allowed to grief authored blocks through vanilla behavior.
+
+A managed boss may set `precision: true`. Give each look its clip definitions in `assets/actor_models/<look>.json` under `animations`. A clip has `tracks`, one per selected joint. A track has ordered `keys` with normalized `at` from 0 to 1 and rotation angles `pitch`, `yaw` and `roll` in degrees. The engine requests `<attack>_windup` and `<attack>_impact`; `animation` on an attack can supply a different prefix. `combo` executes two timed, alternating sword arcs. An introduction or phase moment may set `animation`, `lift` in blocks, and `transform` with the scene's permitted decorations. Declare and validate the open vertical space above the boss. Reapply the intended restored materials in the boss objective's `decorate` list.

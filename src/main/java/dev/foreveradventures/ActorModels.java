@@ -28,15 +28,20 @@ final class ActorModels {
     private static final Set<String> JOINTS = Set.of("head", "body", "right_arm", "left_arm", "right_leg", "left_leg");
     private static final ResourceLocation FALLBACK = ForeverAdventures.id(TEXTURE + "knight.png");
     private Map<String, List<Part>> models = Map.of();
+    private Map<String, Map<String, Clip>> animations = Map.of();
     private Set<String> skins = Set.of();
 
     private record Box(String joint, int u, int v, int x, int y, int z, int width, int height, int depth) {}
-    private record Asset(List<Box> boxes) {}
+    private record Key(float at, float pitch, float yaw, float roll) {}
+    private record Track(String joint, List<Key> keys) {}
+    private record Clip(List<Track> tracks) {}
+    private record Asset(List<Box> boxes, Map<String, Clip> animations) {}
     private record Part(String joint, ModelPart model) {}
 
     void register(RegisterClientReloadListenersEvent event) {
         event.registerReloadListener((net.minecraft.server.packs.resources.ResourceManagerReloadListener) manager -> {
             Map<String, List<Part>> loaded = new HashMap<>();
+            Map<String, Map<String, Clip>> clips = new HashMap<>();
             Set<String> textures = new HashSet<>();
             for (var location : manager.listResources("textures/entity/actor", key ->
                 key.getNamespace().equals(ForeverAdventures.ID) && key.getPath().endsWith(".png")).keySet()) {
@@ -50,14 +55,59 @@ final class ActorModels {
                         if (!textures.contains(name)) throw new IllegalArgumentException("Missing model texture");
                         var definition = gson.fromJson(reader, Asset.class);
                         loaded.put(name, bake(definition));
+                        clips.put(name, validated(definition.animations));
                     } catch (RuntimeException | java.io.IOException failure) {
                         ForeverAdventures.LOG.warn("Could not load character model {}", key, failure);
                     }
                 });
             skins = Set.copyOf(textures);
             models = Map.copyOf(loaded);
+            animations = Map.copyOf(clips);
             ForeverAdventures.LOG.info("Loaded {} custom adventure actor models", models.size());
         });
+    }
+
+    private static Map<String, Clip> validated(Map<String, Clip> clips) {
+        if (clips == null) return Map.of();
+        if (clips.size() > 32) throw new IllegalArgumentException("Too many actor animations");
+        clips.forEach((name, clip) -> {
+            if (!Scenario.key(name) || clip == null || clip.tracks == null
+                || clip.tracks.isEmpty() || clip.tracks.size() > JOINTS.size()) throw new IllegalArgumentException("Invalid clip " + name);
+            Set<String> joints = new HashSet<>();
+            for (Track track : clip.tracks) {
+                if (track == null || !JOINTS.contains(track.joint) || !joints.add(track.joint)
+                    || track.keys == null || track.keys.size() < 2 || track.keys.size() > 20
+                    || track.keys.getFirst().at != 0 || track.keys.getLast().at != 1) throw new IllegalArgumentException("Invalid joint track");
+                float previous = -1;
+                for (Key key : track.keys) {
+                    if (!(key.at > previous && key.at <= 1 && Math.abs(key.pitch) <= 180
+                        && Math.abs(key.yaw) <= 180 && Math.abs(key.roll) <= 180)) throw new IllegalArgumentException("Invalid joint keyframe");
+                    previous = key.at;
+                }
+            }
+        });
+        return Map.copyOf(clips);
+    }
+
+    void animate(HumanoidModel<AdventureNpc> model, AdventureNpc actor, float partial) {
+        var clip = animations.getOrDefault(actor.look(), Map.of()).get(actor.animation());
+        if (clip == null) return;
+        float time = actor.animationProgress(partial);
+        if (time >= 1) return;
+        for (var track : clip.tracks) {
+            for (int i = 1; i < track.keys.size(); i++) {
+                Key next = track.keys.get(i);
+                if (time > next.at) continue;
+                Key previous = track.keys.get(i - 1);
+                float ease = (time - previous.at) / (next.at - previous.at);
+                var bone = joint(model, track.joint);
+                var rad = net.minecraft.util.Mth.DEG_TO_RAD;
+                bone.xRot = net.minecraft.util.Mth.lerp(ease, previous.pitch, next.pitch) * rad;
+                bone.yRot = net.minecraft.util.Mth.lerp(ease, previous.yaw, next.yaw) * rad;
+                bone.zRot = net.minecraft.util.Mth.lerp(ease, previous.roll, next.roll) * rad;
+                break;
+            }
+        }
     }
 
     ResourceLocation texture(AdventureNpc actor) {

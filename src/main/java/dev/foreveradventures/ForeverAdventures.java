@@ -38,6 +38,7 @@ public final class ForeverAdventures {
         NeoForge.EVENT_BUS.addListener(AdventureEvents::breakBlock);
         NeoForge.EVENT_BUS.addListener(AdventureEvents::placeBlock);
         NeoForge.EVENT_BUS.addListener(AdventureEvents::explosion);
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, AdventureEvents::mobGrief);
         NeoForge.EVENT_BUS.addListener(AdventureEvents::damage);
         NeoForge.EVENT_BUS.addListener(AdventureEvents::death);
         NeoForge.EVENT_BUS.addListener(AdventureEvents::drops);

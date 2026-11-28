@@ -2,6 +2,7 @@
 """Generate authored structure placements, manifest, scenario and chapter illustration."""
 import argparse
 import runpy
+import sys
 from assemble_chapters import ROOT, write
 from collections import defaultdict
 
@@ -150,9 +151,18 @@ class Chapter:
         self.scenario.update(trophy=trophy, score=score, scoreTicks=960)
 
 
+def load_author(folder):
+    """Run a chapter recipe with its local companion modules available."""
+    sys.path.insert(0, str(folder))
+    try:
+        return runpy.run_path(str(folder / 'author.py'))
+    finally:
+        sys.path.pop(0)
+
+
 def generate(key):
     folder = ROOT / 'chapters' / key
-    source = runpy.run_path(str(folder / 'author.py'))
+    source = load_author(folder)
     if key != source['ID']:
         raise ValueError(f'Authoring ID differs from folder: {key}')
     layout = Layout()
@@ -165,6 +175,12 @@ def generate(key):
     write(folder / 'manifest.json', chapter.metadata)
     write(folder / 'layout.json', layout.boxes)
     write(folder / 'scenario.json', chapter.scenario)
+    if 'navigation' in source:
+        write(folder / 'navigation.json', source['navigation']())
+    if 'architecture' in source:
+        write(folder / 'architecture.json', source['architecture']())
+    if 'tests' in source:
+        write(folder / 'tests.json', source['tests'](chapter))
     artwork = folder / 'assets' / 'textures' / 'chapter' / (key + '.png')
     artwork.parent.mkdir(parents=True, exist_ok=True)
     source['artwork']().save(artwork)

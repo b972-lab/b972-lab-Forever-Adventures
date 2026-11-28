@@ -1,0 +1,111 @@
+{
+  "landmarks": [
+    {
+      "id": "pass",
+      "at": {
+        "x": 211,
+        "y": 12,
+        "z": 257
+      }
+    },
+    {
+      "id": "market",
+      "at": {
+        "x": 182,
+        "y": 10,
+        "z": 229
+      }
+    },
+    {
+      "id": "south_landing",
+      "at": {
+        "x": 164,
+        "y": 10,
+        "z": 207
+      }
+    },
+    {
+      "id": "north_landing",
+      "at": {
+        "x": 164,
+        "y": 10,
+        "z": 190
+      },
+      "after": "open_the_causeway",
+      "locked": true
+    },
+    {
+      "id": "watch",
+      "at": {
+        "x": 186,
+        "y": 12,
+        "z": 177
+      },
+      "after": "break_the_ambush_at_the_orchard"
+    },
+    {
+      "id": "foregate",
+      "at": {
+        "x": 219,
+        "y": 15,
+        "z": 164
+      },
+      "after": "light_the_watch_signal"
+    },
+    {
+      "id": "courtyard",
+      "at": {
+        "x": 219,
+        "y": 15,
+        "z": 158
+      },
+      "after": "raise_the_fortress_gate",
+      "locked": true
+    },
+    {
+      "id": "throne",
+      "at": {
+        "x": 221,
+        "y": 19,
+        "z": 134
+      },
+      "after": "open_the_audience_hall",
+      "locked": true
+    }
+  ],
+  "links": [
+    {
+      "from": "pass",
+      "to": "market"
+    },
+    {
+      "from": "market",
+      "to": "south_landing"
+    },
+    {
+      "from": "south_landing",
+      "to": "north_landing",
+      "after": "open_the_causeway"
+    },
+    {
+      "from": "north_landing",
+      "to": "watch",
+      "after": "break_the_ambush_at_the_orchard"
+    },
+    {
+      "from": "watch",
+      "to": "foregate",
+      "after": "light_the_watch_signal"
+    },
+    {
+      "from": "foregate",
+      "to": "courtyard",
+      "after": "raise_the_fortress_gate"
+    },
+    {
+      "from": "courtyard",
+      "to": "throne",
+      "after": "open_the_audience_hall"
+    }
+  ]
+}

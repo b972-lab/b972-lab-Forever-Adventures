@@ -1,0 +1,1804 @@
+{
+  "boxes": [
+    {
+      "joint": "head",
+      "u": 0,
+      "v": 32,
+      "x": -5,
+      "y": -9,
+      "z": -5,
+      "width": 10,
+      "height": 3,
+      "depth": 10
+    },
+    {
+      "joint": "head",
+      "u": 0,
+      "v": 32,
+      "x": -5,
+      "y": -14,
+      "z": -4,
+      "width": 2,
+      "height": 5,
+      "depth": 2
+    },
+    {
+      "joint": "head",
+      "u": 0,
+      "v": 32,
+      "x": 3,
+      "y": -14,
+      "z": -4,
+      "width": 2,
+      "height": 5,
+      "depth": 2
+    },
+    {
+      "joint": "head",
+      "u": 0,
+      "v": 32,
+      "x": -1,
+      "y": -17,
+      "z": 1,
+      "width": 2,
+      "height": 8,
+      "depth": 2
+    },
+    {
+      "joint": "left_arm",
+      "u": 0,
+      "v": 32,
+      "x": -2,
+      "y": -3,
+      "z": -4,
+      "width": 8,
+      "height": 5,
+      "depth": 8
+    },
+    {
+      "joint": "right_arm",
+      "u": 0,
+      "v": 32,
+      "x": -6,
+      "y": -3,
+      "z": -4,
+      "width": 8,
+      "height": 5,
+      "depth": 8
+    },
+    {
+      "joint": "body",
+      "u": 0,
+      "v": 32,
+      "x": -7,
+      "y": 2,
+      "z": 3,
+      "width": 14,
+      "height": 17,
+      "depth": 2
+    },
+    {
+      "joint": "body",
+      "u": 0,
+      "v": 32,
+      "x": -5,
+      "y": 3,
+      "z": -4,
+      "width": 10,
+      "height": 9,
+      "depth": 2
+    },
+    {
+      "joint": "left_arm",
+      "u": 0,
+      "v": 32,
+      "x": 1,
+      "y": -2,
+      "z": -3,
+      "width": 7,
+      "height": 5,
+      "depth": 4
+    },
+    {
+      "joint": "right_arm",
+      "u": 0,
+      "v": 32,
+      "x": -8,
+      "y": -2,
+      "z": -3,
+      "width": 7,
+      "height": 5,
+      "depth": 4
+    },
+    {
+      "joint": "body",
+      "u": 0,
+      "v": 32,
+      "x": -9,
+      "y": 0,
+      "z": 3,
+      "width": 18,
+      "height": 6,
+      "depth": 2
+    },
+    {
+      "joint": "body",
+      "u": 0,
+      "v": 32,
+      "x": -7,
+      "y": 7,
+      "z": 3,
+      "width": 14,
+      "height": 14,
+      "depth": 2
+    },
+    {
+      "joint": "head",
+      "u": 0,
+      "v": 32,
+      "x": -7,
+      "y": -12,
+      "z": -4,
+      "width": 3,
+      "height": 6,
+      "depth": 2
+    },
+    {
+      "joint": "head",
+      "u": 0,
+      "v": 32,
+      "x": 4,
+      "y": -12,
+      "z": -4,
+      "width": 3,
+      "height": 6,
+      "depth": 2
+    }
+  ],
+  "animations": {
+    "awakening": {
+      "tracks": [
+        {
+          "joint": "body",
+          "keys": [
+            {
+              "at": 0,
+              "pitch": 24,
+              "yaw": 0,
+              "roll": 0
+            },
+            {
+              "at": 0.29,
+              "pitch": -12,
+              "yaw": 2,
+              "roll": -7
+            },
+            {
+              "at": 0.68,
+              "pitch": -17,
+              "yaw": -5,
+              "roll": 4
+            },
+            {
+              "at": 1,
+              "pitch": 15,
+              "yaw": 0,
+              "roll": 0
+            }
+          ]
+        },
+        {
+          "joint": "right_arm",
+          "keys": [
+            {
+              "at": 0,
+              "pitch": -20,
+              "yaw": 0,
+              "roll": -16
+            },
+            {
+              "at": 0.3,
+              "pitch": -65,
+              "yaw": -32,
+              "roll": -65
+            },
+            {
+              "at": 0.65,
+              "pitch": -114,
+              "yaw": -45,
+              "roll": -49
+            },
+            {
+              "at": 1,
+              "pitch": -23,
+              "yaw": 0,
+              "roll": 0
+            }
+          ]
+        },
+        {
+          "joint": "left_arm",
+          "keys": [
+            {
+              "at": 0,
+              "pitch": -20,
+              "yaw": 0,
+              "roll": 16
+            },
+            {
+              "at": 0.3,
+              "pitch": -65,
+              "yaw": 32,
+              "roll": 65
+            },
+            {
+              "at": 0.65,
+              "pitch": -110,
+              "yaw": 45,
+              "roll": 47
+            },
+            {
+              "at": 1,
+              "pitch": -23,
+              "yaw": 0,
+              "roll": 0
+            }
+          ]
+        },
+        {
+          "joint": "head",
+          "keys": [
+            {
+              "at": 0,
+              "pitch": 28,
+              "yaw": 0,
+              "roll": 0
+            },
+            {
+              "at": 0.4,
+              "pitch": -18,
+              "yaw": 7,
+              "roll": 0
+            },
+            {
+              "at": 0.71,
+              "pitch": -9,
+              "yaw": -8,
+              "roll": 0
+            },
+            {
+              "at": 1,
+              "pitch": 8,
+              "yaw": 0,
+              "roll": 0
+            }
+          ]
+        },
+        {
+          "joint": "right_leg",
+          "keys": [
+            {
+              "at": 0,
+              "pitch": -80,
+              "yaw": 0,
+              "roll": 4
+            },
+            {
+              "at": 0.34,
+              "pitch": 10,
+              "yaw": 0,
+              "roll": 13
+            },
+            {
+              "at": 0.7,
+              "pitch": 19,
+              "yaw": 0,
+              "roll": 4
+            },
+            {
+              "at": 1,
+              "pitch": 4,
+              "yaw": 0,
+              "roll": 0
+            }
+          ]
+        },
+        {
+          "joint": "left_leg",
+          "keys": [
+            {
+              "at": 0,
+              "pitch": -80,
+              "yaw": 0,
+              "roll": -4
+            },
+            {
+              "at": 0.34,
+              "pitch": 18,
+              "yaw": 0,
+              "roll": -12
+            },
+            {
+              "at": 0.7,
+              "pitch": 10,
+              "yaw": 0,
+              "roll": -4
+            },
+            {
+              "at": 1,
+              "pitch": -4,
+              "yaw": 0,
+              "roll": 0
+            }
+          ]
+        }
+      ]
+    },
+    "sweep_windup": {
+      "tracks": [
+        {
+          "joint": "body",
+          "keys": [
+            {
+              "at": 0,
+              "pitch": 3,
+              "yaw": 0,
+              "roll": 0
+            },
+            {
+              "at": 0.48,
+              "pitch": -10,
+              "yaw": -30,
+              "roll": 5
+            },
+            {
+              "at": 1,
+              "pitch": 3,
+              "yaw": -62,
+              "roll": 7
+            }
+          ]
+        },
+        {
+          "joint": "right_arm",
+          "keys": [
+            {
+              "at": 0,
+              "pitch": -35,
+              "yaw": 0,
+              "roll": 0
+            },
+            {
+              "at": 0.5,
+              "pitch": -65,
+              "yaw": -34,
+              "roll": -25
+            },
+            {
+              "at": 1,
+              "pitch": -95,
+              "yaw": -83,
+              "roll": -32
+            }
+          ]
+        },
+        {
+          "joint": "left_arm",
+          "keys": [
+            {
+              "at": 0,
+              "pitch": 0,
+              "yaw": 0,
+              "roll": 0
+            },
+            {
+              "at": 0.5,
+              "pitch": -25,
+              "yaw": 18,
+              "roll": 22
+            },
+            {
+              "at": 1,
+              "pitch": -32,
+              "yaw": 15,
+              "roll": 17
+            }
+          ]
+        }
+      ]
+    },
+    "sweep_impact": {
+      "tracks": [
+        {
+          "joint": "body",
+          "keys": [
+            {
+              "at": 0,
+              "pitch": 5,
+              "yaw": -62,
+              "roll": 7
+            },
+            {
+              "at": 0.51,
+              "pitch": 12,
+              "yaw": 2,
+              "roll": -12
+            },
+            {
+              "at": 1,
+              "pitch": 19,
+              "yaw": 61,
+              "roll": -4
+            }
+          ]
+        },
+        {
+          "joint": "right_arm",
+          "keys": [
+            {
+              "at": 0,
+              "pitch": -95,
+              "yaw": -83,
+              "roll": -32
+            },
+            {
+              "at": 0.52,
+              "pitch": -103,
+              "yaw": -4,
+              "roll": -5
+            },
+            {
+              "at": 1,
+              "pitch": -62,
+              "yaw": 70,
+              "roll": 13
+            }
+          ]
+        },
+        {
+          "joint": "left_arm",
+          "keys": [
+            {
+              "at": 0,
+              "pitch": -32,
+              "yaw": 15,
+              "roll": 17
+            },
+            {
+              "at": 0.55,
+              "pitch": -43,
+              "yaw": -5,
+              "roll": 22
+            },
+            {
+              "at": 1,
+              "pitch": -44,
+              "yaw": -29,
+              "roll": 20
+            }
+          ]
+        }
+      ]
+    },
+    "combo_windup": {
+      "tracks": [
+        {
+          "joint": "body",
+          "keys": [
+            {
+              "at": 0,
+              "pitch": 3,
+              "yaw": 0,
+              "roll": 0
+            },
+            {
+              "at": 0.48,
+              "pitch": -10,
+              "yaw": -30,
+              "roll": 5
+            },
+            {
+              "at": 1,
+              "pitch": 3,
+              "yaw": -62,
+              "roll": 7
+            }
+          ]
+        },
+        {
+          "joint": "right_arm",
+          "keys": [
+            {
+              "at": 0,
+              "pitch": -35,
+              "yaw": 0,
+              "roll": 0
+            },
+            {
+              "at": 0.5,
+              "pitch": -65,
+              "yaw": -34,
+              "roll": -25
+            },
+            {
+              "at": 1,
+              "pitch": -95,
+              "yaw": -83,
+              "roll": -32
+            }
+          ]
+        },
+        {
+          "joint": "left_arm",
+          "keys": [
+            {
+              "at": 0,
+              "pitch": 0,
+              "yaw": 0,
+              "roll": 0
+            },
+            {
+              "at": 0.5,
+              "pitch": -25,
+              "yaw": 18,
+              "roll": 22
+            },
+            {
+              "at": 1,
+              "pitch": -32,
+              "yaw": 15,
+              "roll": 17
+            }
+          ]
+        }
+      ]
+    },
+    "combo_impact": {
+      "tracks": [
+        {
+          "joint": "body",
+          "keys": [
+            {
+              "at": 0,
+              "pitch": 5,
+              "yaw": -62,
+              "roll": 7
+            },
+            {
+              "at": 0.49,
+              "pitch": 15,
+              "yaw": 61,
+              "roll": -4
+            },
+            {
+              "at": 1,
+              "pitch": 19,
+              "yaw": -52,
+              "roll": 4
+            }
+          ]
+        },
+        {
+          "joint": "right_arm",
+          "keys": [
+            {
+              "at": 0,
+              "pitch": -95,
+              "yaw": -83,
+              "roll": -32
+            },
+            {
+              "at": 0.49,
+              "pitch": -87,
+              "yaw": 70,
+              "roll": 13
+            },
+            {
+              "at": 1,
+              "pitch": -64,
+              "yaw": -69,
+              "roll": -10
+            }
+          ]
+        },
+        {
+          "joint": "left_arm",
+          "keys": [
+            {
+              "at": 0,
+              "pitch": -32,
+              "yaw": 15,
+              "roll": 17
+            },
+            {
+              "at": 0.49,
+              "pitch": -44,
+              "yaw": -29,
+              "roll": 20
+            },
+            {
+              "at": 1,
+              "pitch": -30,
+              "yaw": 15,
+              "roll": 9
+            }
+          ]
+        }
+      ]
+    },
+    "slam_windup": {
+      "tracks": [
+        {
+          "joint": "body",
+          "keys": [
+            {
+              "at": 0,
+              "pitch": 3,
+              "yaw": 0,
+              "roll": 0
+            },
+            {
+              "at": 0.68,
+              "pitch": -17,
+              "yaw": 0,
+              "roll": 0
+            },
+            {
+              "at": 1,
+              "pitch": -20,
+              "yaw": 0,
+              "roll": 0
+            }
+          ]
+        },
+        {
+          "joint": "right_arm",
+          "keys": [
+            {
+              "at": 0,
+              "pitch": -27,
+              "yaw": 0,
+              "roll": -6
+            },
+            {
+              "at": 0.63,
+              "pitch": -157,
+              "yaw": -18,
+              "roll": -19
+            },
+            {
+              "at": 1,
+              "pitch": -177,
+              "yaw": -8,
+              "roll": -12
+            }
+          ]
+        },
+        {
+          "joint": "left_arm",
+          "keys": [
+            {
+              "at": 0,
+              "pitch": -18,
+              "yaw": 0,
+              "roll": 9
+            },
+            {
+              "at": 0.63,
+              "pitch": -144,
+              "yaw": 14,
+              "roll": 19
+            },
+            {
+              "at": 1,
+              "pitch": -162,
+              "yaw": 10,
+              "roll": 16
+            }
+          ]
+        },
+        {
+          "joint": "head",
+          "keys": [
+            {
+              "at": 0,
+              "pitch": 0,
+              "yaw": 0,
+              "roll": 0
+            },
+            {
+              "at": 0.7,
+              "pitch": -19,
+              "yaw": 0,
+              "roll": 0
+            },
+            {
+              "at": 1,
+              "pitch": -15,
+              "yaw": 0,
+              "roll": 0
+            }
+          ]
+        }
+      ]
+    },
+    "slam_impact": {
+      "tracks": [
+        {
+          "joint": "body",
+          "keys": [
+            {
+              "at": 0,
+              "pitch": -16,
+              "yaw": 0,
+              "roll": 0
+            },
+            {
+              "at": 0.17,
+              "pitch": 46,
+              "yaw": 0,
+              "roll": 4
+            },
+            {
+              "at": 0.5,
+              "pitch": 55,
+              "yaw": 0,
+              "roll": 0
+            },
+            {
+              "at": 1,
+              "pitch": 14,
+              "yaw": 0,
+              "roll": 0
+            }
+          ]
+        },
+        {
+          "joint": "right_arm",
+          "keys": [
+            {
+              "at": 0,
+              "pitch": -164,
+              "yaw": -8,
+              "roll": -12
+            },
+            {
+              "at": 0.18,
+              "pitch": -68,
+              "yaw": 0,
+              "roll": -5
+            },
+            {
+              "at": 0.45,
+              "pitch": -46,
+              "yaw": 0,
+              "roll": -6
+            },
+            {
+              "at": 1,
+              "pitch": -30,
+              "yaw": 0,
+              "roll": -10
+            }
+          ]
+        },
+        {
+          "joint": "left_arm",
+          "keys": [
+            {
+              "at": 0,
+              "pitch": -152,
+              "yaw": 13,
+              "roll": 14
+            },
+            {
+              "at": 0.18,
+              "pitch": -62,
+              "yaw": 0,
+              "roll": 5
+            },
+            {
+              "at": 0.45,
+              "pitch": -42,
+              "yaw": 0,
+              "roll": 6
+            },
+            {
+              "at": 1,
+              "pitch": -28,
+              "yaw": 0,
+              "roll": 10
+            }
+          ]
+        }
+      ]
+    },
+    "shockwave_windup": {
+      "tracks": [
+        {
+          "joint": "body",
+          "keys": [
+            {
+              "at": 0,
+              "pitch": 3,
+              "yaw": 0,
+              "roll": 0
+            },
+            {
+              "at": 0.68,
+              "pitch": -17,
+              "yaw": 0,
+              "roll": 0
+            },
+            {
+              "at": 1,
+              "pitch": -20,
+              "yaw": 0,
+              "roll": 0
+            }
+          ]
+        },
+        {
+          "joint": "right_arm",
+          "keys": [
+            {
+              "at": 0,
+              "pitch": -27,
+              "yaw": 0,
+              "roll": -6
+            },
+            {
+              "at": 0.63,
+              "pitch": -157,
+              "yaw": -18,
+              "roll": -19
+            },
+            {
+              "at": 1,
+              "pitch": -177,
+              "yaw": -8,
+              "roll": -12
+            }
+          ]
+        },
+        {
+          "joint": "left_arm",
+          "keys": [
+            {
+              "at": 0,
+              "pitch": -18,
+              "yaw": 0,
+              "roll": 9
+            },
+            {
+              "at": 0.63,
+              "pitch": -144,
+              "yaw": 14,
+              "roll": 19
+            },
+            {
+              "at": 1,
+              "pitch": -162,
+              "yaw": 10,
+              "roll": 16
+            }
+          ]
+        },
+        {
+          "joint": "head",
+          "keys": [
+            {
+              "at": 0,
+              "pitch": 0,
+              "yaw": 0,
+              "roll": 0
+            },
+            {
+              "at": 0.7,
+              "pitch": -19,
+              "yaw": 0,
+              "roll": 0
+            },
+            {
+              "at": 1,
+              "pitch": -15,
+              "yaw": 0,
+              "roll": 0
+            }
+          ]
+        }
+      ]
+    },
+    "shockwave_impact": {
+      "tracks": [
+        {
+          "joint": "body",
+          "keys": [
+            {
+              "at": 0,
+              "pitch": -16,
+              "yaw": 0,
+              "roll": 0
+            },
+            {
+              "at": 0.17,
+              "pitch": 46,
+              "yaw": 0,
+              "roll": 4
+            },
+            {
+              "at": 0.5,
+              "pitch": 55,
+              "yaw": 0,
+              "roll": 0
+            },
+            {
+              "at": 1,
+              "pitch": 14,
+              "yaw": 0,
+              "roll": 0
+            }
+          ]
+        },
+        {
+          "joint": "right_arm",
+          "keys": [
+            {
+              "at": 0,
+              "pitch": -164,
+              "yaw": -8,
+              "roll": -12
+            },
+            {
+              "at": 0.18,
+              "pitch": -68,
+              "yaw": 0,
+              "roll": -5
+            },
+            {
+              "at": 0.45,
+              "pitch": -46,
+              "yaw": 0,
+              "roll": -6
+            },
+            {
+              "at": 1,
+              "pitch": -30,
+              "yaw": 0,
+              "roll": -10
+            }
+          ]
+        },
+        {
+          "joint": "left_arm",
+          "keys": [
+            {
+              "at": 0,
+              "pitch": -152,
+              "yaw": 13,
+              "roll": 14
+            },
+            {
+              "at": 0.18,
+              "pitch": -62,
+              "yaw": 0,
+              "roll": 5
+            },
+            {
+              "at": 0.45,
+              "pitch": -42,
+              "yaw": 0,
+              "roll": 6
+            },
+            {
+              "at": 1,
+              "pitch": -28,
+              "yaw": 0,
+              "roll": 10
+            }
+          ]
+        }
+      ]
+    },
+    "charge_windup": {
+      "tracks": [
+        {
+          "joint": "body",
+          "keys": [
+            {
+              "at": 0,
+              "pitch": 0,
+              "yaw": 0,
+              "roll": 0
+            },
+            {
+              "at": 0.9,
+              "pitch": 35,
+              "yaw": 3,
+              "roll": 0
+            },
+            {
+              "at": 1,
+              "pitch": 36,
+              "yaw": 0,
+              "roll": 0
+            }
+          ]
+        },
+        {
+          "joint": "right_arm",
+          "keys": [
+            {
+              "at": 0,
+              "pitch": -20,
+              "yaw": 0,
+              "roll": 0
+            },
+            {
+              "at": 0.9,
+              "pitch": -115,
+              "yaw": 8,
+              "roll": -30
+            },
+            {
+              "at": 1,
+              "pitch": -128,
+              "yaw": 6,
+              "roll": -38
+            }
+          ]
+        },
+        {
+          "joint": "left_leg",
+          "keys": [
+            {
+              "at": 0,
+              "pitch": 4,
+              "yaw": 0,
+              "roll": 0
+            },
+            {
+              "at": 0.9,
+              "pitch": 36,
+              "yaw": 0,
+              "roll": 0
+            },
+            {
+              "at": 1,
+              "pitch": 32,
+              "yaw": 0,
+              "roll": 0
+            }
+          ]
+        }
+      ]
+    },
+    "charge_impact": {
+      "tracks": [
+        {
+          "joint": "body",
+          "keys": [
+            {
+              "at": 0,
+              "pitch": 36,
+              "yaw": 0,
+              "roll": 0
+            },
+            {
+              "at": 0.34,
+              "pitch": 44,
+              "yaw": 0,
+              "roll": 0
+            },
+            {
+              "at": 1,
+              "pitch": 36,
+              "yaw": 0,
+              "roll": 0
+            }
+          ]
+        },
+        {
+          "joint": "right_arm",
+          "keys": [
+            {
+              "at": 0,
+              "pitch": -128,
+              "yaw": 6,
+              "roll": -38
+            },
+            {
+              "at": 0.4,
+              "pitch": -127,
+              "yaw": 16,
+              "roll": -25
+            },
+            {
+              "at": 1,
+              "pitch": -63,
+              "yaw": 5,
+              "roll": 0
+            }
+          ]
+        },
+        {
+          "joint": "right_leg",
+          "keys": [
+            {
+              "at": 0,
+              "pitch": -44,
+              "yaw": 0,
+              "roll": 0
+            },
+            {
+              "at": 0.35,
+              "pitch": -8,
+              "yaw": 0,
+              "roll": 0
+            },
+            {
+              "at": 0.68,
+              "pitch": 34,
+              "yaw": 0,
+              "roll": 0
+            },
+            {
+              "at": 1,
+              "pitch": -12,
+              "yaw": 0,
+              "roll": 0
+            }
+          ]
+        },
+        {
+          "joint": "left_leg",
+          "keys": [
+            {
+              "at": 0,
+              "pitch": 32,
+              "yaw": 0,
+              "roll": 0
+            },
+            {
+              "at": 0.35,
+              "pitch": -4,
+              "yaw": 0,
+              "roll": 0
+            },
+            {
+              "at": 0.68,
+              "pitch": -44,
+              "yaw": 0,
+              "roll": 0
+            },
+            {
+              "at": 1,
+              "pitch": 6,
+              "yaw": 0,
+              "roll": 0
+            }
+          ]
+        }
+      ]
+    },
+    "leap_windup": {
+      "tracks": [
+        {
+          "joint": "body",
+          "keys": [
+            {
+              "at": 0,
+              "pitch": 0,
+              "yaw": 0,
+              "roll": 0
+            },
+            {
+              "at": 0.9,
+              "pitch": 35,
+              "yaw": 3,
+              "roll": 0
+            },
+            {
+              "at": 1,
+              "pitch": 36,
+              "yaw": 0,
+              "roll": 0
+            }
+          ]
+        },
+        {
+          "joint": "right_arm",
+          "keys": [
+            {
+              "at": 0,
+              "pitch": -20,
+              "yaw": 0,
+              "roll": 0
+            },
+            {
+              "at": 0.9,
+              "pitch": -115,
+              "yaw": 8,
+              "roll": -30
+            },
+            {
+              "at": 1,
+              "pitch": -128,
+              "yaw": 6,
+              "roll": -38
+            }
+          ]
+        },
+        {
+          "joint": "left_leg",
+          "keys": [
+            {
+              "at": 0,
+              "pitch": 4,
+              "yaw": 0,
+              "roll": 0
+            },
+            {
+              "at": 0.9,
+              "pitch": 36,
+              "yaw": 0,
+              "roll": 0
+            },
+            {
+              "at": 1,
+              "pitch": 32,
+              "yaw": 0,
+              "roll": 0
+            }
+          ]
+        }
+      ]
+    },
+    "leap_impact": {
+      "tracks": [
+        {
+          "joint": "body",
+          "keys": [
+            {
+              "at": 0,
+              "pitch": 36,
+              "yaw": 0,
+              "roll": 0
+            },
+            {
+              "at": 0.34,
+              "pitch": 44,
+              "yaw": 0,
+              "roll": 0
+            },
+            {
+              "at": 1,
+              "pitch": 36,
+              "yaw": 0,
+              "roll": 0
+            }
+          ]
+        },
+        {
+          "joint": "right_arm",
+          "keys": [
+            {
+              "at": 0,
+              "pitch": -128,
+              "yaw": 6,
+              "roll": -38
+            },
+            {
+              "at": 0.4,
+              "pitch": -127,
+              "yaw": 16,
+              "roll": -25
+            },
+            {
+              "at": 1,
+              "pitch": -63,
+              "yaw": 5,
+              "roll": 0
+            }
+          ]
+        },
+        {
+          "joint": "right_leg",
+          "keys": [
+            {
+              "at": 0,
+              "pitch": -44,
+              "yaw": 0,
+              "roll": 0
+            },
+            {
+              "at": 0.35,
+              "pitch": -8,
+              "yaw": 0,
+              "roll": 0
+            },
+            {
+              "at": 0.68,
+              "pitch": 34,
+              "yaw": 0,
+              "roll": 0
+            },
+            {
+              "at": 1,
+              "pitch": -12,
+              "yaw": 0,
+              "roll": 0
+            }
+          ]
+        },
+        {
+          "joint": "left_leg",
+          "keys": [
+            {
+              "at": 0,
+              "pitch": 32,
+              "yaw": 0,
+              "roll": 0
+            },
+            {
+              "at": 0.35,
+              "pitch": -4,
+              "yaw": 0,
+              "roll": 0
+            },
+            {
+              "at": 0.68,
+              "pitch": -44,
+              "yaw": 0,
+              "roll": 0
+            },
+            {
+              "at": 1,
+              "pitch": 6,
+              "yaw": 0,
+              "roll": 0
+            }
+          ]
+        }
+      ]
+    },
+    "volley_windup": {
+      "tracks": [
+        {
+          "joint": "body",
+          "keys": [
+            {
+              "at": 0,
+              "pitch": 8,
+              "yaw": 0,
+              "roll": 0
+            },
+            {
+              "at": 0.5,
+              "pitch": -12,
+              "yaw": -16,
+              "roll": 0
+            },
+            {
+              "at": 1,
+              "pitch": -7,
+              "yaw": 9,
+              "roll": 6
+            }
+          ]
+        },
+        {
+          "joint": "right_arm",
+          "keys": [
+            {
+              "at": 0,
+              "pitch": -35,
+              "yaw": 0,
+              "roll": 0
+            },
+            {
+              "at": 0.63,
+              "pitch": -109,
+              "yaw": -42,
+              "roll": -44
+            },
+            {
+              "at": 1,
+              "pitch": -98,
+              "yaw": -32,
+              "roll": -25
+            }
+          ]
+        },
+        {
+          "joint": "left_arm",
+          "keys": [
+            {
+              "at": 0,
+              "pitch": -35,
+              "yaw": 0,
+              "roll": 0
+            },
+            {
+              "at": 0.63,
+              "pitch": -112,
+              "yaw": 44,
+              "roll": 41
+            },
+            {
+              "at": 1,
+              "pitch": -97,
+              "yaw": 29,
+              "roll": 22
+            }
+          ]
+        }
+      ]
+    },
+    "volley_impact": {
+      "tracks": [
+        {
+          "joint": "body",
+          "keys": [
+            {
+              "at": 0,
+              "pitch": -7,
+              "yaw": 9,
+              "roll": 6
+            },
+            {
+              "at": 0.26,
+              "pitch": 18,
+              "yaw": 0,
+              "roll": 0
+            },
+            {
+              "at": 1,
+              "pitch": 3,
+              "yaw": 0,
+              "roll": 0
+            }
+          ]
+        },
+        {
+          "joint": "right_arm",
+          "keys": [
+            {
+              "at": 0,
+              "pitch": -98,
+              "yaw": -32,
+              "roll": -25
+            },
+            {
+              "at": 0.23,
+              "pitch": -102,
+              "yaw": 2,
+              "roll": -10
+            },
+            {
+              "at": 1,
+              "pitch": -47,
+              "yaw": -5,
+              "roll": -4
+            }
+          ]
+        },
+        {
+          "joint": "left_arm",
+          "keys": [
+            {
+              "at": 0,
+              "pitch": -97,
+              "yaw": 29,
+              "roll": 22
+            },
+            {
+              "at": 0.23,
+              "pitch": -100,
+              "yaw": -2,
+              "roll": 9
+            },
+            {
+              "at": 1,
+              "pitch": -42,
+              "yaw": 5,
+              "roll": 4
+            }
+          ]
+        }
+      ]
+    },
+    "beam_windup": {
+      "tracks": [
+        {
+          "joint": "body",
+          "keys": [
+            {
+              "at": 0,
+              "pitch": 8,
+              "yaw": 0,
+              "roll": 0
+            },
+            {
+              "at": 0.5,
+              "pitch": -12,
+              "yaw": -16,
+              "roll": 0
+            },
+            {
+              "at": 1,
+              "pitch": -7,
+              "yaw": 9,
+              "roll": 6
+            }
+          ]
+        },
+        {
+          "joint": "right_arm",
+          "keys": [
+            {
+              "at": 0,
+              "pitch": -35,
+              "yaw": 0,
+              "roll": 0
+            },
+            {
+              "at": 0.63,
+              "pitch": -109,
+              "yaw": -42,
+              "roll": -44
+            },
+            {
+              "at": 1,
+              "pitch": -98,
+              "yaw": -32,
+              "roll": -25
+            }
+          ]
+        },
+        {
+          "joint": "left_arm",
+          "keys": [
+            {
+              "at": 0,
+              "pitch": -35,
+              "yaw": 0,
+              "roll": 0
+            },
+            {
+              "at": 0.63,
+              "pitch": -112,
+              "yaw": 44,
+              "roll": 41
+            },
+            {
+              "at": 1,
+              "pitch": -97,
+              "yaw": 29,
+              "roll": 22
+            }
+          ]
+        }
+      ]
+    },
+    "beam_impact": {
+      "tracks": [
+        {
+          "joint": "body",
+          "keys": [
+            {
+              "at": 0,
+              "pitch": -7,
+              "yaw": 9,
+              "roll": 6
+            },
+            {
+              "at": 0.26,
+              "pitch": 18,
+              "yaw": 0,
+              "roll": 0
+            },
+            {
+              "at": 1,
+              "pitch": 3,
+              "yaw": 0,
+              "roll": 0
+            }
+          ]
+        },
+        {
+          "joint": "right_arm",
+          "keys": [
+            {
+              "at": 0,
+              "pitch": -98,
+              "yaw": -32,
+              "roll": -25
+            },
+            {
+              "at": 0.23,
+              "pitch": -102,
+              "yaw": 2,
+              "roll": -10
+            },
+            {
+              "at": 1,
+              "pitch": -47,
+              "yaw": -5,
+              "roll": -4
+            }
+          ]
+        },
+        {
+          "joint": "left_arm",
+          "keys": [
+            {
+              "at": 0,
+              "pitch": -97,
+              "yaw": 29,
+              "roll": 22
+            },
+            {
+              "at": 0.23,
+              "pitch": -100,
+              "yaw": -2,
+              "roll": 9
+            },
+            {
+              "at": 1,
+              "pitch": -42,
+              "yaw": 5,
+              "roll": 4
+            }
+          ]
+        }
+      ]
+    },
+    "blast_windup": {
+      "tracks": [
+        {
+          "joint": "body",
+          "keys": [
+            {
+              "at": 0,
+              "pitch": 8,
+              "yaw": 0,
+              "roll": 0
+            },
+            {
+              "at": 0.5,
+              "pitch": -12,
+              "yaw": -16,
+              "roll": 0
+            },
+            {
+              "at": 1,
+              "pitch": -7,
+              "yaw": 9,
+              "roll": 6
+            }
+          ]
+        },
+        {
+          "joint": "right_arm",
+          "keys": [
+            {
+              "at": 0,
+              "pitch": -35,
+              "yaw": 0,
+              "roll": 0
+            },
+            {
+              "at": 0.63,
+              "pitch": -109,
+              "yaw": -42,
+              "roll": -44
+            },
+            {
+              "at": 1,
+              "pitch": -98,
+              "yaw": -32,
+              "roll": -25
+            }
+          ]
+        },
+        {
+          "joint": "left_arm",
+          "keys": [
+            {
+              "at": 0,
+              "pitch": -35,
+              "yaw": 0,
+              "roll": 0
+            },
+            {
+              "at": 0.63,
+              "pitch": -112,
+              "yaw": 44,
+              "roll": 41
+            },
+            {
+              "at": 1,
+              "pitch": -97,
+              "yaw": 29,
+              "roll": 22
+            }
+          ]
+        }
+      ]
+    },
+    "blast_impact": {
+      "tracks": [
+        {
+          "joint": "body",
+          "keys": [
+            {
+              "at": 0,
+              "pitch": -7,
+              "yaw": 9,
+              "roll": 6
+            },
+            {
+              "at": 0.26,
+              "pitch": 18,
+              "yaw": 0,
+              "roll": 0
+            },
+            {
+              "at": 1,
+              "pitch": 3,
+              "yaw": 0,
+              "roll": 0
+            }
+          ]
+        },
+        {
+          "joint": "right_arm",
+          "keys": [
+            {
+              "at": 0,
+              "pitch": -98,
+              "yaw": -32,
+              "roll": -25
+            },
+            {
+              "at": 0.23,
+              "pitch": -102,
+              "yaw": 2,
+              "roll": -10
+            },
+            {
+              "at": 1,
+              "pitch": -47,
+              "yaw": -5,
+              "roll": -4
+            }
+          ]
+        },
+        {
+          "joint": "left_arm",
+          "keys": [
+            {
+              "at": 0,
+              "pitch": -97,
+              "yaw": 29,
+              "roll": 22
+            },
+            {
+              "at": 0.23,
+              "pitch": -100,
+              "yaw": -2,
+              "roll": 9
+            },
+            {
+              "at": 1,
+              "pitch": -42,
+              "yaw": 5,
+              "roll": 4
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

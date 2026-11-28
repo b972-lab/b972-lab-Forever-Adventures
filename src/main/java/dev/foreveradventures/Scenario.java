@@ -6,13 +6,17 @@ import java.util.List;
 import java.util.Set;
 import static dev.foreveradventures.AdventureCatalog.*;
 
-record Scenario(List<Actor> actors, List<Goal> goals, List<Secret> secrets, String trophy, String score, int scoreTicks) {
-    record Actor(String id, String name, String look, Point at, boolean companion, Line greeting, Line lore, AdventureShop.Definition shop, Integer firstObjective) {}
+record Scenario(List<Actor> actors, List<Goal> goals, List<Secret> secrets, String trophy, String score, int scoreTicks, Music music,
+                List<Habitat> habitats) {
+    record Actor(String id, String name, String look, Point at, boolean companion, Line greeting, Line lore, AdventureShop.Definition shop, Integer firstObjective, Line approach, Integer approachRange) {}
+    record Music(String combat, String boss) {}
     record Line(String speaker, String text, String voice, int ticks) {}
-    record Enemy(String type, Point at, double health, String name, String look) {}
+    record Enemy(String type, Point at, double health, String name, String look, AdventureCombat.Definition combat) {}
+    record Habitat(String id, String type, Point at, int radius, int activation) {}
     record Goal(String id, String kind, String title, String hint, Point checkpoint, Point target, String actor,
-                List<Point> switches, List<Enemy> enemies, int seconds, List<Box> open, Line cue, Line outcome, AdventureCinematics.Cut cutscene, AdventureBoss.Moves boss, Integer cooperativeSeconds, AdventureCircuit.Definition circuit, List<Decoration> decorate, List<String> labels) {}
+                List<Point> switches, List<Enemy> enemies, int seconds, List<Box> open, Line cue, Line outcome, AdventureCinematics.Cut cutscene, AdventureBoss.Moves boss, Integer cooperativeSeconds, AdventureCircuit.Definition circuit, List<Decoration> decorate, List<String> labels, List<Control> controls, AdventureGate.Motion motion, Integer proximity) {}
     record Decoration(Point at, String block) {}
+    record Control(String requiredItem, String sound, String particle, Integer cooldown) {}
     private static final Set<String> DECORATIONS = Set.of("air", "gold_block", "sea_lantern", "glowstone", "ochre_froglight",
         "pearlescent_froglight", "verdant_froglight", "moss_block", "dark_prismarine", "quartz_block");
 
@@ -24,13 +28,31 @@ record Scenario(List<Actor> actors, List<Goal> goals, List<Secret> secrets, Stri
         require(story.goals != null && !story.goals.isEmpty() && story.goals.size() <= 64, "Invalid goal count");
         require(story.secrets != null && story.secrets.size() <= 24, "Invalid secret list");
         require(story.score == null || key(story.score) && story.scoreTicks >= 400 && story.scoreTicks <= 12_000, "Invalid score");
+        require(story.music == null || story.scoreTicks >= 400 && story.scoreTicks <= 12_000 && (story.music.combat == null || key(story.music.combat))
+            && (story.music.boss == null || key(story.music.boss)), "Invalid combat score");
         Set<String> actorIds = new HashSet<>();
+        if (story.habitats != null) {
+            require(story.habitats.size() <= 24, "Too many ambient spawns");
+            var habitatIds = new HashSet<String>();
+            for (var habitat : story.habitats) {
+                require(habitat != null && key(habitat.id) && habitatIds.add(habitat.id)
+                    && Set.of("rabbit", "sheep", "cow", "fox", "cod", "salmon").contains(habitat.type)
+                    && inside(habitat.at, size) && habitat.radius >= 2 && habitat.radius <= 15
+                    && habitat.activation >= 12 && habitat.activation <= 48
+                    && habitat.at.x() >= habitat.radius && habitat.at.z() >= habitat.radius
+                    && habitat.at.x() + habitat.radius < size.x() && habitat.at.z() + habitat.radius < size.z(),
+                    "Invalid wildlife habitat");
+            }
+        }
         for (Actor actor : story.actors) {
             require(actor != null && key(actor.id) && actorIds.add(actor.id) && text(actor.name, 80)
                 && AdventureNpc.validLook(actor.look) && inside(actor.at, size), "Invalid actor");
             require(actor.firstObjective == null || actor.firstObjective >= 1 && actor.firstObjective <= story.goals.size(), "Invalid actor entrance objective");
             validate(actor.greeting);
             validate(actor.lore);
+            validate(actor.approach);
+            require(actor.approachRange == null || actor.approach != null && actor.approachRange >= 2 && actor.approachRange <= 12,
+                "Invalid approach dialogue radius");
             AdventureShop.validate(actor.shop, story.goals.size());
         }
         Set<String> objectives = new HashSet<>();
@@ -42,19 +64,37 @@ record Scenario(List<Actor> actors, List<Goal> goals, List<Secret> secrets, Stri
             require(!"talk".equals(goal.kind) || goal.actor != null, "Talk objective requires an actor");
             require(goal.switches == null || goal.switches.size() <= 16 && goal.switches.stream().allMatch(point -> inside(point, size)),
                 "Invalid switches for " + goal.id);
-            require(goal.labels == null || "attune".equals(goal.kind) && goal.switches != null
+            require(goal.labels == null || Set.of("attune", "relay").contains(goal.kind) && goal.switches != null
                 && goal.labels.size() == goal.switches.size() && goal.labels.stream().allMatch(label -> text(label, 40)),
-                "Control labels must match the attune switches");
+                "Control labels must match the attune or relay switches");
+            require(goal.controls == null || goal.labels != null && goal.controls.size() == goal.labels.size(),
+                "Control options must match labeled switches");
+            if (goal.controls != null) for (var options : goal.controls) AdventureControl.validate(options);
             require(!Set.of("sequence", "attune", "relay").contains(goal.kind) || goal.switches != null && !goal.switches.isEmpty(),
                 "This mechanic requires switches");
             require(!"relay".equals(goal.kind) || goal.seconds >= 12 && goal.seconds <= 120, "Invalid relay duration");
             require(!"sustain".equals(goal.kind) || goal.seconds >= 4 && goal.seconds <= 180, "Invalid sustain duration");
             require(goal.enemies == null || goal.enemies.size() <= 18, "Too many encounter enemies");
+            Set<net.minecraft.world.level.ChunkPos> combatChunks = new HashSet<>();
             if (goal.enemies != null) for (Enemy enemy : goal.enemies) {
-                require(enemy != null && Set.of("zombie", "husk", "skeleton", "stray", "vindicator", "silverfish", "spider", "duelist").contains(enemy.type)
-                    && ("duelist".equals(enemy.type) ? "boss".equals(goal.kind) && AdventureNpc.validLook(enemy.look) : enemy.look == null)
-                    && enemy.health >= 4 && enemy.health <= 260 && inside(enemy.at, size) && text(enemy.name, 80), "Invalid enemy");
+                require(enemy != null && enemy.health >= 4 && enemy.health <= 260 && inside(enemy.at, size)
+                    && text(enemy.name, 80), "Invalid enemy");
+                if (AdventureCombat.Role.find(enemy.type) != null) {
+                    require("combat".equals(goal.kind) && (enemy.look == null || AdventureNpc.validLook(enemy.look)), "Invalid combat actor");
+                    AdventureCombat.validate(enemy, size);
+                    var area = enemy.combat.area();
+                    for (int x = area.from().x() >> 4; x <= area.to().x() >> 4; x++) {
+                        for (int z = area.from().z() >> 4; z <= area.to().z() >> 4; z++) {
+                            combatChunks.add(new net.minecraft.world.level.ChunkPos(x, z));
+                        }
+                    }
+                } else {
+                    require(enemy.type != null && Set.of("zombie", "husk", "skeleton", "stray", "vindicator", "silverfish", "spider", "duelist").contains(enemy.type)
+                        && ("duelist".equals(enemy.type) ? "boss".equals(goal.kind) && AdventureNpc.validLook(enemy.look) : enemy.look == null)
+                        && enemy.combat == null, "Invalid legacy enemy");
+                }
             }
+            require(combatChunks.size() <= 36, "Combat arenas exceed the encounter chunk budget");
             require(!Set.of("combat", "boss").contains(goal.kind) || goal.enemies != null && !goal.enemies.isEmpty(), "Missing encounter enemies");
             require(!"boss".equals(goal.kind) || goal.enemies.size() == 1, "Boss objectives have exactly one boss");
             require(goal.open == null || goal.open.size() <= 10, "Too many environmental changes");
@@ -65,17 +105,28 @@ record Scenario(List<Actor> actors, List<Goal> goals, List<Secret> secrets, Stri
                     && (b.x() - a.x() + 1) * (b.y() - a.y() + 1) * (b.z() - a.z() + 1) <= 256
                     && "minecraft:air".equals(box.block()), "Invalid door volume");
             }
+            AdventureGate.validate(goal.motion, goal.open);
+            require(goal.proximity == null || "talk".equals(goal.kind) && goal.outcome != null
+                && goal.proximity >= 2 && goal.proximity <= 10, "Proximity conversation requires a voiced talk objective");
             validate(goal.cue);
             validate(goal.outcome);
             AdventureCinematics.validate(goal.cutscene, size);
+            AdventureCinematics.validateActors(goal.cutscene, actorIds, false);
             require(goal.boss == null || "boss".equals(goal.kind), "Attack patterns require a boss goal");
-            AdventureBoss.validate(goal.boss);
+            AdventureBoss.validate(goal.boss, size);
+            if (goal.boss != null) {
+                if (goal.boss.intro() != null) AdventureCinematics.validateActors(goal.boss.intro().camera(), actorIds, true);
+                for (var phase : goal.boss.phases()) if (phase.entrance() != null) {
+                    AdventureCinematics.validateActors(phase.entrance().camera(), actorIds, true);
+                }
+            }
+            require(goal.boss == null || !goal.boss.choreographed() || "duelist".equals(goal.enemies.getFirst().type()),
+                "A managed boss needs an animated actor");
             require("linked_circuit".equals(goal.kind) == (goal.circuit != null), "Invalid circuit mechanic assignment");
             if (goal.circuit != null) AdventureCircuit.validate(goal.circuit, goal.switches, size);
             require(goal.decorate == null || goal.decorate.size() <= 128, "Too many decorations");
             if (goal.decorate != null) for (var edit : goal.decorate) {
-                require(edit != null && inside(edit.at, size) && edit.block != null && DECORATIONS.contains(edit.block),
-                    "Invalid scene decoration");
+                require(allowedDecoration(edit, size), "Invalid scene decoration");
             }
             require(goal.cooperativeSeconds == null || "relay".equals(goal.kind) && goal.cooperativeSeconds >= 12
                 && goal.cooperativeSeconds <= 120, "Invalid cooperative relay duration");
@@ -86,6 +137,10 @@ record Scenario(List<Actor> actors, List<Goal> goals, List<Secret> secrets, Stri
                 && text(secret.name, 80), "Invalid secret");
             validate(secret.clue);
         }
+    }
+
+    static boolean allowedDecoration(Decoration edit, Point size) {
+        return edit != null && inside(edit.at, size) && edit.block != null && DECORATIONS.contains(edit.block);
     }
 
     static void validate(Line line) throws IOException {
