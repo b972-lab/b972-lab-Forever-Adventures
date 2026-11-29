@@ -39,7 +39,10 @@ def assemble(destination, include_proof=False):
     assets = destination / 'assets' / MOD
     sounds = {}
     count = 0
-    proof = {item['id'] for item in read(ROOT / 'chapters' / 'catalog.json') if item.get('kind') == 'verification'}
+    catalog = read(ROOT / 'chapters' / 'catalog.json')
+    proof = {item['id'] for item in catalog if item.get('kind') == 'verification'}
+    hidden = sorted(item['id'] for item in catalog if item.get('listed') is False and (include_proof or item['id'] not in proof))
+    write(destination / 'data' / MOD / 'adventures' / 'visibility.json', hidden)
     for folder in sorted((ROOT / 'chapters').iterdir()):
         if not folder.is_dir() or folder.name in proof and not include_proof:
             continue

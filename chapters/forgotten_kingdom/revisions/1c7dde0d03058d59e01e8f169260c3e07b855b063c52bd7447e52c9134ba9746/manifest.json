@@ -1,0 +1,181 @@
+{
+  "schema": 1,
+  "id": "forgotten_kingdom",
+  "title": "The Forgotten Kingdom",
+  "summary": "Free the people of Bellward. Follow the quarry road, ring the abbey bell, and break the oath that has taken King Edrin. Bring armor, a sword, and food.",
+  "requires": null,
+  "maxPlayers": 5,
+  "size": {
+    "x": 432,
+    "y": 80,
+    "z": 432
+  },
+  "start": {
+    "x": 356,
+    "y": 17,
+    "z": 369
+  },
+  "inventory": "keep",
+  "portal": {
+    "npc": "Sir Aldren",
+    "look": "bellward_aldren",
+    "invitation": "An oath has turned our king's guard against his own people. Come with me. There are families trapped at the mill.",
+    "particle": "minecraft:wax_on",
+    "sound": "minecraft:block.bell.resonate",
+    "seconds": 180,
+    "voice": {
+      "speaker": "Sir Aldren",
+      "text": "An oath has turned our king's guard against his own people. Come with me. There are families trapped at the mill.",
+      "voice": "bellward_portal",
+      "ticks": 143
+    },
+    "style": {
+      "theme": "rift",
+      "color": "#e8b37a",
+      "scale": 1.28,
+      "speed": 1.2
+    }
+  },
+  "scaling": {
+    "easy": 0.67,
+    "normal": 0.91,
+    "hard": 1.24,
+    "perExtraPlayer": 0.23
+  },
+  "startYaw": 145,
+  "connectBlocks": true,
+  "basins": [
+    {
+      "from": {
+        "x": 257,
+        "y": 9,
+        "z": 282
+      },
+      "to": {
+        "x": 278,
+        "y": 10,
+        "z": 284
+      }
+    },
+    {
+      "from": {
+        "x": 246,
+        "y": 9,
+        "z": 285
+      },
+      "to": {
+        "x": 293,
+        "y": 10,
+        "z": 290
+      }
+    },
+    {
+      "from": {
+        "x": 238,
+        "y": 9,
+        "z": 291
+      },
+      "to": {
+        "x": 300,
+        "y": 10,
+        "z": 301
+      }
+    },
+    {
+      "from": {
+        "x": 246,
+        "y": 9,
+        "z": 302
+      },
+      "to": {
+        "x": 297,
+        "y": 10,
+        "z": 307
+      }
+    },
+    {
+      "from": {
+        "x": 255,
+        "y": 9,
+        "z": 308
+      },
+      "to": {
+        "x": 285,
+        "y": 10,
+        "z": 313
+      }
+    },
+    {
+      "from": {
+        "x": 267,
+        "y": 11,
+        "z": 284
+      },
+      "to": {
+        "x": 267,
+        "y": 14,
+        "z": 284
+      }
+    },
+    {
+      "from": {
+        "x": 264,
+        "y": 11,
+        "z": 283
+      },
+      "to": {
+        "x": 266,
+        "y": 11,
+        "z": 284
+      }
+    },
+    {
+      "from": {
+        "x": 339,
+        "y": 12,
+        "z": 333
+      },
+      "to": {
+        "x": 343,
+        "y": 12,
+        "z": 337
+      }
+    },
+    {
+      "from": {
+        "x": 341,
+        "y": 13,
+        "z": 335
+      },
+      "to": {
+        "x": 341,
+        "y": 15,
+        "z": 335
+      }
+    },
+    {
+      "from": {
+        "x": 159,
+        "y": 21,
+        "z": 212
+      },
+      "to": {
+        "x": 163,
+        "y": 21,
+        "z": 216
+      }
+    },
+    {
+      "from": {
+        "x": 161,
+        "y": 22,
+        "z": 214
+      },
+      "to": {
+        "x": 161,
+        "y": 24,
+        "z": 214
+      }
+    }
+  ]
+}

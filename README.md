@@ -1,24 +1,24 @@
 # Forever Adventures
 
-Chapter I has a rebuilt route, named world controls, a modeled king and neural narration. [Overhaul screenshots, dialogue and test results](KINGDOM_OVERHAUL_REPORT.md)
+The Ternwatch playtest reauthors The Forgotten Kingdom around a market, a gated marsh bridge, a ridge signal station and a glass-roofed keep. [Playtest evidence and limitations](TERNWATCH_PLAYTEST.md)
 
 Forever Adventures is a Minecraft Java Edition 1.21.1 adventure mod for NeoForge 21.1.267 and Java 21. The same JAR goes on the server and every client. This build is a development candidate. See [development status](DEVELOPMENT_STATUS.md) for the checks that have run and the release gates that are still open.
 
 ## Installation
 
 1. Install Java 21 and create a Minecraft **1.21.1** profile with **NeoForge 21.1.267**. For dedicated play, use the same NeoForge installer to create a server and follow Minecraft’s server setup instructions. Use Easy, Normal or Hard as the server difficulty so chapter enemies can spawn.
-2. Put `forever-adventures-1.0.0.jar` in the `mods/` directory on each client and the server. Remove any previous Forever Adventures JAR before startup.
+2. Put `forever-adventures-1.0.5-ternwatch-playtest.1.jar` in the `mods/` directory on each client and the server. Remove any previous Forever Adventures JAR before startup.
 3. Back up an existing world before installing. Run a clean test world before using a production save.
 4. Craft a Living Book from a book, an amethyst shard and lapis lazuli in any arrangement. Right-click the air to read a held book. Right-click a block to place it, then use an empty hand to read the floating book. Breaking it returns the item.
-5. Choose a chapter and difficulty on open, level ground. When the summoning finishes, walk into the visible gate. Other players can join by walking through the gate themselves. The selected difficulty applies to the session. Right-click characters and designated blocks to interact. Sneak and right-click a character for optional lore where available.
+5. Choose a chapter and difficulty on open, level ground. When the summoning finishes, walk into the visible gate. Other players can join by walking through the gate themselves. The selected difficulty applies to the session. Approach the character with the gold exclamation mark to trigger a story conversation. Right-click marked controls or sneak and right-click characters for optional lore where available.
    Bring armor, a weapon and food for The Forgotten Kingdom under the bundled existing-equipment policy.
 
 For The Tideglass Lockhouse, use the [proof edition installation guide](INSTALL_TIDEGLASS.md). It includes all three chapters and replaces the standard JAR in the profile’s `mods/` directory.
 
 | Chapter | Gameplay |
 | --- | --- |
-| The Forgotten Kingdom | Explore ruined Thornmere, fight its cursed watch and confront the king. |
-| The Skyglass Observatory | Cross floating platforms and coordinate timed signal relays. Unlocks after The Forgotten Kingdom by default. |
+| The Forgotten Kingdom | Open the marsh crossing, light the ridge beacons and free King Edrin from the Iron Vow. |
+| The Skyglass Observatory | Preserved for existing saved sessions. Hidden from new selection. |
 
 Use `/fa journal` to read the current hint, `/fa markers` to toggle objective markers, and `/fa trophies` to see permanent collectibles. `/fa leave` returns you to your entry point where safe. Reopen the book and use **Resume** to summon another gate to your session. Finishing a chapter records completion and the trophy for participants present for the final objective.
 Merchant prices and stock are shown in the exchange screen. Use Backspace to skip a cinematic camera, or run `/fa cinematics` to disable it for your profile.

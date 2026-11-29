@@ -1,0 +1,5 @@
+dbeb4938eb50da9654a55ecfdac368e468e3df6daa6de36dcc0cc556bea9ec50  forever-adventures-1.0.5-ternwatch-playtest.1.jar
+595a71df239412f5754a7dd2f92fd8cca0c242ef5332fa5f91ed425e7667320b  ternwatch-map-comparison.png
+48f40a68c2c9f27b972d403eefe4b05bc08094fb8108acdcc3e27782e922e37b  forever-adventures-1.0.5-ternwatch-playtest.1-source.zip
+9f4fdfe0c0d389a5fb7a18b31064c70f22d2033f63509ff4aa0167d1f755d892  forever-adventures-1.0.5-ternwatch-playtest.1-evidence.zip
+f67ce2990bb199aab67470f5bc1b7321c4a4a6a2fad93b8112435622fd5b831b  TERNWATCH_PLAYTEST.md

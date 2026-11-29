@@ -3,653 +3,3249 @@
     {
       "id": "aldren",
       "name": "Sir Aldren",
-      "look": "kingdom_aldren",
+      "look": "ternwatch_aldren",
       "at": {
-        "x": 51,
-        "y": 10,
-        "z": 15
+        "x": 67,
+        "y": 17,
+        "z": 115
       },
       "companion": false,
-      "greeting": {
-        "speaker": "Sir Aldren",
-        "text": "Take a breath. We will get the village out of this.",
-        "voice": "kingdom2_aldren_greeting",
-        "ticks": 68
-      },
-      "lore": {
-        "speaker": "Sir Aldren",
-        "text": "The king stayed behind when the rest of us fled. I should have gone back for him.",
-        "voice": "kingdom2_aldren_lore",
-        "ticks": 105
-      }
-    },
-    {
-      "id": "mara",
-      "name": "Mara",
-      "look": "kingdom_mara",
-      "at": {
-        "x": 51,
-        "y": 12,
-        "z": 37
-      },
-      "companion": false,
-      "greeting": {
-        "speaker": "Mara",
-        "text": "If you are here to help, lower your sword. You are safe in my inn.",
-        "voice": "kingdom2_mara_greeting",
-        "ticks": 75
-      },
-      "lore": {
-        "speaker": "Mara",
-        "text": "The well was the last place we all met before the curse. Now nobody dares leave their house.",
-        "voice": "kingdom2_mara_lore",
-        "ticks": 113
-      }
-    },
-    {
-      "id": "oren",
-      "name": "Oren",
-      "look": "kingdom_oren",
-      "at": {
-        "x": 90,
-        "y": 15,
-        "z": 71
-      },
-      "companion": false,
-      "greeting": {
-        "speaker": "Oren",
-        "text": "Watch that step. The ground has washed out beneath the old bridge.",
-        "voice": "kingdom2_oren_greeting",
-        "ticks": 89
-      },
-      "lore": {
-        "speaker": "Oren",
-        "text": "I fixed the bridge wheel yesterday. The purple handle on the near bank still works.",
-        "voice": "kingdom2_oren_lore",
-        "ticks": 107
-      }
-    },
-    {
-      "id": "king",
-      "name": "King Edrin",
-      "look": "kingdom_edrin",
-      "at": {
-        "x": 84,
-        "y": 22,
-        "z": 150
-      },
-      "companion": false,
-      "greeting": {
-        "speaker": "King Edrin",
-        "text": "I owe the village an explanation. Will you come with me?",
-        "voice": "kingdom2_king_greeting",
-        "ticks": 77
-      },
+      "greeting": null,
       "lore": null,
-      "firstObjective": 10
+      "routine": {
+        "speed": 0.77,
+        "activation": 46,
+        "loop": true,
+        "indicator": "story",
+        "indicatorHeight": 0.47,
+        "stops": [
+          {
+            "at": {
+              "x": 67,
+              "y": 17,
+              "z": 115
+            },
+            "waitTicks": 46,
+            "clip": "inspect",
+            "item": null,
+            "facing": -52
+          },
+          {
+            "at": {
+              "x": 71,
+              "y": 17,
+              "z": 119
+            },
+            "waitTicks": 53,
+            "clip": "greet",
+            "item": null,
+            "facing": -65
+          }
+        ]
+      }
+    },
+    {
+      "id": "tessa",
+      "name": "Tessa",
+      "look": "ternwatch_tessa",
+      "at": {
+        "x": 104,
+        "y": 17,
+        "z": 140
+      },
+      "companion": false,
+      "greeting": null,
+      "lore": null,
+      "routine": {
+        "speed": 0.77,
+        "activation": 46,
+        "loop": true,
+        "indicator": "story",
+        "indicatorHeight": 0.47,
+        "stops": [
+          {
+            "at": {
+              "x": 104,
+              "y": 17,
+              "z": 140
+            },
+            "waitTicks": 60,
+            "clip": "work",
+            "item": "minecraft:bowl",
+            "facing": 0
+          },
+          {
+            "at": {
+              "x": 104,
+              "y": 17,
+              "z": 135
+            },
+            "waitTicks": 58,
+            "clip": "work",
+            "item": "minecraft:bread",
+            "facing": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "rook",
+      "name": "Rook",
+      "look": "ternwatch_rook",
+      "at": {
+        "x": 123,
+        "y": 18,
+        "z": 180
+      },
+      "companion": false,
+      "greeting": null,
+      "lore": null,
+      "routine": {
+        "speed": 0.77,
+        "activation": 46,
+        "loop": true,
+        "indicator": "story",
+        "indicatorHeight": 0.47,
+        "stops": [
+          {
+            "at": {
+              "x": 123,
+              "y": 18,
+              "z": 180
+            },
+            "waitTicks": 51,
+            "clip": "inspect",
+            "item": "minecraft:paper",
+            "facing": 0
+          },
+          {
+            "at": {
+              "x": 123,
+              "y": 18,
+              "z": 177
+            },
+            "waitTicks": 56,
+            "clip": "work",
+            "item": "minecraft:book",
+            "facing": 90
+          }
+        ]
+      }
+    },
+    {
+      "id": "nella",
+      "name": "Nella",
+      "look": "ternwatch_nella",
+      "at": {
+        "x": 230,
+        "y": 19,
+        "z": 164
+      },
+      "companion": false,
+      "greeting": null,
+      "lore": null,
+      "routine": {
+        "speed": 0.77,
+        "activation": 46,
+        "loop": true,
+        "indicator": "story",
+        "indicatorHeight": 0.47,
+        "stops": [
+          {
+            "at": {
+              "x": 230,
+              "y": 19,
+              "z": 164
+            },
+            "waitTicks": 56,
+            "clip": "work",
+            "item": "minecraft:wheat",
+            "facing": 0
+          },
+          {
+            "at": {
+              "x": 230,
+              "y": 19,
+              "z": 161
+            },
+            "waitTicks": 62,
+            "clip": "inspect",
+            "item": "minecraft:apple",
+            "facing": 90
+          }
+        ]
+      }
+    },
+    {
+      "id": "sable",
+      "name": "Sable",
+      "look": "ternwatch_sable",
+      "at": {
+        "x": 276,
+        "y": 24,
+        "z": 231
+      },
+      "companion": false,
+      "greeting": null,
+      "lore": null,
+      "routine": {
+        "speed": 0.77,
+        "activation": 46,
+        "loop": true,
+        "indicator": "story",
+        "indicatorHeight": 0.47,
+        "stops": [
+          {
+            "at": {
+              "x": 276,
+              "y": 24,
+              "z": 231
+            },
+            "waitTicks": 54,
+            "clip": "inspect",
+            "item": "minecraft:book",
+            "facing": 0
+          },
+          {
+            "at": {
+              "x": 276,
+              "y": 24,
+              "z": 229
+            },
+            "waitTicks": 46,
+            "clip": "greet",
+            "item": null,
+            "facing": 180
+          }
+        ]
+      }
+    },
+    {
+      "id": "harborhand",
+      "name": "Harbor worker",
+      "look": "ternwatch_harborhand",
+      "at": {
+        "x": 87,
+        "y": 17,
+        "z": 139
+      },
+      "companion": false,
+      "greeting": null,
+      "lore": null,
+      "routine": {
+        "speed": 0.77,
+        "activation": 46,
+        "loop": true,
+        "indicator": "story",
+        "indicatorHeight": 0.47,
+        "stops": [
+          {
+            "at": {
+              "x": 87,
+              "y": 17,
+              "z": 139
+            },
+            "waitTicks": 57,
+            "clip": "work",
+            "item": "minecraft:salmon",
+            "facing": 0
+          },
+          {
+            "at": {
+              "x": 92,
+              "y": 17,
+              "z": 143
+            },
+            "waitTicks": 61,
+            "clip": "inspect",
+            "item": "minecraft:salmon",
+            "facing": -90
+          }
+        ]
+      }
+    },
+    {
+      "id": "edrin",
+      "name": "King Edrin",
+      "look": "ternwatch_edrin",
+      "at": {
+        "x": 355,
+        "y": 30,
+        "z": 274
+      },
+      "companion": false,
+      "greeting": null,
+      "lore": null,
+      "firstObjective": 16,
+      "routine": {
+        "speed": 0.77,
+        "activation": 46,
+        "loop": false,
+        "indicator": "story",
+        "indicatorHeight": 0.47,
+        "stops": [
+          {
+            "at": {
+              "x": 355,
+              "y": 30,
+              "z": 274
+            },
+            "waitTicks": 70,
+            "clip": "greet",
+            "item": null,
+            "facing": 90
+          }
+        ]
+      }
     }
   ],
   "goals": [
     {
-      "id": "meet_sir_aldren",
-      "title": "Meet Sir Aldren",
+      "id": "meet_aldren_by_the_road_lantern",
+      "title": "Meet Aldren by the road lantern",
       "kind": "talk",
       "target": {
-        "x": 51,
-        "y": 10,
-        "z": 15
+        "x": 67,
+        "y": 17,
+        "z": 115
       },
       "checkpoint": {
-        "x": 55,
-        "y": 10,
-        "z": 9
+        "x": 54,
+        "y": 17,
+        "z": 108
       },
-      "hint": "Follow the lampposts along the path. Right-click Sir Aldren to talk.",
+      "hint": "Follow the dirt road to the knight marked with a gold exclamation mark.",
       "actor": "aldren",
+      "proximity": 4,
       "outcome": {
         "speaker": "Sir Aldren",
-        "text": "The curse has turned our guards against us. Follow the road down to the inn with the warm windows. Mara knows which villagers are still inside.",
-        "voice": "kingdom2_meet_sir_aldren_outcome",
-        "ticks": 191
-      }
-    },
-    {
-      "id": "find_mara_at_the_inn",
-      "title": "Find Mara at the inn",
-      "kind": "talk",
-      "target": {
-        "x": 51,
-        "y": 12,
-        "z": 37
+        "text": "The guards have blocked the crossing. First make sure the market is safe, then talk to Tessa at the inn.",
+        "voice": "ternwatch_meet_aldren_by_the_road_lantern_outcome",
+        "ticks": 133
       },
-      "checkpoint": {
-        "x": 55,
-        "y": 12,
-        "z": 26
-      },
-      "hint": "Find the inn with gold windows and a timber porch. Right-click Mara inside.",
-      "actor": "mara",
-      "outcome": {
-        "speaker": "Mara",
-        "text": "The old guards are surrounding the well. Clear them out so the families can reach the forest shelter. Keep your shield up when they get close.",
-        "voice": "kingdom2_find_mara_at_the_inn_outcome",
-        "ticks": 161
-      }
-    },
-    {
-      "id": "clear_the_village_square",
-      "title": "Clear the village square",
-      "kind": "combat",
-      "target": {
-        "x": 67,
-        "y": 12,
-        "z": 43
-      },
-      "checkpoint": {
-        "x": 59,
-        "y": 12,
-        "z": 37
-      },
-      "hint": "Defeat the cursed guards around the square. Use the well and cart to break up the group.",
-      "enemies": [
-        {
-          "type": "husk",
-          "at": {
-            "x": 64,
-            "y": 12,
-            "z": 39
+      "cutscene": {
+        "audienceRadius": 24,
+        "letterbox": 10,
+        "fade": 7,
+        "frames": [
+          {
+            "tick": 0,
+            "x": 57,
+            "y": 23,
+            "z": 104,
+            "yaw": -50.44,
+            "pitch": 5.74,
+            "fov": 73,
+            "easing": "smooth"
           },
-          "health": 16,
-          "name": "Cursed guard"
-        },
-        {
-          "type": "husk",
-          "at": {
+          {
+            "tick": 49,
+            "x": 63,
+            "y": 22,
+            "z": 110,
+            "yaw": -50.71,
+            "pitch": 9.98,
+            "fov": 63,
+            "easing": "smooth"
+          },
+          {
+            "tick": 105,
             "x": 77,
-            "y": 12,
-            "z": 39
+            "y": 24,
+            "z": 105,
+            "yaw": -35.13,
+            "pitch": 10.3,
+            "fov": 71,
+            "easing": "smooth"
+          }
+        ],
+        "cues": [
+          {
+            "tick": 4,
+            "kind": "turn",
+            "actor": "aldren",
+            "facing": -51,
+            "duration": 14
           },
-          "health": 18,
-          "name": "Cursed guard"
-        },
-        {
-          "type": "husk",
-          "at": {
-            "x": 79,
-            "y": 12,
-            "z": 44
+          {
+            "tick": 19,
+            "kind": "animate",
+            "actor": "aldren",
+            "asset": "greet",
+            "duration": 28
           },
-          "health": 16,
-          "name": "Cursed guard"
-        },
-        {
-          "type": "husk",
-          "at": {
-            "x": 66,
-            "y": 12,
-            "z": 48
-          },
-          "health": 17,
-          "name": "Cursed guard"
-        }
-      ],
-      "outcome": {
-        "speaker": "Mara",
-        "text": "Good. There are three purple wardstones. Right-click each one to light it. Look by the mill, beside the well, and outside the chapel. The order does not matter.",
-        "voice": "kingdom2_clear_the_village_square_outcome",
-        "ticks": 197
+          {
+            "tick": 55,
+            "kind": "move",
+            "actor": "aldren",
+            "at": {
+              "x": 71,
+              "y": 17,
+              "z": 119
+            },
+            "duration": 40
+          }
+        ]
       }
     },
     {
-      "id": "light_the_village_wardstones",
-      "title": "Light the village wardstones",
-      "kind": "attune",
-      "target": {
-        "x": 74,
-        "y": 12,
-        "z": 43
-      },
-      "checkpoint": {
-        "x": 67,
-        "y": 12,
-        "z": 45
-      },
-      "hint": "Right-click the purple wardstone by the mill, the well and the chapel. Lit stones turn amber.",
-      "switches": [
-        {
-          "x": 48,
-          "y": 12,
-          "z": 52
-        },
-        {
-          "x": 74,
-          "y": 12,
-          "z": 43
-        },
-        {
-          "x": 87,
-          "y": 12,
-          "z": 44
-        }
-      ],
-      "labels": [
-        "Mill wardstone",
-        "Well wardstone",
-        "Chapel wardstone"
-      ],
-      "open": [
-        {
-          "from": {
-            "x": 66,
-            "y": 12,
-            "z": 56
-          },
-          "to": {
-            "x": 70,
-            "y": 14,
-            "z": 56
-          },
-          "block": "minecraft:air"
-        }
-      ],
-      "outcome": {
-        "speaker": "Mara",
-        "text": "All three are lit. The families can cross now. Follow the lanterns through the trees and find Oren at the bridge.",
-        "voice": "kingdom2_light_the_village_wardstones_outcome",
-        "ticks": 139
-      }
-    },
-    {
-      "id": "find_oren_at_the_bridge",
-      "title": "Find Oren at the bridge",
-      "kind": "talk",
-      "target": {
-        "x": 90,
-        "y": 15,
-        "z": 71
-      },
-      "checkpoint": {
-        "x": 73,
-        "y": 13,
-        "z": 59
-      },
-      "hint": "Follow the lantern path uphill. Right-click Oren on the near bank of the bridge.",
-      "actor": "oren",
-      "outcome": {
-        "speaker": "Oren",
-        "text": "The king locked himself in to keep the curse away from us. I saw it take him by the throne. Turn the purple wheel here and the bridge gate will lift.",
-        "voice": "kingdom2_find_oren_at_the_bridge_outcome",
-        "ticks": 183
-      }
-    },
-    {
-      "id": "open_the_bridge_gate",
-      "title": "Open the bridge gate",
-      "kind": "attune",
-      "target": {
-        "x": 95,
-        "y": 15,
-        "z": 76
-      },
-      "checkpoint": {
-        "x": 93,
-        "y": 15,
-        "z": 73
-      },
-      "hint": "Right-click the wheel with the purple hub before the bridge. The gate rises when it locks into place.",
-      "switches": [
-        {
-          "x": 95,
-          "y": 15,
-          "z": 76
-        }
-      ],
-      "labels": [
-        "Bridge winch"
-      ],
-      "open": [
-        {
-          "from": {
-            "x": 94,
-            "y": 15,
-            "z": 86
-          },
-          "to": {
-            "x": 98,
-            "y": 17,
-            "z": 86
-          },
-          "block": "minecraft:air"
-        }
-      ],
-      "outcome": {
-        "speaker": "Oren",
-        "text": "There you go. Follow the path to the castle. The archers are inside the gate, so cross the yard from cover to cover.",
-        "voice": "kingdom2_open_the_bridge_gate_outcome",
-        "ticks": 157
-      }
-    },
-    {
-      "id": "clear_the_castle_courtyard",
-      "title": "Clear the castle courtyard",
-      "kind": "combat",
-      "target": {
-        "x": 84,
-        "y": 21,
-        "z": 119
-      },
-      "checkpoint": {
-        "x": 84,
-        "y": 21,
-        "z": 112
-      },
-      "hint": "Defeat the archers in the courtyard. Use the stone screens for cover, and take the wooden steps to their platform.",
-      "enemies": [
-        {
-          "type": "skeleton",
-          "at": {
-            "x": 81,
-            "y": 21,
-            "z": 118
-          },
-          "health": 17,
-          "name": "Cursed archer"
-        },
-        {
-          "type": "skeleton",
-          "at": {
-            "x": 88,
-            "y": 21,
-            "z": 122
-          },
-          "health": 17,
-          "name": "Cursed archer"
-        },
-        {
-          "type": "skeleton",
-          "at": {
-            "x": 96,
-            "y": 23,
-            "z": 123
-          },
-          "health": 18,
-          "name": "Cursed archer"
-        }
-      ],
-      "open": [
-        {
-          "from": {
-            "x": 82,
-            "y": 21,
-            "z": 124
-          },
-          "to": {
-            "x": 86,
-            "y": 23,
-            "z": 124
-          },
-          "block": "minecraft:air"
-        }
-      ],
-      "outcome": {
-        "speaker": "Sir Aldren",
-        "text": "The hall is open. Edrin is still in there. Break the crown’s hold on him, and we can bring him home.",
-        "voice": "kingdom2_clear_the_castle_courtyard_outcome",
-        "ticks": 143
-      }
-    },
-    {
-      "id": "enter_the_throne_hall",
-      "title": "Enter the throne hall",
+      "id": "reach_the_white_flags_at_the_market",
+      "title": "Reach the white flags at the market",
       "kind": "reach",
       "target": {
-        "x": 84,
-        "y": 21,
-        "z": 130
+        "x": 95,
+        "y": 17,
+        "z": 131
       },
       "checkpoint": {
-        "x": 84,
-        "y": 21,
-        "z": 127
+        "x": 70,
+        "y": 17,
+        "z": 119
       },
-      "hint": "Walk under the carved arch and into the hall. Watch for orange attack outlines on the floor.",
+      "hint": "Stay on the dirt road. Walk into the market between the two white flags.",
+      "arrivalRadius": 5
+    },
+    {
+      "id": "clear_the_market_for_the_waiting_families",
+      "title": "Clear the market for the waiting families",
+      "kind": "combat",
+      "target": {
+        "x": 95,
+        "y": 17,
+        "z": 131
+      },
+      "checkpoint": {
+        "x": 91,
+        "y": 17,
+        "z": 132
+      },
+      "hint": "Stay near the stalls for cover. The bowman stands behind the far stall.",
+      "enemies": [
+        {
+          "type": "guard",
+          "at": {
+            "x": 92,
+            "y": 17,
+            "z": 134
+          },
+          "name": "Market guard",
+          "health": 20,
+          "combat": {
+            "area": {
+              "from": {
+                "x": 80,
+                "y": 15,
+                "z": 125
+              },
+              "to": {
+                "x": 121,
+                "y": 24,
+                "z": 150
+              }
+            },
+            "gear": {
+              "weapon": "minecraft:iron_sword",
+              "chest": "minecraft:chainmail_chestplate",
+              "offhand": "minecraft:shield"
+            },
+            "patrol": [
+              {
+                "x": 92,
+                "y": 17,
+                "z": 134
+              },
+              {
+                "x": 94,
+                "y": 17,
+                "z": 132
+              }
+            ]
+          },
+          "look": "ternwatch_guard"
+        },
+        {
+          "type": "archer",
+          "at": {
+            "x": 85,
+            "y": 17,
+            "z": 141
+          },
+          "name": "Fish lane bowman",
+          "health": 17,
+          "combat": {
+            "area": {
+              "from": {
+                "x": 80,
+                "y": 15,
+                "z": 125
+              },
+              "to": {
+                "x": 121,
+                "y": 24,
+                "z": 150
+              }
+            },
+            "gear": {
+              "weapon": "minecraft:bow",
+              "chest": "minecraft:leather_chestplate"
+            }
+          },
+          "look": "ternwatch_archer"
+        },
+        {
+          "type": "heavy",
+          "at": {
+            "x": 96,
+            "y": 17,
+            "z": 138
+          },
+          "name": "Gate soldier",
+          "health": 28,
+          "combat": {
+            "area": {
+              "from": {
+                "x": 80,
+                "y": 15,
+                "z": 125
+              },
+              "to": {
+                "x": 121,
+                "y": 24,
+                "z": 150
+              }
+            },
+            "gear": {
+              "weapon": "minecraft:iron_axe",
+              "chest": "minecraft:iron_chestplate"
+            }
+          },
+          "look": "ternwatch_heavy"
+        }
+      ],
       "outcome": {
-        "speaker": "King Edrin",
-        "text": "Please, stay back. When the crown flares, it can make me strike. Watch the floor. Move as soon as you see the warning.",
-        "voice": "kingdom2_enter_the_throne_hall_outcome",
+        "speaker": "Sir Aldren",
+        "text": "The road is clear. Cross the square and look for the inn with the brick roof.",
+        "voice": "ternwatch_clear_the_market_for_the_waiting_families_outcome",
+        "ticks": 103
+      }
+    },
+    {
+      "id": "find_tessa_in_the_brick_roofed_inn",
+      "title": "Find Tessa in the brick-roofed inn",
+      "kind": "talk",
+      "target": {
+        "x": 104,
+        "y": 17,
+        "z": 140
+      },
+      "checkpoint": {
+        "x": 106,
+        "y": 17,
+        "z": 149
+      },
+      "hint": "Enter the inn through the south-facing doorway. Approach Tessa in the middle of the room.",
+      "actor": "tessa",
+      "proximity": 4,
+      "outcome": {
+        "speaker": "Tessa",
+        "text": "The ferry keeper knows the crossing. Follow the lanterns to his shelter by the marsh.",
+        "voice": "ternwatch_find_tessa_in_the_brick_roofed_inn_outcome",
+        "ticks": 105
+      }
+    },
+    {
+      "id": "meet_rook_at_the_crossing_shelter",
+      "title": "Meet Rook at the crossing shelter",
+      "kind": "talk",
+      "target": {
+        "x": 123,
+        "y": 18,
+        "z": 180
+      },
+      "checkpoint": {
+        "x": 133,
+        "y": 18,
+        "z": 176
+      },
+      "hint": "Follow the road southeast. Enter the stone and timber shelter from beside the bridge.",
+      "actor": "rook",
+      "proximity": 4,
+      "outcome": {
+        "speaker": "Rook",
+        "text": "The outside handles open the crossing. Flip the dark and white handles. Leave the copper one alone.",
+        "voice": "ternwatch_meet_rook_at_the_crossing_shelter_outcome",
+        "ticks": 141
+      }
+    },
+    {
+      "id": "set_the_two_outside_crossing_handles",
+      "title": "Set the two outside crossing handles",
+      "kind": "linked_circuit",
+      "target": {
+        "x": 133,
+        "y": 18,
+        "z": 171
+      },
+      "checkpoint": {
+        "x": 133,
+        "y": 18,
+        "z": 176
+      },
+      "hint": "Right-click the dark and white handles to light all three lamps. A second click undoes that handle’s change.",
+      "switches": [
+        {
+          "x": 130,
+          "y": 18,
+          "z": 171
+        },
+        {
+          "x": 133,
+          "y": 18,
+          "z": 171
+        },
+        {
+          "x": 136,
+          "y": 18,
+          "z": 171
+        }
+      ],
+      "circuit": {
+        "effects": [
+          1,
+          3,
+          6
+        ],
+        "desired": 7,
+        "indicators": [
+          {
+            "at": {
+              "x": 130,
+              "y": 20,
+              "z": 169
+            },
+            "label": "West channel"
+          },
+          {
+            "at": {
+              "x": 133,
+              "y": 20,
+              "z": 169
+            },
+            "label": "Middle channel"
+          },
+          {
+            "at": {
+              "x": 136,
+              "y": 20,
+              "z": 169
+            },
+            "label": "East channel"
+          }
+        ]
+      },
+      "cutscene": {
+        "audienceRadius": 24,
+        "letterbox": 10,
+        "fade": 7,
+        "frames": [
+          {
+            "tick": 0,
+            "x": 136,
+            "y": 22,
+            "z": 175,
+            "yaw": 153.43,
+            "pitch": 24.09,
+            "fov": 62,
+            "easing": "smooth"
+          },
+          {
+            "tick": 44,
+            "x": 145,
+            "y": 23,
+            "z": 178,
+            "yaw": -72.9,
+            "pitch": 20.18,
+            "fov": 64,
+            "easing": "smooth"
+          },
+          {
+            "tick": 95,
+            "x": 166,
+            "y": 24,
+            "z": 185,
+            "yaw": -94.76,
+            "pitch": 7.88,
+            "fov": 70,
+            "easing": "cut"
+          }
+        ],
+        "cues": [
+          {
+            "tick": 24,
+            "kind": "sound",
+            "asset": "minecraft:block.iron_trapdoor.open",
+            "at": {
+              "x": 133,
+              "y": 18,
+              "z": 171
+            }
+          }
+        ]
+      },
+      "open": [
+        {
+          "from": {
+            "x": 145,
+            "y": 18,
+            "z": 181
+          },
+          "to": {
+            "x": 145,
+            "y": 21,
+            "z": 183
+          },
+          "block": "minecraft:air"
+        }
+      ],
+      "motion": {
+        "ticks": 57
+      },
+      "outcome": {
+        "speaker": "Rook",
+        "text": "All lights are on. Cross the bridge and follow the road uphill to the orchard.",
+        "voice": "ternwatch_set_the_two_outside_crossing_handles_outcome",
+        "ticks": 105
+      }
+    },
+    {
+      "id": "cross_the_marsh_to_the_orchard",
+      "title": "Cross the marsh to the orchard",
+      "kind": "reach",
+      "target": {
+        "x": 221,
+        "y": 19,
+        "z": 172
+      },
+      "checkpoint": {
+        "x": 201,
+        "y": 18,
+        "z": 182
+      },
+      "hint": "Walk across the lantern bridge. At the far end, follow the uphill path to the fenced garden.",
+      "arrivalRadius": 5
+    },
+    {
+      "id": "drive_the_soldiers_out_of_the_orchard",
+      "title": "Drive the soldiers out of the orchard",
+      "kind": "combat",
+      "target": {
+        "x": 221,
+        "y": 19,
+        "z": 172
+      },
+      "checkpoint": {
+        "x": 217,
+        "y": 19,
+        "z": 175
+      },
+      "hint": "Keep the open path behind you. Use the trees to close on the caster.",
+      "enemies": [
+        {
+          "type": "assassin",
+          "at": {
+            "x": 222,
+            "y": 19,
+            "z": 168
+          },
+          "name": "Orchard scout",
+          "health": 17,
+          "combat": {
+            "area": {
+              "from": {
+                "x": 205,
+                "y": 17,
+                "z": 155
+              },
+              "to": {
+                "x": 243,
+                "y": 29,
+                "z": 191
+              }
+            },
+            "gear": {
+              "weapon": "minecraft:iron_sword",
+              "chest": "minecraft:leather_chestplate"
+            }
+          },
+          "look": "ternwatch_assassin"
+        },
+        {
+          "type": "mage",
+          "at": {
+            "x": 237,
+            "y": 19,
+            "z": 176
+          },
+          "name": "Marsh mage",
+          "health": 22,
+          "combat": {
+            "area": {
+              "from": {
+                "x": 205,
+                "y": 17,
+                "z": 155
+              },
+              "to": {
+                "x": 243,
+                "y": 29,
+                "z": 191
+              }
+            },
+            "gear": {
+              "weapon": "minecraft:blaze_rod",
+              "chest": "minecraft:leather_chestplate"
+            }
+          },
+          "look": "ternwatch_mage"
+        },
+        {
+          "type": "guard",
+          "at": {
+            "x": 229,
+            "y": 19,
+            "z": 178
+          },
+          "name": "Hedge guard",
+          "health": 21,
+          "combat": {
+            "area": {
+              "from": {
+                "x": 205,
+                "y": 17,
+                "z": 155
+              },
+              "to": {
+                "x": 243,
+                "y": 29,
+                "z": 191
+              }
+            },
+            "gear": {
+              "weapon": "minecraft:iron_sword",
+              "chest": "minecraft:chainmail_chestplate",
+              "offhand": "minecraft:shield"
+            }
+          },
+          "look": "ternwatch_guard"
+        }
+      ],
+      "outcome": {
+        "speaker": "Nella",
+        "text": "Come to the farmhouse. I still have the signal keeper’s chart.",
+        "voice": "ternwatch_drive_the_soldiers_out_of_the_orchard_outcome",
+        "ticks": 75
+      }
+    },
+    {
+      "id": "collect_the_signal_chart_from_nella",
+      "title": "Collect the signal chart from Nella",
+      "kind": "talk",
+      "target": {
+        "x": 230,
+        "y": 19,
+        "z": 164
+      },
+      "checkpoint": {
+        "x": 232,
+        "y": 19,
+        "z": 169
+      },
+      "hint": "Approach Nella in the farmhouse on the orchard’s north side.",
+      "actor": "nella",
+      "proximity": 4,
+      "outcome": {
+        "speaker": "Nella",
+        "text": "Up the ridge you will find three purple stones. Light them together so the families can see the signal.",
+        "voice": "ternwatch_collect_the_signal_chart_from_nella_outcome",
+        "ticks": 119
+      }
+    },
+    {
+      "id": "light_all_three_ridge_beacons",
+      "title": "Light all three ridge beacons",
+      "kind": "relay",
+      "target": {
+        "x": 258,
+        "y": 24,
+        "z": 228
+      },
+      "checkpoint": {
+        "x": 256,
+        "y": 24,
+        "z": 230
+      },
+      "hint": "Right-click the three purple stones on the ridge platform before they go dark. You can split up or do all three yourself.",
+      "switches": [
+        {
+          "x": 251,
+          "y": 24,
+          "z": 225
+        },
+        {
+          "x": 258,
+          "y": 24,
+          "z": 232
+        },
+        {
+          "x": 265,
+          "y": 24,
+          "z": 225
+        }
+      ],
+      "labels": [
+        "West beacon",
+        "South beacon",
+        "East beacon"
+      ],
+      "controls": [
+        {
+          "sound": "minecraft:block.amethyst_block.chime",
+          "particle": "minecraft:end_rod",
+          "cooldown": 10
+        },
+        {
+          "sound": "minecraft:block.amethyst_block.chime",
+          "particle": "minecraft:end_rod",
+          "cooldown": 10
+        },
+        {
+          "sound": "minecraft:block.amethyst_block.chime",
+          "particle": "minecraft:end_rod",
+          "cooldown": 10
+        }
+      ],
+      "seconds": 49,
+      "cooperativeSeconds": 42,
+      "decorate": [
+        {
+          "at": {
+            "x": 251,
+            "y": 26,
+            "z": 223
+          },
+          "block": "ochre_froglight"
+        },
+        {
+          "at": {
+            "x": 258,
+            "y": 26,
+            "z": 230
+          },
+          "block": "ochre_froglight"
+        },
+        {
+          "at": {
+            "x": 265,
+            "y": 26,
+            "z": 223
+          },
+          "block": "ochre_froglight"
+        }
+      ],
+      "cutscene": {
+        "audienceRadius": 24,
+        "letterbox": 10,
+        "fade": 7,
+        "frames": [
+          {
+            "tick": 0,
+            "x": 250,
+            "y": 31,
+            "z": 235,
+            "yaw": -138.37,
+            "pitch": 26.49,
+            "fov": 65,
+            "easing": "smooth"
+          },
+          {
+            "tick": 49,
+            "x": 260,
+            "y": 32,
+            "z": 236,
+            "yaw": -98.75,
+            "pitch": 28.02,
+            "fov": 63,
+            "easing": "smooth"
+          },
+          {
+            "tick": 105,
+            "x": 278,
+            "y": 39,
+            "z": 244,
+            "yaw": -45.97,
+            "pitch": 4.11,
+            "fov": 72,
+            "easing": "cut"
+          }
+        ],
+        "cues": [
+          {
+            "tick": 28,
+            "kind": "particle",
+            "asset": "minecraft:wax_on",
+            "at": {
+              "x": 258,
+              "y": 29,
+              "z": 224
+            },
+            "count": 44
+          }
+        ]
+      },
+      "outcome": {
+        "speaker": "Nella",
+        "text": "They can see the lights. Find Sable in the green-roofed guardhouse next to the platform.",
+        "voice": "ternwatch_light_all_three_ridge_beacons_outcome",
+        "ticks": 101
+      }
+    },
+    {
+      "id": "get_the_gate_plan_from_sable",
+      "title": "Get the gate plan from Sable",
+      "kind": "talk",
+      "target": {
+        "x": 276,
+        "y": 24,
+        "z": 231
+      },
+      "checkpoint": {
+        "x": 276,
+        "y": 24,
+        "z": 233
+      },
+      "hint": "Approach Sable at the ridge guardhouse. Use the door on the south side.",
+      "actor": "sable",
+      "proximity": 4,
+      "outcome": {
+        "speaker": "Sable",
+        "text": "Use the copper wheel at the fort. Stay behind the stone shelters inside. The captain’s banner gives his guards courage.",
+        "voice": "ternwatch_get_the_gate_plan_from_sable_outcome",
         "ticks": 157
       }
     },
     {
-      "id": "break_the_crown_s_hold",
-      "title": "Break the crown’s hold",
-      "kind": "boss",
+      "id": "lift_the_outer_gate",
+      "title": "Lift the outer gate",
+      "kind": "attune",
       "target": {
-        "x": 84,
-        "y": 21,
-        "z": 139
+        "x": 294,
+        "y": 30,
+        "z": 279
       },
       "checkpoint": {
-        "x": 84,
-        "y": 21,
-        "z": 130
+        "x": 294,
+        "y": 30,
+        "z": 274
       },
-      "hint": "Fight Edrin. Move out of the marked areas, then attack. The boss bar shows how close you are.",
+      "hint": "Follow the road uphill and right-click the copper wheel beside the gate.",
+      "switches": [
+        {
+          "x": 294,
+          "y": 30,
+          "z": 279
+        }
+      ],
+      "labels": [
+        "Outer gate wheel"
+      ],
+      "controls": [
+        {
+          "sound": "minecraft:block.copper.hit",
+          "particle": "minecraft:end_rod",
+          "cooldown": 10
+        }
+      ],
+      "open": [
+        {
+          "from": {
+            "x": 300,
+            "y": 30,
+            "z": 270
+          },
+          "to": {
+            "x": 300,
+            "y": 34,
+            "z": 278
+          },
+          "block": "minecraft:air"
+        }
+      ],
+      "motion": {
+        "ticks": 70
+      },
+      "cutscene": {
+        "audienceRadius": 24,
+        "letterbox": 10,
+        "fade": 7,
+        "frames": [
+          {
+            "tick": 0,
+            "x": 292,
+            "y": 35,
+            "z": 273,
+            "yaw": -82.87,
+            "pitch": 7.07,
+            "fov": 69,
+            "easing": "smooth"
+          },
+          {
+            "tick": 82,
+            "x": 295,
+            "y": 35,
+            "z": 276,
+            "yaw": -111.8,
+            "pitch": 10.52,
+            "fov": 65,
+            "easing": "smooth"
+          }
+        ],
+        "cues": []
+      },
+      "outcome": {
+        "speaker": "Sable",
+        "text": "The gate is up. Get to the yard and stop the captain.",
+        "voice": "ternwatch_lift_the_outer_gate_outcome",
+        "ticks": 68
+      }
+    },
+    {
+      "id": "break_the_captain_s_last_stand",
+      "title": "Break the captain’s last stand",
+      "kind": "combat",
+      "target": {
+        "x": 312,
+        "y": 30,
+        "z": 273
+      },
+      "checkpoint": {
+        "x": 303,
+        "y": 30,
+        "z": 274
+      },
+      "hint": "Use the stone shelters to approach. Defeat the captain in gold armor before the guards he rallies.",
+      "enemies": [
+        {
+          "type": "commander",
+          "at": {
+            "x": 316,
+            "y": 30,
+            "z": 274
+          },
+          "name": "Fort captain",
+          "health": 34,
+          "combat": {
+            "area": {
+              "from": {
+                "x": 302,
+                "y": 28,
+                "z": 259
+              },
+              "to": {
+                "x": 328,
+                "y": 40,
+                "z": 288
+              }
+            },
+            "gear": {
+              "weapon": "minecraft:golden_sword",
+              "chest": "minecraft:golden_chestplate",
+              "offhand": "minecraft:shield"
+            },
+            "squad": {
+              "id": "fort",
+              "range": 11,
+              "haste": 0.18
+            }
+          },
+          "look": "ternwatch_commander"
+        },
+        {
+          "type": "guard",
+          "at": {
+            "x": 306,
+            "y": 30,
+            "z": 272
+          },
+          "name": "Banner guard",
+          "health": 21,
+          "combat": {
+            "area": {
+              "from": {
+                "x": 302,
+                "y": 28,
+                "z": 259
+              },
+              "to": {
+                "x": 328,
+                "y": 40,
+                "z": 288
+              }
+            },
+            "gear": {
+              "weapon": "minecraft:iron_sword",
+              "chest": "minecraft:chainmail_chestplate",
+              "offhand": "minecraft:shield"
+            },
+            "squad": {
+              "id": "fort",
+              "range": 11,
+              "haste": 0.18
+            }
+          },
+          "look": "ternwatch_guard"
+        },
+        {
+          "type": "heavy",
+          "at": {
+            "x": 323,
+            "y": 30,
+            "z": 277
+          },
+          "name": "Fort axeman",
+          "health": 27,
+          "combat": {
+            "area": {
+              "from": {
+                "x": 302,
+                "y": 28,
+                "z": 259
+              },
+              "to": {
+                "x": 328,
+                "y": 40,
+                "z": 288
+              }
+            },
+            "gear": {
+              "weapon": "minecraft:iron_axe",
+              "chest": "minecraft:iron_chestplate"
+            },
+            "squad": {
+              "id": "fort",
+              "range": 11,
+              "haste": 0.18
+            }
+          },
+          "look": "ternwatch_heavy"
+        },
+        {
+          "type": "archer",
+          "at": {
+            "x": 324,
+            "y": 30,
+            "z": 286
+          },
+          "name": "Courtyard bowman",
+          "health": 19,
+          "combat": {
+            "area": {
+              "from": {
+                "x": 302,
+                "y": 28,
+                "z": 259
+              },
+              "to": {
+                "x": 328,
+                "y": 40,
+                "z": 288
+              }
+            },
+            "gear": {
+              "weapon": "minecraft:bow",
+              "chest": "minecraft:leather_chestplate"
+            }
+          },
+          "look": "ternwatch_archer"
+        }
+      ],
+      "outcome": {
+        "speaker": "Sable",
+        "text": "There is one seal on each side of the yard. Light both to reach the king.",
+        "voice": "ternwatch_break_the_captain_s_last_stand_outcome",
+        "ticks": 89
+      }
+    },
+    {
+      "id": "open_the_glass_hall",
+      "title": "Open the glass hall",
+      "kind": "attune",
+      "target": {
+        "x": 312,
+        "y": 30,
+        "z": 273
+      },
+      "checkpoint": {
+        "x": 316,
+        "y": 30,
+        "z": 273
+      },
+      "hint": "Right-click the two purple seals, one on each side of the yard. Then walk through the inner gate.",
+      "switches": [
+        {
+          "x": 319,
+          "y": 30,
+          "z": 265
+        },
+        {
+          "x": 319,
+          "y": 30,
+          "z": 282
+        }
+      ],
+      "labels": [
+        "North hall seal",
+        "South hall seal"
+      ],
+      "controls": [
+        {
+          "sound": "minecraft:block.amethyst_block.chime",
+          "particle": "minecraft:end_rod",
+          "cooldown": 10
+        },
+        {
+          "sound": "minecraft:block.amethyst_block.chime",
+          "particle": "minecraft:end_rod",
+          "cooldown": 10
+        }
+      ],
+      "open": [
+        {
+          "from": {
+            "x": 330,
+            "y": 30,
+            "z": 270
+          },
+          "to": {
+            "x": 330,
+            "y": 34,
+            "z": 278
+          },
+          "block": "minecraft:air"
+        }
+      ],
+      "motion": {
+        "ticks": 74
+      },
+      "cutscene": {
+        "audienceRadius": 24,
+        "letterbox": 10,
+        "fade": 7,
+        "frames": [
+          {
+            "tick": 0,
+            "x": 319,
+            "y": 33,
+            "z": 273,
+            "yaw": -84.81,
+            "pitch": -0.0,
+            "fov": 65,
+            "easing": "smooth"
+          },
+          {
+            "tick": 82,
+            "x": 325,
+            "y": 35,
+            "z": 275,
+            "yaw": -101.31,
+            "pitch": -0.0,
+            "fov": 63,
+            "easing": "smooth"
+          }
+        ],
+        "cues": []
+      },
+      "outcome": {
+        "speaker": "Sir Aldren",
+        "text": "Look for the marks on the floor. Move when the king winds up, then hit him when he pauses.",
+        "voice": "ternwatch_open_the_glass_hall_outcome",
+        "ticks": 123
+      }
+    },
+    {
+      "id": "break_the_king_s_curse",
+      "title": "Break the king’s curse",
+      "kind": "boss",
+      "target": {
+        "x": 351,
+        "y": 30,
+        "z": 274
+      },
+      "checkpoint": {
+        "x": 334,
+        "y": 30,
+        "z": 274
+      },
+      "hint": "Enter the glass hall. Leave brightly marked floor areas and get behind pillars when arrows fly.",
       "enemies": [
         {
           "type": "duelist",
           "at": {
-            "x": 84,
-            "y": 21,
-            "z": 142
+            "x": 351,
+            "y": 30,
+            "z": 274
           },
-          "health": 70,
-          "name": "King Edrin · Cursed Crown",
-          "look": "kingdom_cursed"
+          "health": 141,
+          "name": "King Edrin · The Iron Vow",
+          "look": "ternwatch_vow"
         }
       ],
       "boss": {
+        "managed": true,
+        "precision": true,
+        "leash": 22,
+        "recovery": 45,
+        "intro": {
+          "ticks": 136,
+          "pose": "seated",
+          "scale": 1.23,
+          "lift": 3.7,
+          "animation": "unbinding",
+          "camera": {
+            "audienceRadius": 24,
+            "letterbox": 10,
+            "fade": 7,
+            "frames": [
+              {
+                "tick": 0,
+                "x": 336,
+                "y": 33,
+                "z": 274,
+                "yaw": -90.0,
+                "pitch": -3.81,
+                "fov": 73,
+                "easing": "smooth",
+                "track": "boss"
+              },
+              {
+                "tick": 45,
+                "x": 340,
+                "y": 37,
+                "z": 271,
+                "yaw": -74.74,
+                "pitch": 14.74,
+                "fov": 60,
+                "easing": "ease_out",
+                "track": "boss"
+              },
+              {
+                "tick": 88,
+                "x": 354,
+                "y": 40,
+                "z": 267,
+                "yaw": 23.2,
+                "pitch": 38.23,
+                "fov": 52,
+                "easing": "cut",
+                "track": "boss"
+              },
+              {
+                "tick": 136,
+                "x": 345,
+                "y": 35,
+                "z": 278,
+                "yaw": -123.69,
+                "pitch": 7.9,
+                "fov": 70,
+                "easing": "ease_in",
+                "track": "boss"
+              }
+            ],
+            "cues": [
+              {
+                "tick": 13,
+                "kind": "sound",
+                "asset": "minecraft:block.bell.resonate",
+                "at": {
+                  "x": 351,
+                  "y": 30,
+                  "z": 274
+                }
+              },
+              {
+                "tick": 36,
+                "kind": "particle",
+                "asset": "minecraft:soul_fire_flame",
+                "at": {
+                  "x": 351,
+                  "y": 34,
+                  "z": 274
+                },
+                "count": 45
+              },
+              {
+                "tick": 93,
+                "kind": "particle",
+                "asset": "minecraft:electric_spark",
+                "at": {
+                  "x": 351,
+                  "y": 34,
+                  "z": 274
+                },
+                "count": 38
+              }
+            ]
+          },
+          "dialogue": {
+            "speaker": "King Edrin",
+            "text": "I closed the gates to save them. I cannot let you open them.",
+            "voice": "ternwatch_king_entrance",
+            "ticks": 89
+          },
+          "spread": 48,
+          "transform": [
+            {
+              "at": {
+                "x": 341,
+                "y": 29,
+                "z": 270
+              },
+              "block": "crying_obsidian"
+            },
+            {
+              "at": {
+                "x": 341,
+                "y": 29,
+                "z": 278
+              },
+              "block": "crying_obsidian"
+            },
+            {
+              "at": {
+                "x": 342,
+                "y": 29,
+                "z": 269
+              },
+              "block": "crying_obsidian"
+            },
+            {
+              "at": {
+                "x": 342,
+                "y": 29,
+                "z": 279
+              },
+              "block": "crying_obsidian"
+            },
+            {
+              "at": {
+                "x": 346,
+                "y": 29,
+                "z": 265
+              },
+              "block": "crying_obsidian"
+            },
+            {
+              "at": {
+                "x": 346,
+                "y": 29,
+                "z": 283
+              },
+              "block": "crying_obsidian"
+            },
+            {
+              "at": {
+                "x": 347,
+                "y": 29,
+                "z": 264
+              },
+              "block": "crying_obsidian"
+            },
+            {
+              "at": {
+                "x": 347,
+                "y": 29,
+                "z": 284
+              },
+              "block": "crying_obsidian"
+            },
+            {
+              "at": {
+                "x": 355,
+                "y": 29,
+                "z": 264
+              },
+              "block": "crying_obsidian"
+            },
+            {
+              "at": {
+                "x": 355,
+                "y": 29,
+                "z": 284
+              },
+              "block": "crying_obsidian"
+            },
+            {
+              "at": {
+                "x": 356,
+                "y": 29,
+                "z": 265
+              },
+              "block": "crying_obsidian"
+            },
+            {
+              "at": {
+                "x": 356,
+                "y": 29,
+                "z": 283
+              },
+              "block": "crying_obsidian"
+            },
+            {
+              "at": {
+                "x": 360,
+                "y": 29,
+                "z": 269
+              },
+              "block": "crying_obsidian"
+            },
+            {
+              "at": {
+                "x": 360,
+                "y": 29,
+                "z": 279
+              },
+              "block": "crying_obsidian"
+            },
+            {
+              "at": {
+                "x": 361,
+                "y": 29,
+                "z": 270
+              },
+              "block": "crying_obsidian"
+            },
+            {
+              "at": {
+                "x": 361,
+                "y": 29,
+                "z": 278
+              },
+              "block": "crying_obsidian"
+            },
+            {
+              "at": {
+                "x": 341,
+                "y": 30,
+                "z": 264
+              },
+              "block": "amethyst_block"
+            },
+            {
+              "at": {
+                "x": 341,
+                "y": 31,
+                "z": 264
+              },
+              "block": "amethyst_block"
+            },
+            {
+              "at": {
+                "x": 341,
+                "y": 32,
+                "z": 264
+              },
+              "block": "amethyst_block"
+            },
+            {
+              "at": {
+                "x": 341,
+                "y": 33,
+                "z": 264
+              },
+              "block": "amethyst_block"
+            },
+            {
+              "at": {
+                "x": 341,
+                "y": 34,
+                "z": 264
+              },
+              "block": "amethyst_block"
+            },
+            {
+              "at": {
+                "x": 341,
+                "y": 30,
+                "z": 284
+              },
+              "block": "amethyst_block"
+            },
+            {
+              "at": {
+                "x": 341,
+                "y": 31,
+                "z": 284
+              },
+              "block": "amethyst_block"
+            },
+            {
+              "at": {
+                "x": 341,
+                "y": 32,
+                "z": 284
+              },
+              "block": "amethyst_block"
+            },
+            {
+              "at": {
+                "x": 341,
+                "y": 33,
+                "z": 284
+              },
+              "block": "amethyst_block"
+            },
+            {
+              "at": {
+                "x": 341,
+                "y": 34,
+                "z": 284
+              },
+              "block": "amethyst_block"
+            },
+            {
+              "at": {
+                "x": 360,
+                "y": 30,
+                "z": 264
+              },
+              "block": "amethyst_block"
+            },
+            {
+              "at": {
+                "x": 360,
+                "y": 31,
+                "z": 264
+              },
+              "block": "amethyst_block"
+            },
+            {
+              "at": {
+                "x": 360,
+                "y": 32,
+                "z": 264
+              },
+              "block": "amethyst_block"
+            },
+            {
+              "at": {
+                "x": 360,
+                "y": 33,
+                "z": 264
+              },
+              "block": "amethyst_block"
+            },
+            {
+              "at": {
+                "x": 360,
+                "y": 34,
+                "z": 264
+              },
+              "block": "amethyst_block"
+            },
+            {
+              "at": {
+                "x": 360,
+                "y": 30,
+                "z": 284
+              },
+              "block": "amethyst_block"
+            },
+            {
+              "at": {
+                "x": 360,
+                "y": 31,
+                "z": 284
+              },
+              "block": "amethyst_block"
+            },
+            {
+              "at": {
+                "x": 360,
+                "y": 32,
+                "z": 284
+              },
+              "block": "amethyst_block"
+            },
+            {
+              "at": {
+                "x": 360,
+                "y": 33,
+                "z": 284
+              },
+              "block": "amethyst_block"
+            },
+            {
+              "at": {
+                "x": 360,
+                "y": 34,
+                "z": 284
+              },
+              "block": "amethyst_block"
+            },
+            {
+              "at": {
+                "x": 338,
+                "y": 33,
+                "z": 263
+              },
+              "block": "dark_prismarine"
+            },
+            {
+              "at": {
+                "x": 338,
+                "y": 33,
+                "z": 285
+              },
+              "block": "dark_prismarine"
+            },
+            {
+              "at": {
+                "x": 364,
+                "y": 33,
+                "z": 263
+              },
+              "block": "dark_prismarine"
+            },
+            {
+              "at": {
+                "x": 364,
+                "y": 33,
+                "z": 285
+              },
+              "block": "dark_prismarine"
+            }
+          ]
+        },
         "phases": [
           {
             "healthAtMost": 1,
             "attacks": [
               {
-                "kind": "burst",
-                "cooldown": 140,
-                "windup": 40,
-                "range": 4.7,
-                "width": 0,
-                "damage": 4,
-                "warning": "Move outside the marked circle."
-              },
-              {
-                "kind": "fan",
+                "kind": "combo",
                 "cooldown": 130,
                 "windup": 40,
-                "range": 9,
-                "width": 36,
+                "range": 6,
+                "width": 52,
                 "damage": 4,
-                "warning": "Move sideways or behind the king."
+                "warning": "Two swings. Step out of the marked arc."
+              },
+              {
+                "kind": "shockwave",
+                "cooldown": 140,
+                "windup": 40,
+                "range": 10,
+                "width": 0,
+                "damage": 4,
+                "warning": "A ring is spreading. Run or jump over it."
+              },
+              {
+                "kind": "leap",
+                "cooldown": 120,
+                "windup": 40,
+                "range": 8,
+                "width": 2.1,
+                "damage": 5,
+                "warning": "The king is jumping. Step out of the marked lane."
               }
             ]
           },
           {
-            "healthAtMost": 0.52,
+            "healthAtMost": 0.64,
+            "entrance": {
+              "ticks": 80,
+              "look": "ternwatch_vow_glassteel",
+              "scale": 1.38,
+              "pose": "cast",
+              "animation": "unbinding",
+              "lift": 1.8,
+              "camera": {
+                "audienceRadius": 24,
+                "letterbox": 10,
+                "fade": 7,
+                "frames": [
+                  {
+                    "tick": 0,
+                    "x": 354,
+                    "y": 34,
+                    "z": 269,
+                    "yaw": 30.96,
+                    "pitch": -0.0,
+                    "fov": 62,
+                    "easing": "smooth",
+                    "track": "boss"
+                  },
+                  {
+                    "tick": 80,
+                    "x": 348,
+                    "y": 37,
+                    "z": 268,
+                    "yaw": -26.57,
+                    "pitch": 24.09,
+                    "fov": 57,
+                    "easing": "smooth",
+                    "track": "boss"
+                  }
+                ],
+                "cues": [
+                  {
+                    "tick": 24,
+                    "kind": "sound",
+                    "asset": "minecraft:entity.warden.heartbeat",
+                    "at": {
+                      "x": 351,
+                      "y": 30,
+                      "z": 274
+                    }
+                  }
+                ]
+              },
+              "dialogue": {
+                "speaker": "King Edrin",
+                "text": "The fires are still lit. My people are waiting.",
+                "voice": "ternwatch_king_second",
+                "ticks": 72
+              },
+              "spread": 36,
+              "transform": [
+                {
+                  "at": {
+                    "x": 341,
+                    "y": 29,
+                    "z": 270
+                  },
+                  "block": "sea_lantern"
+                },
+                {
+                  "at": {
+                    "x": 341,
+                    "y": 29,
+                    "z": 278
+                  },
+                  "block": "sea_lantern"
+                },
+                {
+                  "at": {
+                    "x": 342,
+                    "y": 29,
+                    "z": 269
+                  },
+                  "block": "sea_lantern"
+                },
+                {
+                  "at": {
+                    "x": 342,
+                    "y": 29,
+                    "z": 279
+                  },
+                  "block": "sea_lantern"
+                },
+                {
+                  "at": {
+                    "x": 346,
+                    "y": 29,
+                    "z": 265
+                  },
+                  "block": "sea_lantern"
+                },
+                {
+                  "at": {
+                    "x": 346,
+                    "y": 29,
+                    "z": 283
+                  },
+                  "block": "sea_lantern"
+                },
+                {
+                  "at": {
+                    "x": 347,
+                    "y": 29,
+                    "z": 264
+                  },
+                  "block": "sea_lantern"
+                },
+                {
+                  "at": {
+                    "x": 347,
+                    "y": 29,
+                    "z": 284
+                  },
+                  "block": "sea_lantern"
+                },
+                {
+                  "at": {
+                    "x": 355,
+                    "y": 29,
+                    "z": 264
+                  },
+                  "block": "sea_lantern"
+                },
+                {
+                  "at": {
+                    "x": 355,
+                    "y": 29,
+                    "z": 284
+                  },
+                  "block": "sea_lantern"
+                },
+                {
+                  "at": {
+                    "x": 356,
+                    "y": 29,
+                    "z": 265
+                  },
+                  "block": "sea_lantern"
+                },
+                {
+                  "at": {
+                    "x": 356,
+                    "y": 29,
+                    "z": 283
+                  },
+                  "block": "sea_lantern"
+                },
+                {
+                  "at": {
+                    "x": 360,
+                    "y": 29,
+                    "z": 269
+                  },
+                  "block": "sea_lantern"
+                },
+                {
+                  "at": {
+                    "x": 360,
+                    "y": 29,
+                    "z": 279
+                  },
+                  "block": "sea_lantern"
+                },
+                {
+                  "at": {
+                    "x": 361,
+                    "y": 29,
+                    "z": 270
+                  },
+                  "block": "sea_lantern"
+                },
+                {
+                  "at": {
+                    "x": 361,
+                    "y": 29,
+                    "z": 278
+                  },
+                  "block": "sea_lantern"
+                },
+                {
+                  "at": {
+                    "x": 341,
+                    "y": 30,
+                    "z": 264
+                  },
+                  "block": "crying_obsidian"
+                },
+                {
+                  "at": {
+                    "x": 341,
+                    "y": 31,
+                    "z": 264
+                  },
+                  "block": "crying_obsidian"
+                },
+                {
+                  "at": {
+                    "x": 341,
+                    "y": 32,
+                    "z": 264
+                  },
+                  "block": "crying_obsidian"
+                },
+                {
+                  "at": {
+                    "x": 341,
+                    "y": 33,
+                    "z": 264
+                  },
+                  "block": "crying_obsidian"
+                },
+                {
+                  "at": {
+                    "x": 341,
+                    "y": 34,
+                    "z": 264
+                  },
+                  "block": "crying_obsidian"
+                },
+                {
+                  "at": {
+                    "x": 341,
+                    "y": 30,
+                    "z": 284
+                  },
+                  "block": "crying_obsidian"
+                },
+                {
+                  "at": {
+                    "x": 341,
+                    "y": 31,
+                    "z": 284
+                  },
+                  "block": "crying_obsidian"
+                },
+                {
+                  "at": {
+                    "x": 341,
+                    "y": 32,
+                    "z": 284
+                  },
+                  "block": "crying_obsidian"
+                },
+                {
+                  "at": {
+                    "x": 341,
+                    "y": 33,
+                    "z": 284
+                  },
+                  "block": "crying_obsidian"
+                },
+                {
+                  "at": {
+                    "x": 341,
+                    "y": 34,
+                    "z": 284
+                  },
+                  "block": "crying_obsidian"
+                },
+                {
+                  "at": {
+                    "x": 360,
+                    "y": 30,
+                    "z": 264
+                  },
+                  "block": "crying_obsidian"
+                },
+                {
+                  "at": {
+                    "x": 360,
+                    "y": 31,
+                    "z": 264
+                  },
+                  "block": "crying_obsidian"
+                },
+                {
+                  "at": {
+                    "x": 360,
+                    "y": 32,
+                    "z": 264
+                  },
+                  "block": "crying_obsidian"
+                },
+                {
+                  "at": {
+                    "x": 360,
+                    "y": 33,
+                    "z": 264
+                  },
+                  "block": "crying_obsidian"
+                },
+                {
+                  "at": {
+                    "x": 360,
+                    "y": 34,
+                    "z": 264
+                  },
+                  "block": "crying_obsidian"
+                },
+                {
+                  "at": {
+                    "x": 360,
+                    "y": 30,
+                    "z": 284
+                  },
+                  "block": "crying_obsidian"
+                },
+                {
+                  "at": {
+                    "x": 360,
+                    "y": 31,
+                    "z": 284
+                  },
+                  "block": "crying_obsidian"
+                },
+                {
+                  "at": {
+                    "x": 360,
+                    "y": 32,
+                    "z": 284
+                  },
+                  "block": "crying_obsidian"
+                },
+                {
+                  "at": {
+                    "x": 360,
+                    "y": 33,
+                    "z": 284
+                  },
+                  "block": "crying_obsidian"
+                },
+                {
+                  "at": {
+                    "x": 360,
+                    "y": 34,
+                    "z": 284
+                  },
+                  "block": "crying_obsidian"
+                },
+                {
+                  "at": {
+                    "x": 338,
+                    "y": 33,
+                    "z": 263
+                  },
+                  "block": "verdant_froglight"
+                },
+                {
+                  "at": {
+                    "x": 338,
+                    "y": 33,
+                    "z": 285
+                  },
+                  "block": "verdant_froglight"
+                },
+                {
+                  "at": {
+                    "x": 364,
+                    "y": 33,
+                    "z": 263
+                  },
+                  "block": "verdant_froglight"
+                },
+                {
+                  "at": {
+                    "x": 364,
+                    "y": 33,
+                    "z": 285
+                  },
+                  "block": "verdant_froglight"
+                }
+              ]
+            },
             "attacks": [
               {
+                "kind": "beam",
+                "cooldown": 130,
+                "windup": 40,
+                "range": 15,
+                "width": 1.4,
+                "damage": 5,
+                "warning": "Step sideways out of the bright line."
+              },
+              {
+                "kind": "volley",
+                "cooldown": 120,
+                "windup": 40,
+                "range": 16,
+                "width": 0,
+                "damage": 3,
+                "warning": "Use a pillar or a shield against the arrows."
+              },
+              {
                 "kind": "mark",
-                "cooldown": 120,
+                "cooldown": 110,
                 "windup": 40,
-                "range": 3.3,
+                "range": 4,
                 "width": 0,
                 "damage": 5,
-                "warning": "Leave the circle at your feet."
-              },
-              {
-                "kind": "lane",
-                "cooldown": 120,
-                "windup": 40,
-                "range": 11,
-                "width": 1.9,
-                "damage": 5,
-                "warning": "Step sideways out of the marked lane."
-              },
-              {
-                "kind": "burst",
-                "cooldown": 120,
-                "windup": 40,
-                "range": 5.3,
-                "width": 0,
-                "damage": 5,
-                "warning": "Move outside the marked circle."
+                "warning": "Leave the circle under your feet."
               }
             ]
-          }
-        ]
-      },
-      "outcome": {
-        "speaker": "King Edrin",
-        "text": "It is gone. I can hear my own voice again. Come to the steps. Please tell me the village is safe.",
-        "voice": "kingdom2_break_the_crown_s_hold_outcome",
-        "ticks": 137
-      }
-    },
-    {
-      "id": "speak_to_the_king",
-      "title": "Speak to the king",
-      "kind": "talk",
-      "target": {
-        "x": 84,
-        "y": 22,
-        "z": 150
-      },
-      "checkpoint": {
-        "x": 84,
-        "y": 21,
-        "z": 144
-      },
-      "hint": "Right-click King Edrin on the lower throne steps.",
-      "actor": "king",
-      "cutscene": {
-        "audienceRadius": 16,
-        "frames": [
-          {
-            "tick": 0,
-            "x": 85.5,
-            "y": 24.4,
-            "z": 146.2,
-            "yaw": 10,
-            "pitch": 11
           },
           {
-            "tick": 110,
-            "x": 90.0,
-            "y": 27.5,
-            "z": 145.4,
-            "yaw": 48,
-            "pitch": 15
-          },
-          {
-            "tick": 175,
-            "x": 88.5,
-            "y": 28.7,
-            "z": 146.1,
-            "yaw": 37,
-            "pitch": 5
+            "healthAtMost": 0.27,
+            "entrance": {
+              "ticks": 64,
+              "look": "ternwatch_vow_broken",
+              "scale": 1.19,
+              "pose": "guard",
+              "animation": "fracture",
+              "camera": {
+                "audienceRadius": 24,
+                "letterbox": 10,
+                "fade": 7,
+                "frames": [
+                  {
+                    "tick": 0,
+                    "x": 346,
+                    "y": 33,
+                    "z": 277,
+                    "yaw": -120.96,
+                    "pitch": -9.73,
+                    "fov": 57,
+                    "easing": "smooth",
+                    "track": "boss"
+                  },
+                  {
+                    "tick": 64,
+                    "x": 343,
+                    "y": 37,
+                    "z": 276,
+                    "yaw": -104.04,
+                    "pitch": 19.99,
+                    "fov": 66,
+                    "easing": "smooth",
+                    "track": "boss"
+                  }
+                ],
+                "cues": [
+                  {
+                    "tick": 21,
+                    "kind": "particle",
+                    "asset": "minecraft:end_rod",
+                    "at": {
+                      "x": 351,
+                      "y": 34,
+                      "z": 274
+                    },
+                    "count": 42
+                  }
+                ]
+              },
+              "dialogue": {
+                "speaker": "King Edrin",
+                "text": "I can let go. Give me a moment to put down the sword.",
+                "voice": "ternwatch_king_last",
+                "ticks": 77
+              },
+              "spread": 29,
+              "transform": [
+                {
+                  "at": {
+                    "x": 341,
+                    "y": 29,
+                    "z": 270
+                  },
+                  "block": "polished_deepslate"
+                },
+                {
+                  "at": {
+                    "x": 341,
+                    "y": 29,
+                    "z": 278
+                  },
+                  "block": "polished_deepslate"
+                },
+                {
+                  "at": {
+                    "x": 342,
+                    "y": 29,
+                    "z": 269
+                  },
+                  "block": "polished_deepslate"
+                },
+                {
+                  "at": {
+                    "x": 342,
+                    "y": 29,
+                    "z": 279
+                  },
+                  "block": "polished_deepslate"
+                },
+                {
+                  "at": {
+                    "x": 346,
+                    "y": 29,
+                    "z": 265
+                  },
+                  "block": "polished_deepslate"
+                },
+                {
+                  "at": {
+                    "x": 346,
+                    "y": 29,
+                    "z": 283
+                  },
+                  "block": "polished_deepslate"
+                },
+                {
+                  "at": {
+                    "x": 347,
+                    "y": 29,
+                    "z": 264
+                  },
+                  "block": "polished_deepslate"
+                },
+                {
+                  "at": {
+                    "x": 347,
+                    "y": 29,
+                    "z": 284
+                  },
+                  "block": "polished_deepslate"
+                },
+                {
+                  "at": {
+                    "x": 355,
+                    "y": 29,
+                    "z": 264
+                  },
+                  "block": "polished_deepslate"
+                },
+                {
+                  "at": {
+                    "x": 355,
+                    "y": 29,
+                    "z": 284
+                  },
+                  "block": "polished_deepslate"
+                },
+                {
+                  "at": {
+                    "x": 356,
+                    "y": 29,
+                    "z": 265
+                  },
+                  "block": "polished_deepslate"
+                },
+                {
+                  "at": {
+                    "x": 356,
+                    "y": 29,
+                    "z": 283
+                  },
+                  "block": "polished_deepslate"
+                },
+                {
+                  "at": {
+                    "x": 360,
+                    "y": 29,
+                    "z": 269
+                  },
+                  "block": "polished_deepslate"
+                },
+                {
+                  "at": {
+                    "x": 360,
+                    "y": 29,
+                    "z": 279
+                  },
+                  "block": "polished_deepslate"
+                },
+                {
+                  "at": {
+                    "x": 361,
+                    "y": 29,
+                    "z": 270
+                  },
+                  "block": "polished_deepslate"
+                },
+                {
+                  "at": {
+                    "x": 361,
+                    "y": 29,
+                    "z": 278
+                  },
+                  "block": "polished_deepslate"
+                },
+                {
+                  "at": {
+                    "x": 341,
+                    "y": 30,
+                    "z": 264
+                  },
+                  "block": "air"
+                },
+                {
+                  "at": {
+                    "x": 341,
+                    "y": 31,
+                    "z": 264
+                  },
+                  "block": "air"
+                },
+                {
+                  "at": {
+                    "x": 341,
+                    "y": 32,
+                    "z": 264
+                  },
+                  "block": "air"
+                },
+                {
+                  "at": {
+                    "x": 341,
+                    "y": 33,
+                    "z": 264
+                  },
+                  "block": "air"
+                },
+                {
+                  "at": {
+                    "x": 341,
+                    "y": 34,
+                    "z": 264
+                  },
+                  "block": "air"
+                },
+                {
+                  "at": {
+                    "x": 341,
+                    "y": 30,
+                    "z": 284
+                  },
+                  "block": "air"
+                },
+                {
+                  "at": {
+                    "x": 341,
+                    "y": 31,
+                    "z": 284
+                  },
+                  "block": "air"
+                },
+                {
+                  "at": {
+                    "x": 341,
+                    "y": 32,
+                    "z": 284
+                  },
+                  "block": "air"
+                },
+                {
+                  "at": {
+                    "x": 341,
+                    "y": 33,
+                    "z": 284
+                  },
+                  "block": "air"
+                },
+                {
+                  "at": {
+                    "x": 341,
+                    "y": 34,
+                    "z": 284
+                  },
+                  "block": "air"
+                },
+                {
+                  "at": {
+                    "x": 360,
+                    "y": 30,
+                    "z": 264
+                  },
+                  "block": "air"
+                },
+                {
+                  "at": {
+                    "x": 360,
+                    "y": 31,
+                    "z": 264
+                  },
+                  "block": "air"
+                },
+                {
+                  "at": {
+                    "x": 360,
+                    "y": 32,
+                    "z": 264
+                  },
+                  "block": "air"
+                },
+                {
+                  "at": {
+                    "x": 360,
+                    "y": 33,
+                    "z": 264
+                  },
+                  "block": "air"
+                },
+                {
+                  "at": {
+                    "x": 360,
+                    "y": 34,
+                    "z": 264
+                  },
+                  "block": "air"
+                },
+                {
+                  "at": {
+                    "x": 360,
+                    "y": 30,
+                    "z": 284
+                  },
+                  "block": "air"
+                },
+                {
+                  "at": {
+                    "x": 360,
+                    "y": 31,
+                    "z": 284
+                  },
+                  "block": "air"
+                },
+                {
+                  "at": {
+                    "x": 360,
+                    "y": 32,
+                    "z": 284
+                  },
+                  "block": "air"
+                },
+                {
+                  "at": {
+                    "x": 360,
+                    "y": 33,
+                    "z": 284
+                  },
+                  "block": "air"
+                },
+                {
+                  "at": {
+                    "x": 360,
+                    "y": 34,
+                    "z": 284
+                  },
+                  "block": "air"
+                },
+                {
+                  "at": {
+                    "x": 338,
+                    "y": 33,
+                    "z": 263
+                  },
+                  "block": "sea_lantern"
+                },
+                {
+                  "at": {
+                    "x": 338,
+                    "y": 33,
+                    "z": 285
+                  },
+                  "block": "sea_lantern"
+                },
+                {
+                  "at": {
+                    "x": 364,
+                    "y": 33,
+                    "z": 263
+                  },
+                  "block": "sea_lantern"
+                },
+                {
+                  "at": {
+                    "x": 364,
+                    "y": 33,
+                    "z": 285
+                  },
+                  "block": "sea_lantern"
+                }
+              ]
+            },
+            "attacks": [
+              {
+                "kind": "charge",
+                "cooldown": 120,
+                "windup": 30,
+                "range": 11,
+                "width": 1.8,
+                "damage": 5,
+                "warning": "The king is rushing forward. Step to the side."
+              },
+              {
+                "kind": "slam",
+                "cooldown": 130,
+                "windup": 40,
+                "range": 7,
+                "width": 0,
+                "damage": 5,
+                "warning": "Back away when the king raises both hands."
+              },
+              {
+                "kind": "sweep",
+                "cooldown": 110,
+                "windup": 40,
+                "range": 5,
+                "width": 61,
+                "damage": 4,
+                "warning": "Step behind the king before he swings."
+              }
+            ]
           }
         ]
       },
       "decorate": [
         {
           "at": {
-            "x": 74,
-            "y": 24,
-            "z": 133
+            "x": 338,
+            "y": 33,
+            "z": 263
           },
           "block": "ochre_froglight"
         },
         {
           "at": {
-            "x": 74,
-            "y": 24,
-            "z": 141
+            "x": 338,
+            "y": 33,
+            "z": 285
           },
           "block": "ochre_froglight"
         },
         {
           "at": {
-            "x": 74,
-            "y": 24,
-            "z": 149
+            "x": 364,
+            "y": 33,
+            "z": 263
           },
           "block": "ochre_froglight"
         },
         {
           "at": {
-            "x": 94,
-            "y": 24,
-            "z": 133
+            "x": 364,
+            "y": 33,
+            "z": 285
           },
           "block": "ochre_froglight"
         },
         {
           "at": {
-            "x": 94,
-            "y": 24,
-            "z": 141
+            "x": 341,
+            "y": 29,
+            "z": 270
           },
-          "block": "ochre_froglight"
+          "block": "polished_deepslate"
         },
         {
           "at": {
-            "x": 94,
-            "y": 24,
-            "z": 149
+            "x": 341,
+            "y": 29,
+            "z": 278
           },
-          "block": "ochre_froglight"
+          "block": "polished_deepslate"
+        },
+        {
+          "at": {
+            "x": 342,
+            "y": 29,
+            "z": 269
+          },
+          "block": "polished_deepslate"
+        },
+        {
+          "at": {
+            "x": 342,
+            "y": 29,
+            "z": 279
+          },
+          "block": "polished_deepslate"
+        },
+        {
+          "at": {
+            "x": 346,
+            "y": 29,
+            "z": 265
+          },
+          "block": "polished_deepslate"
+        },
+        {
+          "at": {
+            "x": 346,
+            "y": 29,
+            "z": 283
+          },
+          "block": "polished_deepslate"
+        },
+        {
+          "at": {
+            "x": 347,
+            "y": 29,
+            "z": 264
+          },
+          "block": "polished_deepslate"
+        },
+        {
+          "at": {
+            "x": 347,
+            "y": 29,
+            "z": 284
+          },
+          "block": "polished_deepslate"
+        },
+        {
+          "at": {
+            "x": 355,
+            "y": 29,
+            "z": 264
+          },
+          "block": "polished_deepslate"
+        },
+        {
+          "at": {
+            "x": 355,
+            "y": 29,
+            "z": 284
+          },
+          "block": "polished_deepslate"
+        },
+        {
+          "at": {
+            "x": 356,
+            "y": 29,
+            "z": 265
+          },
+          "block": "polished_deepslate"
+        },
+        {
+          "at": {
+            "x": 356,
+            "y": 29,
+            "z": 283
+          },
+          "block": "polished_deepslate"
+        },
+        {
+          "at": {
+            "x": 360,
+            "y": 29,
+            "z": 269
+          },
+          "block": "polished_deepslate"
+        },
+        {
+          "at": {
+            "x": 360,
+            "y": 29,
+            "z": 279
+          },
+          "block": "polished_deepslate"
+        },
+        {
+          "at": {
+            "x": 361,
+            "y": 29,
+            "z": 270
+          },
+          "block": "polished_deepslate"
+        },
+        {
+          "at": {
+            "x": 361,
+            "y": 29,
+            "z": 278
+          },
+          "block": "polished_deepslate"
+        },
+        {
+          "at": {
+            "x": 341,
+            "y": 30,
+            "z": 264
+          },
+          "block": "air"
+        },
+        {
+          "at": {
+            "x": 341,
+            "y": 31,
+            "z": 264
+          },
+          "block": "air"
+        },
+        {
+          "at": {
+            "x": 341,
+            "y": 32,
+            "z": 264
+          },
+          "block": "air"
+        },
+        {
+          "at": {
+            "x": 341,
+            "y": 33,
+            "z": 264
+          },
+          "block": "air"
+        },
+        {
+          "at": {
+            "x": 341,
+            "y": 34,
+            "z": 264
+          },
+          "block": "air"
+        },
+        {
+          "at": {
+            "x": 341,
+            "y": 30,
+            "z": 284
+          },
+          "block": "air"
+        },
+        {
+          "at": {
+            "x": 341,
+            "y": 31,
+            "z": 284
+          },
+          "block": "air"
+        },
+        {
+          "at": {
+            "x": 341,
+            "y": 32,
+            "z": 284
+          },
+          "block": "air"
+        },
+        {
+          "at": {
+            "x": 341,
+            "y": 33,
+            "z": 284
+          },
+          "block": "air"
+        },
+        {
+          "at": {
+            "x": 341,
+            "y": 34,
+            "z": 284
+          },
+          "block": "air"
+        },
+        {
+          "at": {
+            "x": 360,
+            "y": 30,
+            "z": 264
+          },
+          "block": "air"
+        },
+        {
+          "at": {
+            "x": 360,
+            "y": 31,
+            "z": 264
+          },
+          "block": "air"
+        },
+        {
+          "at": {
+            "x": 360,
+            "y": 32,
+            "z": 264
+          },
+          "block": "air"
+        },
+        {
+          "at": {
+            "x": 360,
+            "y": 33,
+            "z": 264
+          },
+          "block": "air"
+        },
+        {
+          "at": {
+            "x": 360,
+            "y": 34,
+            "z": 264
+          },
+          "block": "air"
+        },
+        {
+          "at": {
+            "x": 360,
+            "y": 30,
+            "z": 284
+          },
+          "block": "air"
+        },
+        {
+          "at": {
+            "x": 360,
+            "y": 31,
+            "z": 284
+          },
+          "block": "air"
+        },
+        {
+          "at": {
+            "x": 360,
+            "y": 32,
+            "z": 284
+          },
+          "block": "air"
+        },
+        {
+          "at": {
+            "x": 360,
+            "y": 33,
+            "z": 284
+          },
+          "block": "air"
+        },
+        {
+          "at": {
+            "x": 360,
+            "y": 34,
+            "z": 284
+          },
+          "block": "air"
         }
       ],
+      "cutscene": {
+        "audienceRadius": 24,
+        "letterbox": 10,
+        "fade": 7,
+        "frames": [
+          {
+            "tick": 0,
+            "x": 346,
+            "y": 33,
+            "z": 277,
+            "yaw": -120.96,
+            "pitch": 9.73,
+            "fov": 58,
+            "easing": "smooth"
+          },
+          {
+            "tick": 82,
+            "x": 355,
+            "y": 37,
+            "z": 269,
+            "yaw": 38.66,
+            "pitch": 37.99,
+            "fov": 69,
+            "easing": "cut"
+          }
+        ],
+        "cues": [
+          {
+            "tick": 20,
+            "kind": "sound",
+            "asset": "minecraft:block.amethyst_block.break",
+            "at": {
+              "x": 351,
+              "y": 30,
+              "z": 274
+            }
+          }
+        ]
+      },
       "outcome": {
         "speaker": "King Edrin",
-        "text": "I thought keeping everyone out would keep them safe. You came back for me anyway. Let us go to Thornmere. I should be the one to open the doors this time.",
-        "voice": "kingdom2_speak_to_the_king_outcome",
-        "ticks": 191
+        "text": "I hear the families outside. I can open the gates now.",
+        "voice": "ternwatch_break_the_king_s_curse_outcome",
+        "ticks": 85
+      }
+    },
+    {
+      "id": "free_ternwatch_with_king_edrin",
+      "title": "Free Ternwatch with King Edrin",
+      "kind": "talk",
+      "target": {
+        "x": 355,
+        "y": 30,
+        "z": 274
+      },
+      "checkpoint": {
+        "x": 348,
+        "y": 30,
+        "z": 274
+      },
+      "hint": "Approach the unarmed king under the skylight and hear him open the gates.",
+      "actor": "edrin",
+      "proximity": 5,
+      "cutscene": {
+        "audienceRadius": 24,
+        "letterbox": 10,
+        "fade": 7,
+        "frames": [
+          {
+            "tick": 0,
+            "x": 348,
+            "y": 34,
+            "z": 274,
+            "yaw": -90.0,
+            "pitch": 15.95,
+            "fov": 59,
+            "easing": "smooth",
+            "track": "edrin"
+          },
+          {
+            "tick": 56,
+            "x": 353,
+            "y": 35,
+            "z": 279,
+            "yaw": -158.2,
+            "pitch": 29.12,
+            "fov": 58,
+            "easing": "smooth",
+            "track": "edrin"
+          },
+          {
+            "tick": 115,
+            "x": 357,
+            "y": 41,
+            "z": 272,
+            "yaw": 45.0,
+            "pitch": 72.55,
+            "fov": 67,
+            "easing": "cut",
+            "track": "edrin"
+          }
+        ],
+        "cues": [
+          {
+            "tick": 18,
+            "kind": "animate",
+            "actor": "edrin",
+            "asset": "greet",
+            "duration": 37
+          },
+          {
+            "tick": 38,
+            "kind": "particle",
+            "asset": "minecraft:wax_on",
+            "at": {
+              "x": 355,
+              "y": 33,
+              "z": 274
+            },
+            "count": 36
+          }
+        ]
+      },
+      "outcome": {
+        "speaker": "King Edrin",
+        "text": "The roads are open. Tell the families they can come home. Take the Dawn Seal, and thank you for bringing me back.",
+        "voice": "ternwatch_free_ternwatch_with_king_edrin_outcome",
+        "ticks": 157
       }
     }
   ],
   "secrets": [
     {
-      "id": "memorial",
+      "id": "ternwatch_fish_token",
       "at": {
-        "x": 86,
-        "y": 16,
-        "z": 69
+        "x": 85,
+        "y": 17,
+        "z": 151
       },
-      "name": "The names in the stone",
+      "name": "The ferry token",
       "clue": {
-        "speaker": "Oren",
-        "text": "Those are the names of the old watch. Mara put them there so we would remember the people we were trying to save.",
-        "voice": "kingdom2_memorial",
-        "ticks": 143
+        "speaker": "Tessa",
+        "text": "Rook stopped charging when the first families arrived. Leave the coin here for the next crossing.",
+        "voice": "ternwatch_ternwatch_fish_token",
+        "ticks": 113
       }
     },
     {
-      "id": "tribute",
+      "id": "ternwatch_mud_boot",
       "at": {
-        "x": 87,
-        "y": 22,
-        "z": 121
+        "x": 122,
+        "y": 18,
+        "z": 179
       },
-      "name": "The jar by the stairs",
+      "name": "A borrowed pair of boots",
       "clue": {
-        "speaker": "Sir Aldren",
-        "text": "The king kept this little tribute from the village. It was a reminder of whom the castle was built to protect.",
-        "voice": "kingdom2_tribute",
-        "ticks": 147
+        "speaker": "Rook",
+        "text": "One is too big and the other is too small. They still got me across.",
+        "voice": "ternwatch_ternwatch_mud_boot",
+        "ticks": 97
+      }
+    },
+    {
+      "id": "ternwatch_orchard_note",
+      "at": {
+        "x": 232,
+        "y": 19,
+        "z": 169
+      },
+      "name": "The apple tally",
+      "clue": {
+        "speaker": "Nella",
+        "text": "Six baskets went down to the bridge. I kept the smallest ones for when our friends come back.",
+        "voice": "ternwatch_ternwatch_orchard_note",
+        "ticks": 113
+      }
+    },
+    {
+      "id": "ternwatch_watch_chart",
+      "at": {
+        "x": 277,
+        "y": 24,
+        "z": 234
+      },
+      "name": "A map of the last lights",
+      "clue": {
+        "speaker": "Sable",
+        "text": "Those little marks are windows. We counted how many people would need to see the signal.",
+        "voice": "ternwatch_ternwatch_watch_chart",
+        "ticks": 109
       }
     }
   ],
+  "habitats": [
+    {
+      "id": "marsh_salmon",
+      "type": "salmon",
+      "at": {
+        "x": 177,
+        "y": 12,
+        "z": 199
+      },
+      "radius": 7,
+      "activation": 34
+    },
+    {
+      "id": "marsh_cod",
+      "type": "cod",
+      "at": {
+        "x": 168,
+        "y": 12,
+        "z": 205
+      },
+      "radius": 6,
+      "activation": 34
+    },
+    {
+      "id": "orchard_hare",
+      "type": "rabbit",
+      "at": {
+        "x": 218,
+        "y": 19,
+        "z": 169
+      },
+      "radius": 5,
+      "activation": 34
+    },
+    {
+      "id": "orchard_sheep",
+      "type": "sheep",
+      "at": {
+        "x": 229,
+        "y": 19,
+        "z": 189
+      },
+      "radius": 5,
+      "activation": 34
+    }
+  ],
   "trophy": "The Dawn Seal",
-  "score": "kingdom2_thornmere_at_dawn",
-  "scoreTicks": 960
+  "score": "ternwatch_waterline",
+  "scoreTicks": 960,
+  "music": {
+    "combat": "ternwatch_close_the_gates",
+    "boss": "ternwatch_open_water"
+  }
 }

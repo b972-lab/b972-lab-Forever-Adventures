@@ -1,0 +1,246 @@
+{
+  "schema": 1,
+  "id": "forgotten_kingdom",
+  "title": "The Forgotten Kingdom",
+  "summary": "Cross a flooded valley, light the watchfires, and rescue King Edrin from the crown that has taken him. Bring a sword, shield, and food.",
+  "requires": null,
+  "maxPlayers": 5,
+  "size": {
+    "x": 416,
+    "y": 64,
+    "z": 416
+  },
+  "start": {
+    "x": 211,
+    "y": 12,
+    "z": 257
+  },
+  "inventory": "keep",
+  "portal": {
+    "npc": "Sir Aldren",
+    "look": "river_march_aldren",
+    "invitation": "The river gates are shut, and the crown has turned our king against us. Come with me. The village is still alive.",
+    "particle": "minecraft:enchant",
+    "sound": "minecraft:block.respawn_anchor.charge",
+    "seconds": 180,
+    "voice": {
+      "speaker": "Sir Aldren",
+      "text": "The river gates are shut, and the crown has turned our king against us. Come with me. The village is still alive.",
+      "voice": "kingdom3_portal",
+      "ticks": 149
+    },
+    "style": {
+      "theme": "rift",
+      "color": "#41efd1",
+      "scale": 1.24,
+      "speed": 1.28
+    }
+  },
+  "scaling": {
+    "easy": 0.66,
+    "normal": 0.95,
+    "hard": 1.32,
+    "perExtraPlayer": 0.24
+  },
+  "atmosphere": {
+    "fog": "#a9bcc5",
+    "near": 53,
+    "far": 134
+  },
+  "startYaw": 150,
+  "connectBlocks": true,
+  "basins": [
+    {
+      "from": {
+        "x": 158,
+        "y": 8,
+        "z": 189
+      },
+      "to": {
+        "x": 158,
+        "y": 8,
+        "z": 194
+      }
+    },
+    {
+      "from": {
+        "x": 215,
+        "y": 15,
+        "z": 151
+      },
+      "to": {
+        "x": 217,
+        "y": 15,
+        "z": 155
+      }
+    },
+    {
+      "from": {
+        "x": 216,
+        "y": 16,
+        "z": 153
+      },
+      "to": {
+        "x": 216,
+        "y": 18,
+        "z": 153
+      }
+    },
+    {
+      "from": {
+        "x": 4,
+        "y": 5,
+        "z": 198
+      },
+      "to": {
+        "x": 126,
+        "y": 6,
+        "z": 206
+      }
+    },
+    {
+      "from": {
+        "x": 127,
+        "y": 5,
+        "z": 198
+      },
+      "to": {
+        "x": 138,
+        "y": 6,
+        "z": 206
+      }
+    },
+    {
+      "from": {
+        "x": 139,
+        "y": 5,
+        "z": 195
+      },
+      "to": {
+        "x": 150,
+        "y": 6,
+        "z": 203
+      }
+    },
+    {
+      "from": {
+        "x": 151,
+        "y": 5,
+        "z": 194
+      },
+      "to": {
+        "x": 162,
+        "y": 6,
+        "z": 202
+      }
+    },
+    {
+      "from": {
+        "x": 163,
+        "y": 5,
+        "z": 195
+      },
+      "to": {
+        "x": 174,
+        "y": 6,
+        "z": 203
+      }
+    },
+    {
+      "from": {
+        "x": 175,
+        "y": 5,
+        "z": 191
+      },
+      "to": {
+        "x": 186,
+        "y": 6,
+        "z": 199
+      }
+    },
+    {
+      "from": {
+        "x": 187,
+        "y": 5,
+        "z": 189
+      },
+      "to": {
+        "x": 198,
+        "y": 6,
+        "z": 197
+      }
+    },
+    {
+      "from": {
+        "x": 199,
+        "y": 5,
+        "z": 193
+      },
+      "to": {
+        "x": 210,
+        "y": 6,
+        "z": 201
+      }
+    },
+    {
+      "from": {
+        "x": 211,
+        "y": 5,
+        "z": 197
+      },
+      "to": {
+        "x": 222,
+        "y": 6,
+        "z": 205
+      }
+    },
+    {
+      "from": {
+        "x": 223,
+        "y": 5,
+        "z": 196
+      },
+      "to": {
+        "x": 234,
+        "y": 6,
+        "z": 204
+      }
+    },
+    {
+      "from": {
+        "x": 235,
+        "y": 5,
+        "z": 195
+      },
+      "to": {
+        "x": 246,
+        "y": 6,
+        "z": 203
+      }
+    },
+    {
+      "from": {
+        "x": 247,
+        "y": 5,
+        "z": 196
+      },
+      "to": {
+        "x": 256,
+        "y": 6,
+        "z": 204
+      }
+    },
+    {
+      "from": {
+        "x": 257,
+        "y": 5,
+        "z": 196
+      },
+      "to": {
+        "x": 411,
+        "y": 6,
+        "z": 204
+      }
+    }
+  ]
+}

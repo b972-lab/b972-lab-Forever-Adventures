@@ -2,15 +2,17 @@
   {
     "id": "forgotten_kingdom",
     "title": "The Forgotten Kingdom",
-    "setting": "Thornmere, a timber village, a wooded ravine and a hilltop castle with a glass-vaulted throne hall",
-    "story": "A soldier and two survivors help the party secure the village and bring their cursed king home.",
+    "setting": "Ternwatch market, marsh crossing, walled orchard, ridge signal station and a copper-domed keep",
+    "story": "Open the marsh crossing and light the ridge beacons. Follow the refugees' route to the fort and free King Edrin so the families can go home.",
     "signature": [
-      "named_wardstones",
-      "ravine_bridge_winch",
-      "cursed_soldiers",
-      "rampart_archery",
-      "telegraphed_royal_shockwave",
-      "dawn_restoration"
+      "ternwatch_market_white_flags",
+      "gated_marsh_crossing_circuit",
+      "orchard_shelter_and_signal_chart",
+      "timed_ridge_rescue_beacons",
+      "glass_hall_floor_wave"
+    ],
+    "previousEditions": [
+      {"name": "Living Bellward", "setting": "Mill market, reservoir, quarry, abbey and lantern tower", "signature": ["quarry_release_sequence", "bell_ritual_under_open_cloister", "iron_vow_arena_transformation"], "revision": "4118004f7cbfaf919c3b6a6f53d4b8073e61bd24d6968b6f69fb064627e186e7"}
     ],
     "targetMinutes": [
       45,
@@ -20,6 +22,7 @@
   },
   {
     "id": "skyglass_observatory",
+    "listed": false,
     "title": "The Skyglass Observatory",
     "setting": "Floating copper and quartz decks around an aurora observatory",
     "story": "Repair a stranded observatory and use a living lens to reconnect with the valleys below.",

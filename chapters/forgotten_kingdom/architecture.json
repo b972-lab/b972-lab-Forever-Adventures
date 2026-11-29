@@ -1,0 +1,424 @@
+[
+  {
+    "id": "tern-inn",
+    "footprint": {
+      "from": {
+        "x": 96,
+        "y": 16,
+        "z": 127
+      },
+      "to": {
+        "x": 112,
+        "y": 26,
+        "z": 145
+      }
+    },
+    "clearance": 2,
+    "roomClearance": [
+      {
+        "from": {
+          "x": 103,
+          "y": 17,
+          "z": 131
+        },
+        "to": {
+          "x": 105,
+          "y": 18,
+          "z": 143
+        }
+      }
+    ],
+    "entries": [
+      {
+        "x": 104,
+        "y": 17,
+        "z": 144
+      }
+    ],
+    "roofs": [
+      {
+        "from": {
+          "x": 96,
+          "y": 22,
+          "z": 127
+        },
+        "to": {
+          "x": 112,
+          "y": 26,
+          "z": 145
+        }
+      }
+    ],
+    "rotation": 0,
+    "purpose": "inn"
+  },
+  {
+    "id": "fish-shop",
+    "footprint": {
+      "from": {
+        "x": 82,
+        "y": 16,
+        "z": 146
+      },
+      "to": {
+        "x": 92,
+        "y": 24,
+        "z": 160
+      }
+    },
+    "clearance": 2,
+    "roomClearance": [
+      {
+        "from": {
+          "x": 86,
+          "y": 17,
+          "z": 150
+        },
+        "to": {
+          "x": 88,
+          "y": 18,
+          "z": 158
+        }
+      }
+    ],
+    "entries": [
+      {
+        "x": 87,
+        "y": 17,
+        "z": 159
+      }
+    ],
+    "roofs": [
+      {
+        "from": {
+          "x": 82,
+          "y": 22,
+          "z": 146
+        },
+        "to": {
+          "x": 92,
+          "y": 24,
+          "z": 160
+        }
+      }
+    ],
+    "rotation": 0,
+    "purpose": "storage"
+  },
+  {
+    "id": "west-stall",
+    "footprint": {
+      "from": {
+        "x": 82,
+        "y": 16,
+        "z": 122
+      },
+      "to": {
+        "x": 88,
+        "y": 21,
+        "z": 127
+      }
+    },
+    "clearance": 1,
+    "roomClearance": [
+      {
+        "from": {
+          "x": 84,
+          "y": 17,
+          "z": 125
+        },
+        "to": {
+          "x": 86,
+          "y": 18,
+          "z": 126
+        }
+      }
+    ],
+    "entries": [
+      {
+        "x": 85,
+        "y": 17,
+        "z": 127
+      }
+    ],
+    "roofs": [
+      {
+        "from": {
+          "x": 82,
+          "y": 20,
+          "z": 122
+        },
+        "to": {
+          "x": 88,
+          "y": 21,
+          "z": 127
+        }
+      }
+    ],
+    "rotation": 0,
+    "purpose": "market stall"
+  },
+  {
+    "id": "lamp-stall",
+    "footprint": {
+      "from": {
+        "x": 99,
+        "y": 16,
+        "z": 114
+      },
+      "to": {
+        "x": 105,
+        "y": 21,
+        "z": 119
+      }
+    },
+    "clearance": 1,
+    "roomClearance": [
+      {
+        "from": {
+          "x": 101,
+          "y": 17,
+          "z": 117
+        },
+        "to": {
+          "x": 103,
+          "y": 18,
+          "z": 118
+        }
+      }
+    ],
+    "entries": [
+      {
+        "x": 102,
+        "y": 17,
+        "z": 119
+      }
+    ],
+    "roofs": [
+      {
+        "from": {
+          "x": 99,
+          "y": 20,
+          "z": 114
+        },
+        "to": {
+          "x": 105,
+          "y": 21,
+          "z": 119
+        }
+      }
+    ],
+    "rotation": 0,
+    "purpose": "market stall"
+  },
+  {
+    "id": "ferry-shelter",
+    "footprint": {
+      "from": {
+        "x": 117,
+        "y": 17,
+        "z": 169
+      },
+      "to": {
+        "x": 129,
+        "y": 26,
+        "z": 183
+      }
+    },
+    "clearance": 2,
+    "roomClearance": [
+      {
+        "from": {
+          "x": 122,
+          "y": 18,
+          "z": 173
+        },
+        "to": {
+          "x": 124,
+          "y": 19,
+          "z": 181
+        }
+      }
+    ],
+    "entries": [
+      {
+        "x": 123,
+        "y": 18,
+        "z": 182
+      }
+    ],
+    "roofs": [
+      {
+        "from": {
+          "x": 117,
+          "y": 23,
+          "z": 169
+        },
+        "to": {
+          "x": 129,
+          "y": 26,
+          "z": 183
+        }
+      }
+    ],
+    "rotation": 0,
+    "purpose": "smithy"
+  },
+  {
+    "id": "orchard-house",
+    "footprint": {
+      "from": {
+        "x": 223,
+        "y": 18,
+        "z": 154
+      },
+      "to": {
+        "x": 233,
+        "y": 26,
+        "z": 166
+      }
+    },
+    "clearance": 2,
+    "roomClearance": [
+      {
+        "from": {
+          "x": 227,
+          "y": 19,
+          "z": 158
+        },
+        "to": {
+          "x": 229,
+          "y": 20,
+          "z": 164
+        }
+      }
+    ],
+    "entries": [
+      {
+        "x": 228,
+        "y": 19,
+        "z": 165
+      }
+    ],
+    "roofs": [
+      {
+        "from": {
+          "x": 223,
+          "y": 24,
+          "z": 154
+        },
+        "to": {
+          "x": 233,
+          "y": 26,
+          "z": 166
+        }
+      }
+    ],
+    "rotation": 0,
+    "purpose": "farmhouse"
+  },
+  {
+    "id": "ridge-guardhouse",
+    "footprint": {
+      "from": {
+        "x": 270,
+        "y": 23,
+        "z": 224
+      },
+      "to": {
+        "x": 282,
+        "y": 32,
+        "z": 234
+      }
+    },
+    "clearance": 2,
+    "roomClearance": [
+      {
+        "from": {
+          "x": 275,
+          "y": 24,
+          "z": 228
+        },
+        "to": {
+          "x": 277,
+          "y": 25,
+          "z": 232
+        }
+      }
+    ],
+    "entries": [
+      {
+        "x": 276,
+        "y": 24,
+        "z": 233
+      }
+    ],
+    "roofs": [
+      {
+        "from": {
+          "x": 270,
+          "y": 29,
+          "z": 224
+        },
+        "to": {
+          "x": 282,
+          "y": 32,
+          "z": 234
+        }
+      }
+    ],
+    "rotation": 0,
+    "purpose": "guardroom"
+  },
+  {
+    "id": "crossing-deck",
+    "approaches": [
+      {
+        "from": {
+          "x": 146,
+          "y": 18,
+          "z": 182
+        },
+        "to": {
+          "x": 200,
+          "y": 18,
+          "z": 182
+        }
+      }
+    ]
+  },
+  {
+    "id": "orchard-fence",
+    "supports": [
+      {
+        "from": {
+          "x": 208,
+          "y": 19,
+          "z": 157
+        },
+        "to": {
+          "x": 217,
+          "y": 19,
+          "z": 157
+        }
+      }
+    ]
+  },
+  {
+    "id": "lantern-hall-aisle",
+    "approaches": [
+      {
+        "from": {
+          "x": 334,
+          "y": 30,
+          "z": 274
+        },
+        "to": {
+          "x": 347,
+          "y": 30,
+          "z": 274
+        }
+      }
+    ]
+  }
+]

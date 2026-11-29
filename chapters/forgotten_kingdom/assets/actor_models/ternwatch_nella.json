@@ -1,0 +1,167 @@
+{
+  "boxes": [
+    {
+      "joint": "body",
+      "u": 0,
+      "v": 32,
+      "x": -4,
+      "y": 2,
+      "z": -3,
+      "width": 8,
+      "height": 9,
+      "depth": 1
+    },
+    {
+      "joint": "head",
+      "u": 0,
+      "v": 32,
+      "x": -5,
+      "y": -9,
+      "z": -5,
+      "width": 10,
+      "height": 3,
+      "depth": 10
+    }
+  ],
+  "animations": {
+    "greet": {
+      "tracks": [
+        {
+          "joint": "right_arm",
+          "keys": [
+            {
+              "at": 0,
+              "pitch": 0,
+              "yaw": 0,
+              "roll": 0
+            },
+            {
+              "at": 0.35,
+              "pitch": -115,
+              "yaw": 0,
+              "roll": -34
+            },
+            {
+              "at": 0.65,
+              "pitch": -105,
+              "yaw": 0,
+              "roll": -66
+            },
+            {
+              "at": 1,
+              "pitch": 0,
+              "yaw": 0,
+              "roll": 0
+            }
+          ]
+        }
+      ]
+    },
+    "work": {
+      "tracks": [
+        {
+          "joint": "right_arm",
+          "keys": [
+            {
+              "at": 0,
+              "pitch": -28,
+              "yaw": 0,
+              "roll": 0
+            },
+            {
+              "at": 0.4,
+              "pitch": -67,
+              "yaw": -12,
+              "roll": -12
+            },
+            {
+              "at": 0.64,
+              "pitch": -32,
+              "yaw": 0,
+              "roll": -4
+            },
+            {
+              "at": 1,
+              "pitch": -28,
+              "yaw": 0,
+              "roll": 0
+            }
+          ]
+        },
+        {
+          "joint": "head",
+          "keys": [
+            {
+              "at": 0,
+              "pitch": 3,
+              "yaw": 0,
+              "roll": 0
+            },
+            {
+              "at": 0.48,
+              "pitch": 24,
+              "yaw": 0,
+              "roll": 0
+            },
+            {
+              "at": 1,
+              "pitch": 3,
+              "yaw": 0,
+              "roll": 0
+            }
+          ]
+        }
+      ]
+    },
+    "inspect": {
+      "tracks": [
+        {
+          "joint": "head",
+          "keys": [
+            {
+              "at": 0,
+              "pitch": 0,
+              "yaw": -16,
+              "roll": 0
+            },
+            {
+              "at": 0.45,
+              "pitch": 18,
+              "yaw": 16,
+              "roll": 0
+            },
+            {
+              "at": 1,
+              "pitch": 0,
+              "yaw": -16,
+              "roll": 0
+            }
+          ]
+        },
+        {
+          "joint": "body",
+          "keys": [
+            {
+              "at": 0,
+              "pitch": 0,
+              "yaw": -4,
+              "roll": 0
+            },
+            {
+              "at": 0.5,
+              "pitch": 6,
+              "yaw": 6,
+              "roll": 0
+            },
+            {
+              "at": 1,
+              "pitch": 0,
+              "yaw": -4,
+              "roll": 0
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

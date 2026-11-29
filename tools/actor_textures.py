@@ -47,3 +47,42 @@ if __name__ == '__main__':
     OUT.mkdir(parents=True, exist_ok=True)
     for name, colors in PALETTES.items():
         make_skin(colors, name).save(OUT / f'{name}.png')
+
+# Core combat looks are available in every chapter. Cuboids share the existing actor rig.
+COMBAT = {
+    'guard': (('#9a8074','#4a5060','#292c38','#d1745d'),
+              (('body', -5, 0, 2, 10, 11, 1), ('head', -4, -8, -4, 8, 2, 8))),
+    'archer': (('#8e776c','#596249','#34352b','#e0b767'),
+               (('body', -3, 0, 2, 4, 13, 2), ('head', -5, -10, -5, 10, 3, 10))),
+    'heavy': (('#93837e','#545e69','#32303b','#d19a66'),
+              (('left_arm', 0, -2, -3, 6, 4, 6), ('right_arm', -4, -2, -3, 6, 4, 6))),
+    'assassin': (('#8e787a','#403344','#252036','#e2a384'),
+                 (('head', -4, -6, -5, 8, 2, 1), ('body', -4, 0, 2, 8, 12, 1))),
+    'mage': (('#9a74ae','#432b65','#26284a','#6cf0d9'),
+             (('head', -5, -10, -5, 10, 4, 10), ('head', -3, -12, -3, 6, 3, 6),
+              ('body', -5, 2, 2, 10, 15, 1))),
+    'commander': (('#947775','#6b3247','#303544','#f5c374'),
+                  (('body', -5, -2, 2, 10, 14, 1), ('head', -2, -12, 1, 4, 5, 2))),
+}
+
+def combat_assets():
+    from assemble_chapters import write
+    models = OUT.parents[2] / 'actor_models'
+    for role, (colors, geometry) in COMBAT.items():
+        name = 'combat_' + role
+        image = make_skin(colors, name)
+        draw = ImageDraw.Draw(image)
+        for y in range(32,47):
+            for x in range(64):
+                tone = (x*5+y*3) % 17
+                draw.point((x,y), colors[3] if tone < 2 else colors[1] if tone < 8 else colors[2])
+        for x in (9,14):
+            draw.point((x,11), '#f2b5ea' if role in ('mage','assassin') else '#ffce87')
+        image.save(OUT / f'{name}.png')
+        write(models / f'{name}.json', {'boxes':[
+            dict(joint=joint,u=0,v=32,x=x,y=y,z=z,width=w,height=h,depth=d)
+            for joint,x,y,z,w,h,d in geometry
+        ]})
+
+if __name__ == '__main__':
+    combat_assets()

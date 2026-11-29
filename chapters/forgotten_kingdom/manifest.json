@@ -2,38 +2,168 @@
   "schema": 1,
   "id": "forgotten_kingdom",
   "title": "The Forgotten Kingdom",
-  "summary": "Help a village trapped by a curse. Follow its survivors to the castle and bring their king home. Bring a sword, shield and food.",
+  "summary": "Lead the families of Ternwatch to safety. Open the marsh crossing, light the hill signal, and free King Edrin. Bring armor, food, and a weapon.",
   "requires": null,
   "maxPlayers": 5,
   "size": {
-    "x": 156,
-    "y": 70,
-    "z": 160
+    "x": 432,
+    "y": 80,
+    "z": 432
   },
   "start": {
-    "x": 55,
-    "y": 10,
-    "z": 9
+    "x": 54,
+    "y": 17,
+    "z": 108
   },
   "inventory": "keep",
   "portal": {
     "npc": "Sir Aldren",
-    "look": "kingdom_aldren",
-    "invitation": "King Edrin shut himself in the castle to save us. Now the curse is using him. Bring a sword and shield, then meet me at the lantern on the other side.",
+    "look": "bellward_aldren",
+    "invitation": "The king has locked the valley down. Families are waiting across the marsh. Follow me and help us bring them home.",
     "particle": "minecraft:wax_on",
-    "sound": "minecraft:block.amethyst_block.chime",
-    "seconds": 135,
+    "sound": "minecraft:block.bell.resonate",
+    "seconds": 180,
     "voice": {
       "speaker": "Sir Aldren",
-      "text": "King Edrin shut himself in the castle to save us. Now the curse is using him. Bring a sword and shield, then meet me at the lantern on the other side.",
-      "voice": "kingdom2_portal",
-      "ticks": 201
+      "text": "The king has locked the valley down. Families are waiting across the marsh. Follow me and help us bring them home.",
+      "voice": "ternwatch_portal",
+      "ticks": 149
+    },
+    "style": {
+      "theme": "rift",
+      "color": "#e8b37a",
+      "scale": 1.28,
+      "speed": 1.2
     }
   },
   "scaling": {
-    "easy": 0.6,
-    "normal": 1.0,
-    "hard": 1.35,
-    "perExtraPlayer": 0.22
-  }
+    "easy": 0.67,
+    "normal": 0.91,
+    "hard": 1.24,
+    "perExtraPlayer": 0.23
+  },
+  "startYaw": -52,
+  "connectBlocks": true,
+  "basins": [
+    {
+      "from": {
+        "x": 168,
+        "y": 13,
+        "z": 176
+      },
+      "to": {
+        "x": 176,
+        "y": 13,
+        "z": 177
+      }
+    },
+    {
+      "from": {
+        "x": 162,
+        "y": 12,
+        "z": 178
+      },
+      "to": {
+        "x": 182,
+        "y": 13,
+        "z": 180
+      }
+    },
+    {
+      "from": {
+        "x": 156,
+        "y": 12,
+        "z": 181
+      },
+      "to": {
+        "x": 187,
+        "y": 13,
+        "z": 183
+      }
+    },
+    {
+      "from": {
+        "x": 151,
+        "y": 11,
+        "z": 184
+      },
+      "to": {
+        "x": 191,
+        "y": 13,
+        "z": 188
+      }
+    },
+    {
+      "from": {
+        "x": 149,
+        "y": 10,
+        "z": 189
+      },
+      "to": {
+        "x": 195,
+        "y": 13,
+        "z": 193
+      }
+    },
+    {
+      "from": {
+        "x": 151,
+        "y": 10,
+        "z": 194
+      },
+      "to": {
+        "x": 197,
+        "y": 13,
+        "z": 201
+      }
+    },
+    {
+      "from": {
+        "x": 152,
+        "y": 10,
+        "z": 202
+      },
+      "to": {
+        "x": 196,
+        "y": 13,
+        "z": 206
+      }
+    },
+    {
+      "from": {
+        "x": 157,
+        "y": 11,
+        "z": 207
+      },
+      "to": {
+        "x": 192,
+        "y": 13,
+        "z": 211
+      }
+    },
+    {
+      "from": {
+        "x": 163,
+        "y": 12,
+        "z": 212
+      },
+      "to": {
+        "x": 188,
+        "y": 13,
+        "z": 215
+      }
+    },
+    {
+      "from": {
+        "x": 169,
+        "y": 13,
+        "z": 216
+      },
+      "to": {
+        "x": 178,
+        "y": 13,
+        "z": 217
+      }
+    }
+  ]
 }

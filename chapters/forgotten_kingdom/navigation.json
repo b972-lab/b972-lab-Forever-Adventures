@@ -1,0 +1,109 @@
+{
+  "landmarks": [
+    {
+      "id": "entry",
+      "at": {
+        "x": 54,
+        "y": 17,
+        "z": 108
+      }
+    },
+    {
+      "id": "market",
+      "at": {
+        "x": 95,
+        "y": 17,
+        "z": 131
+      }
+    },
+    {
+      "id": "landing",
+      "at": {
+        "x": 133,
+        "y": 18,
+        "z": 176
+      }
+    },
+    {
+      "id": "orchard",
+      "at": {
+        "x": 221,
+        "y": 19,
+        "z": 172
+      }
+    },
+    {
+      "id": "signal",
+      "at": {
+        "x": 258,
+        "y": 24,
+        "z": 228
+      }
+    },
+    {
+      "id": "gate",
+      "at": {
+        "x": 294,
+        "y": 30,
+        "z": 274
+      }
+    },
+    {
+      "id": "court",
+      "at": {
+        "x": 312,
+        "y": 30,
+        "z": 273
+      },
+      "after": "lift_the_outer_gate",
+      "locked": true
+    },
+    {
+      "id": "hall",
+      "at": {
+        "x": 334,
+        "y": 30,
+        "z": 274
+      },
+      "after": "open_the_glass_hall",
+      "locked": true
+    }
+  ],
+  "links": [
+    {
+      "from": "entry",
+      "to": "market",
+      "after": null
+    },
+    {
+      "from": "market",
+      "to": "landing",
+      "after": null
+    },
+    {
+      "from": "landing",
+      "to": "orchard",
+      "after": null
+    },
+    {
+      "from": "orchard",
+      "to": "signal",
+      "after": null
+    },
+    {
+      "from": "signal",
+      "to": "gate",
+      "after": null
+    },
+    {
+      "from": "gate",
+      "to": "court",
+      "after": "lift_the_outer_gate"
+    },
+    {
+      "from": "court",
+      "to": "hall",
+      "after": "open_the_glass_hall"
+    }
+  ]
+}

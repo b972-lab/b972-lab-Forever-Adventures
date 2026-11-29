@@ -1,0 +1,89 @@
+{
+  "purpose": "windmill",
+  "theme": "timber-and-chalk",
+  "size": {
+    "x": 17,
+    "y": 18,
+    "z": 15
+  },
+  "footprint": {
+    "from": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "to": {
+      "x": 16,
+      "y": 0,
+      "z": 14
+    }
+  },
+  "entrance": {
+    "at": {
+      "x": 8,
+      "y": 1,
+      "z": 12
+    },
+    "facing": "south"
+  },
+  "rooms": [
+    {
+      "from": {
+        "x": 7,
+        "y": 1,
+        "z": 8
+      },
+      "to": {
+        "x": 9,
+        "y": 2,
+        "z": 10
+      }
+    }
+  ],
+  "roof": {
+    "from": {
+      "x": 4,
+      "y": 12,
+      "z": 3
+    },
+    "to": {
+      "x": 12,
+      "y": 15,
+      "z": 11
+    }
+  },
+  "clearance": 2,
+  "foundationDepth": 6,
+  "furniture": [
+    {
+      "x": 6,
+      "y": 1,
+      "z": 6
+    },
+    {
+      "x": 10,
+      "y": 1,
+      "z": 6
+    }
+  ],
+  "activity": [
+    {
+      "x": 8,
+      "y": 1,
+      "z": 9
+    }
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "landscaping": "Keep the sails visible from the lane.",
+  "neighbors": [
+    "yard",
+    "street",
+    "garden"
+  ],
+  "provenance": "Original Forever Adventures block plan"
+}

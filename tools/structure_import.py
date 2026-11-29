@@ -10,6 +10,36 @@ DIRECTIONS = ('north', 'east', 'south', 'west')
 BLOCK = re.compile(r'minecraft:[a-z0-9_]+(?:\[[a-z0-9_=,]+\])?')
 
 
+def write_java_structure(path, blocks):
+    """Export an original block plan for reuse as a vanilla Java template."""
+    import nbtlib as nbt
+    if not blocks or any(min(pos) < 0 or not BLOCK.fullmatch(state) for pos, state in blocks.items()):
+        raise ValueError('Java template requires nonnegative coordinates and valid block states')
+    size = dimensions(max(pos[i] for pos in blocks) + 1 for i in range(3))
+    states = sorted(set(blocks.values()))
+    indexes = {state: i for i, state in enumerate(states)}
+    palette = []
+    for state in states:
+        name, _, properties = state.partition('[')
+        entry = nbt.Compound({'Name': nbt.String(name)})
+        if properties:
+            entry['Properties'] = nbt.Compound({
+                key: nbt.String(value) for key, value in
+                (prop.split('=', 1) for prop in properties[:-1].split(','))
+            })
+        palette.append(entry)
+    nbt.File({
+        'DataVersion': nbt.Int(3955),
+        'size': nbt.List[nbt.Int](size),
+        'palette': nbt.List[nbt.Compound](palette),
+        'blocks': nbt.List[nbt.Compound]([
+            nbt.Compound({'pos': nbt.List[nbt.Int](pos), 'state': nbt.Int(indexes[state])})
+            for pos, state in sorted(blocks.items())
+        ]),
+        'entities': nbt.List[nbt.Compound]([]),
+    }).save(path, gzipped=True)
+
+
 def dimensions(size):
     result = tuple(map(int, size))
     if len(result) != 3 or any(n <= 0 or n > 160 for n in result) or prod(result) > MAX_VOLUME:
@@ -71,11 +101,11 @@ def sponge(root):
         yield (i % w, i // (w*l), (i // w) % l), palette[state]
 
 
-def rotate_state(state, turns):
+def rotate_state(state, turns, mirror=False):
     block, bracket, values = state.partition('[')
-    if not bracket or not turns:
+    if not bracket or not turns and not mirror:
         return state
-    rotated = {name: DIRECTIONS[(i+turns)%4] for i,name in enumerate(DIRECTIONS)}
+    rotated = {name: DIRECTIONS[((-i if mirror else i)+turns)%4] for i,name in enumerate(DIRECTIONS)}
     properties = {}
     for field in values.rstrip(']').split(','):
         key, value = field.split('=')
@@ -84,7 +114,7 @@ def rotate_state(state, turns):
         elif key == 'axis' and turns%2 and value in ('x','z'):
             value = 'x' if value == 'z' else 'z'
         elif key == 'rotation':
-            value = str((int(value)+4*turns)%16)
+            value = str((int(value)*(-1 if mirror else 1)+4*turns)%16)
         elif key == 'shape':
             if value.startswith('ascending_'):
                 value = 'ascending_' + rotated[value[10:]]
@@ -93,11 +123,25 @@ def rotate_state(state, turns):
             elif value in ('north_east','north_west','south_east','south_west'):
                 a,b = (rotated[direction] for direction in value.split('_'))
                 value = '_'.join(sorted((a,b), key=lambda direction: direction not in ('north','south')))
+            elif mirror and value.endswith(('_left','_right')):
+                prefix,side=value.rsplit('_',1)
+                value=prefix+('_right' if side=='left' else '_left')
+        elif mirror and key == 'hinge' and value in ('left','right'):
+            value = 'right' if value == 'left' else 'left'
         properties[rotated.get(key,key)] = value
     return block+'['+','.join(f'{k}={v}' for k,v in sorted(properties.items()))+']'
 
 
-def load_structure(path, rotation=0, include_air=False):
+def rotate_offset(coords, rotation, mirror=False):
+    x,y,z = coords
+    if mirror:
+        x=-x
+    for _ in range(rotation//90):
+        x,z = -z,x
+    return x,y,z
+
+
+def load_structure(path, rotation=0, include_air=False, mirror=False):
     import nbtlib
     path = Path(path)
     if rotation not in (0,90,180,270):
@@ -128,9 +172,7 @@ def load_structure(path, rotation=0, include_air=False):
             if not include_air or block=='minecraft:structure_void':
                 continue
             block='minecraft:air'
-        for _ in range(rotation//90):
-            x,z = -z,x
-        output[x,y,z] = rotate_state(block,rotation//90)
+        output[rotate_offset((x,y,z),rotation,mirror)] = rotate_state(block,rotation//90,mirror)
     if not output:
         raise ValueError('Structure does not contain any importable blocks')
     return output

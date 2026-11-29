@@ -26,14 +26,17 @@ public final class AdventureMechanics {
     static {
         register("talk", new Mechanic() {
             @Override
+            public void tick(AdventurePlay.Scene scene) { scene.proximityConversation(); }
+
+            @Override
             public void actor(AdventurePlay.Scene scene, ServerPlayer player, String id) {
-                if (id.equals(scene.goal().actor())) scene.advance();
+                if (scene.goal().proximity() == null && id.equals(scene.goal().actor())) scene.advance();
             }
         });
         register("reach", new Mechanic() {
             @Override
             public void tick(AdventurePlay.Scene scene) {
-                if (scene.near(scene.goal().target(), 3)) scene.advance();
+                if (scene.near(scene.goal().target(), scene.goal().arrivalRadius() == null ? 3 : scene.goal().arrivalRadius())) scene.advance();
             }
         });
         register("combat", new Mechanic() {
@@ -54,7 +57,7 @@ public final class AdventureMechanics {
                 else if (pressed != expected - 1) {
                     scene.session().progress = 0;
                     scene.commit();
-                    AdventureSessions.say(player, "The pattern faded. Begin with the first switch.");
+                    scene.feedback("The pattern faded. Begin with the first switch.");
                 }
             }
         });
@@ -99,7 +102,7 @@ public final class AdventureMechanics {
                 if (scene.near(scene.goal().target(), 5)) {
                     int elapsed = scene.runtime().heldTicks += AdventurePlay.INTERVAL;
                     if (elapsed >= scene.goal().seconds() * 20) scene.advance();
-                    else if (elapsed % 100 == 0) scene.announce((scene.goal().seconds() - elapsed / 20) + " seconds remaining.");
+                    else if (elapsed % 100 == 0) scene.feedback((scene.goal().seconds() - elapsed / 20) + " seconds remaining.");
                 } else {
                     scene.runtime().heldTicks = 0;
                 }

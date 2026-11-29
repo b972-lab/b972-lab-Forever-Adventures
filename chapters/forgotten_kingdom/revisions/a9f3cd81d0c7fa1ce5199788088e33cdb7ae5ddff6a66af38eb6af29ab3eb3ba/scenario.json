@@ -1,0 +1,956 @@
+{
+  "actors": [
+    {
+      "id": "aldren",
+      "name": "Sir Aldren",
+      "look": "kingdom_aldren",
+      "at": {
+        "x": 51,
+        "y": 10,
+        "z": 15
+      },
+      "companion": false,
+      "greeting": {
+        "speaker": "Sir Aldren",
+        "text": "Take a breath. We will get the village out of this.",
+        "voice": "kingdom2_aldren_greeting",
+        "ticks": 68
+      },
+      "lore": {
+        "speaker": "Sir Aldren",
+        "text": "The king stayed behind when the rest of us fled. I should have gone back for him.",
+        "voice": "kingdom2_aldren_lore",
+        "ticks": 105
+      }
+    },
+    {
+      "id": "mara",
+      "name": "Mara",
+      "look": "kingdom_mara",
+      "at": {
+        "x": 51,
+        "y": 12,
+        "z": 37
+      },
+      "companion": false,
+      "greeting": {
+        "speaker": "Mara",
+        "text": "If you are here to help, lower your sword. You are safe in my inn.",
+        "voice": "kingdom2_mara_greeting",
+        "ticks": 75
+      },
+      "lore": {
+        "speaker": "Mara",
+        "text": "The well was the last place we all met before the curse. Now nobody dares leave their house.",
+        "voice": "kingdom2_mara_lore",
+        "ticks": 113
+      }
+    },
+    {
+      "id": "oren",
+      "name": "Oren",
+      "look": "kingdom_oren",
+      "at": {
+        "x": 90,
+        "y": 15,
+        "z": 71
+      },
+      "companion": false,
+      "greeting": {
+        "speaker": "Oren",
+        "text": "Watch that step. The ground has washed out beneath the old bridge.",
+        "voice": "kingdom2_oren_greeting",
+        "ticks": 89
+      },
+      "lore": {
+        "speaker": "Oren",
+        "text": "I fixed the bridge wheel yesterday. The purple handle on the near bank still works.",
+        "voice": "kingdom2_oren_lore",
+        "ticks": 107
+      }
+    },
+    {
+      "id": "king",
+      "name": "King Edrin",
+      "look": "kingdom_edrin",
+      "at": {
+        "x": 84,
+        "y": 22,
+        "z": 150
+      },
+      "companion": false,
+      "greeting": {
+        "speaker": "King Edrin",
+        "text": "I owe the village an explanation. Will you come with me?",
+        "voice": "kingdom2_king_greeting",
+        "ticks": 77
+      },
+      "lore": null,
+      "firstObjective": 10
+    }
+  ],
+  "goals": [
+    {
+      "id": "meet_sir_aldren",
+      "title": "Meet Sir Aldren",
+      "kind": "talk",
+      "target": {
+        "x": 51,
+        "y": 10,
+        "z": 15
+      },
+      "checkpoint": {
+        "x": 55,
+        "y": 10,
+        "z": 9
+      },
+      "hint": "Follow the lampposts along the path. Right-click Sir Aldren to talk.",
+      "actor": "aldren",
+      "outcome": {
+        "speaker": "Sir Aldren",
+        "text": "The curse has turned our guards against us. Follow the road down to the inn with the warm windows. Mara knows which villagers are still inside.",
+        "voice": "kingdom2_meet_sir_aldren_outcome",
+        "ticks": 191
+      }
+    },
+    {
+      "id": "find_mara_at_the_inn",
+      "title": "Find Mara at the inn",
+      "kind": "talk",
+      "target": {
+        "x": 51,
+        "y": 12,
+        "z": 37
+      },
+      "checkpoint": {
+        "x": 55,
+        "y": 12,
+        "z": 26
+      },
+      "hint": "Find the inn with gold windows and a timber porch. Right-click Mara inside.",
+      "actor": "mara",
+      "outcome": {
+        "speaker": "Mara",
+        "text": "The old guards are surrounding the well. Clear them out so the families can reach the forest shelter. Keep your shield up when they get close.",
+        "voice": "kingdom2_find_mara_at_the_inn_outcome",
+        "ticks": 161
+      }
+    },
+    {
+      "id": "clear_the_village_square",
+      "title": "Clear the village square",
+      "kind": "combat",
+      "target": {
+        "x": 67,
+        "y": 12,
+        "z": 43
+      },
+      "checkpoint": {
+        "x": 59,
+        "y": 12,
+        "z": 37
+      },
+      "hint": "Defeat the cursed guards around the square. Use the well and cart to break up the group.",
+      "enemies": [
+        {
+          "type": "guard",
+          "at": {
+            "x": 64,
+            "y": 12,
+            "z": 39
+          },
+          "name": "Cursed guard",
+          "health": 16,
+          "combat": {
+            "area": {
+              "from": {
+                "x": 56,
+                "y": 10,
+                "z": 33
+              },
+              "to": {
+                "x": 84,
+                "y": 18,
+                "z": 53
+              }
+            },
+            "pursuit": 18,
+            "patrol": [
+              {
+                "x": 63,
+                "y": 12,
+                "z": 37
+              },
+              {
+                "x": 65,
+                "y": 12,
+                "z": 43
+              }
+            ]
+          }
+        },
+        {
+          "type": "heavy",
+          "at": {
+            "x": 77,
+            "y": 12,
+            "z": 39
+          },
+          "name": "Cursed heavy",
+          "health": 20,
+          "combat": {
+            "area": {
+              "from": {
+                "x": 56,
+                "y": 10,
+                "z": 33
+              },
+              "to": {
+                "x": 84,
+                "y": 18,
+                "z": 53
+              }
+            },
+            "detection": 12,
+            "pursuit": 19,
+            "posts": [
+              {
+                "x": 80,
+                "y": 12,
+                "z": 38
+              }
+            ]
+          }
+        },
+        {
+          "type": "assassin",
+          "at": {
+            "x": 79,
+            "y": 12,
+            "z": 44
+          },
+          "name": "Cursed ambusher",
+          "health": 14,
+          "combat": {
+            "area": {
+              "from": {
+                "x": 56,
+                "y": 10,
+                "z": 33
+              },
+              "to": {
+                "x": 84,
+                "y": 18,
+                "z": 53
+              }
+            },
+            "pursuit": 22,
+            "posts": [
+              {
+                "x": 79,
+                "y": 12,
+                "z": 46
+              }
+            ]
+          }
+        },
+        {
+          "type": "guard",
+          "at": {
+            "x": 66,
+            "y": 12,
+            "z": 48
+          },
+          "name": "Cursed guard",
+          "health": 16,
+          "combat": {
+            "area": {
+              "from": {
+                "x": 56,
+                "y": 10,
+                "z": 33
+              },
+              "to": {
+                "x": 84,
+                "y": 18,
+                "z": 53
+              }
+            },
+            "pursuit": 18,
+            "patrol": [
+              {
+                "x": 62,
+                "y": 12,
+                "z": 48
+              },
+              {
+                "x": 66,
+                "y": 12,
+                "z": 48
+              }
+            ]
+          }
+        }
+      ],
+      "outcome": {
+        "speaker": "Mara",
+        "text": "Good. There are three purple wardstones. Right-click each one to light it. Look by the mill, beside the well, and outside the chapel. The order does not matter.",
+        "voice": "kingdom2_clear_the_village_square_outcome",
+        "ticks": 197
+      }
+    },
+    {
+      "id": "light_the_village_wardstones",
+      "title": "Light the village wardstones",
+      "kind": "attune",
+      "target": {
+        "x": 74,
+        "y": 12,
+        "z": 43
+      },
+      "checkpoint": {
+        "x": 67,
+        "y": 12,
+        "z": 45
+      },
+      "hint": "Right-click the purple wardstone by the mill, the well and the chapel. Lit stones turn amber.",
+      "switches": [
+        {
+          "x": 48,
+          "y": 12,
+          "z": 52
+        },
+        {
+          "x": 74,
+          "y": 12,
+          "z": 43
+        },
+        {
+          "x": 87,
+          "y": 12,
+          "z": 44
+        }
+      ],
+      "labels": [
+        "Mill wardstone",
+        "Well wardstone",
+        "Chapel wardstone"
+      ],
+      "open": [
+        {
+          "from": {
+            "x": 66,
+            "y": 12,
+            "z": 56
+          },
+          "to": {
+            "x": 70,
+            "y": 14,
+            "z": 56
+          },
+          "block": "minecraft:air"
+        }
+      ],
+      "outcome": {
+        "speaker": "Mara",
+        "text": "All three are lit. The families can cross now. Follow the lanterns through the trees and find Oren at the bridge.",
+        "voice": "kingdom2_light_the_village_wardstones_outcome",
+        "ticks": 139
+      }
+    },
+    {
+      "id": "find_oren_at_the_bridge",
+      "title": "Find Oren at the bridge",
+      "kind": "talk",
+      "target": {
+        "x": 90,
+        "y": 15,
+        "z": 71
+      },
+      "checkpoint": {
+        "x": 73,
+        "y": 13,
+        "z": 59
+      },
+      "hint": "Follow the lantern path uphill. Right-click Oren on the near bank of the bridge.",
+      "actor": "oren",
+      "outcome": {
+        "speaker": "Oren",
+        "text": "The king locked himself in to keep the curse away from us. I saw it take him by the throne. Turn the purple wheel here and the bridge gate will lift.",
+        "voice": "kingdom2_find_oren_at_the_bridge_outcome",
+        "ticks": 183
+      }
+    },
+    {
+      "id": "open_the_bridge_gate",
+      "title": "Open the bridge gate",
+      "kind": "attune",
+      "target": {
+        "x": 95,
+        "y": 15,
+        "z": 76
+      },
+      "checkpoint": {
+        "x": 93,
+        "y": 15,
+        "z": 73
+      },
+      "hint": "Right-click the wheel with the purple hub before the bridge. The gate rises when it locks into place.",
+      "switches": [
+        {
+          "x": 95,
+          "y": 15,
+          "z": 76
+        }
+      ],
+      "labels": [
+        "Bridge winch"
+      ],
+      "open": [
+        {
+          "from": {
+            "x": 94,
+            "y": 15,
+            "z": 86
+          },
+          "to": {
+            "x": 98,
+            "y": 17,
+            "z": 86
+          },
+          "block": "minecraft:air"
+        }
+      ],
+      "outcome": {
+        "speaker": "Oren",
+        "text": "There you go. Follow the path to the castle. The archers are inside the gate, so cross the yard from cover to cover.",
+        "voice": "kingdom2_open_the_bridge_gate_outcome",
+        "ticks": 157
+      }
+    },
+    {
+      "id": "clear_the_castle_courtyard",
+      "title": "Clear the castle courtyard",
+      "kind": "combat",
+      "target": {
+        "x": 84,
+        "y": 21,
+        "z": 119
+      },
+      "checkpoint": {
+        "x": 84,
+        "y": 21,
+        "z": 112
+      },
+      "hint": "Defeat the courtyard squad. Use the stone screens for cover. Look for the archer on the raised platform.",
+      "enemies": [
+        {
+          "type": "archer",
+          "at": {
+            "x": 81,
+            "y": 21,
+            "z": 118
+          },
+          "name": "Cursed archer",
+          "health": 16,
+          "combat": {
+            "area": {
+              "from": {
+                "x": 73,
+                "y": 19,
+                "z": 108
+              },
+              "to": {
+                "x": 103,
+                "y": 29,
+                "z": 124
+              }
+            },
+            "posts": [
+              {
+                "x": 78,
+                "y": 21,
+                "z": 117
+              },
+              {
+                "x": 80,
+                "y": 21,
+                "z": 122
+              }
+            ],
+            "squad": {
+              "id": "castle_watch",
+              "range": 18,
+              "haste": 0.25
+            }
+          }
+        },
+        {
+          "type": "mage",
+          "at": {
+            "x": 88,
+            "y": 21,
+            "z": 122
+          },
+          "name": "Cursed mage",
+          "health": 16,
+          "combat": {
+            "area": {
+              "from": {
+                "x": 73,
+                "y": 19,
+                "z": 108
+              },
+              "to": {
+                "x": 103,
+                "y": 29,
+                "z": 124
+              }
+            },
+            "posts": [
+              {
+                "x": 87,
+                "y": 21,
+                "z": 120
+              }
+            ],
+            "squad": {
+              "id": "castle_watch",
+              "range": 18,
+              "haste": 0.25
+            }
+          }
+        },
+        {
+          "type": "archer",
+          "at": {
+            "x": 96,
+            "y": 23,
+            "z": 123
+          },
+          "name": "Cursed archer",
+          "health": 16,
+          "combat": {
+            "area": {
+              "from": {
+                "x": 73,
+                "y": 19,
+                "z": 108
+              },
+              "to": {
+                "x": 103,
+                "y": 29,
+                "z": 124
+              }
+            },
+            "posts": [
+              {
+                "x": 96,
+                "y": 23,
+                "z": 121
+              },
+              {
+                "x": 97,
+                "y": 23,
+                "z": 123
+              }
+            ],
+            "squad": {
+              "id": "castle_watch",
+              "range": 18,
+              "haste": 0.25
+            }
+          }
+        },
+        {
+          "type": "commander",
+          "at": {
+            "x": 90,
+            "y": 21,
+            "z": 119
+          },
+          "name": "Cursed captain",
+          "health": 20,
+          "combat": {
+            "area": {
+              "from": {
+                "x": 73,
+                "y": 19,
+                "z": 108
+              },
+              "to": {
+                "x": 103,
+                "y": 29,
+                "z": 124
+              }
+            },
+            "posts": [
+              {
+                "x": 93,
+                "y": 21,
+                "z": 120
+              }
+            ],
+            "squad": {
+              "id": "castle_watch",
+              "range": 18,
+              "haste": 0.25
+            }
+          }
+        }
+      ],
+      "open": [
+        {
+          "from": {
+            "x": 82,
+            "y": 21,
+            "z": 124
+          },
+          "to": {
+            "x": 86,
+            "y": 23,
+            "z": 124
+          },
+          "block": "minecraft:air"
+        }
+      ],
+      "outcome": {
+        "speaker": "Sir Aldren",
+        "text": "The hall is open. Edrin is still in there. Break the crown’s hold on him, and we can bring him home.",
+        "voice": "kingdom2_clear_the_castle_courtyard_outcome",
+        "ticks": 143
+      }
+    },
+    {
+      "id": "enter_the_throne_hall",
+      "title": "Enter the throne hall",
+      "kind": "reach",
+      "target": {
+        "x": 84,
+        "y": 21,
+        "z": 130
+      },
+      "checkpoint": {
+        "x": 84,
+        "y": 21,
+        "z": 127
+      },
+      "hint": "Walk under the carved arch and approach the throne."
+    },
+    {
+      "id": "break_the_crown_s_hold",
+      "title": "Break the crown’s hold",
+      "kind": "boss",
+      "target": {
+        "x": 84,
+        "y": 21,
+        "z": 139
+      },
+      "checkpoint": {
+        "x": 84,
+        "y": 21,
+        "z": 130
+      },
+      "hint": "Dodge Edrin’s attacks, then strike while he recovers.",
+      "enemies": [
+        {
+          "type": "duelist",
+          "at": {
+            "x": 84,
+            "y": 21,
+            "z": 142
+          },
+          "health": 70,
+          "name": "King Edrin · Cursed Crown",
+          "look": "kingdom_cursed"
+        }
+      ],
+      "boss": {
+        "managed": true,
+        "leash": 17,
+        "recovery": 26,
+        "intro": {
+          "ticks": 165,
+          "pose": "seated",
+          "dialogue": {
+            "speaker": "King Edrin",
+            "text": "Please, stay back. When the crown flares, it can make me strike. Watch the floor. Move as soon as you see the warning.",
+            "voice": "kingdom2_enter_the_throne_hall_outcome",
+            "ticks": 157
+          },
+          "camera": {
+            "audienceRadius": 20,
+            "letterbox": 12,
+            "fade": 8,
+            "frames": [
+              {
+                "tick": 0,
+                "x": 81.2,
+                "y": 23.1,
+                "z": 133.7,
+                "yaw": -24,
+                "pitch": 0,
+                "fov": 72,
+                "track": "boss"
+              },
+              {
+                "tick": 72,
+                "x": 82.1,
+                "y": 23.3,
+                "z": 138.2,
+                "yaw": -30,
+                "pitch": 0,
+                "fov": 56,
+                "track": "boss",
+                "easing": "ease_out"
+              },
+              {
+                "tick": 165,
+                "x": 87.1,
+                "y": 23.25,
+                "z": 139.1,
+                "yaw": 48,
+                "pitch": 0,
+                "fov": 58,
+                "track": "boss",
+                "easing": "smooth"
+              }
+            ],
+            "cues": [
+              {
+                "tick": 82,
+                "kind": "pose",
+                "actor": "boss",
+                "pose": "stand"
+              },
+              {
+                "tick": 110,
+                "kind": "particle",
+                "at": {
+                  "x": 84,
+                  "y": 22,
+                  "z": 142
+                },
+                "asset": "minecraft:witch",
+                "count": 28
+              }
+            ]
+          }
+        },
+        "phases": [
+          {
+            "healthAtMost": 1,
+            "attacks": [
+              {
+                "kind": "slam",
+                "cooldown": 100,
+                "windup": 30,
+                "range": 6,
+                "width": 0,
+                "damage": 5,
+                "warning": "Step back from the ground slam."
+              },
+              {
+                "kind": "sweep",
+                "cooldown": 90,
+                "windup": 30,
+                "range": 4.1,
+                "width": 60,
+                "damage": 4,
+                "warning": "Circle behind Edrin."
+              },
+              {
+                "kind": "charge",
+                "cooldown": 110,
+                "windup": 40,
+                "range": 11,
+                "width": 1.4,
+                "damage": 5,
+                "warning": "Step out of the charge lane."
+              }
+            ]
+          },
+          {
+            "healthAtMost": 0.52,
+            "entrance": {
+              "ticks": 36,
+              "pose": "cast"
+            },
+            "attacks": [
+              {
+                "kind": "volley",
+                "cooldown": 100,
+                "windup": 40,
+                "range": 12,
+                "width": 0,
+                "damage": 4,
+                "warning": "Find cover from the arrow volley."
+              },
+              {
+                "kind": "beam",
+                "cooldown": 90,
+                "windup": 30,
+                "range": 10,
+                "width": 1.2,
+                "damage": 5,
+                "warning": "Leave the beam lane."
+              },
+              {
+                "kind": "blast",
+                "cooldown": 100,
+                "windup": 40,
+                "range": 3.3,
+                "width": 0,
+                "damage": 5,
+                "warning": "Leave the marked circle."
+              }
+            ]
+          }
+        ]
+      },
+      "outcome": {
+        "speaker": "King Edrin",
+        "text": "It is gone. I can hear my own voice again. Come to the steps. Please tell me the village is safe.",
+        "voice": "kingdom2_break_the_crown_s_hold_outcome",
+        "ticks": 137
+      }
+    },
+    {
+      "id": "speak_to_the_king",
+      "title": "Speak to the king",
+      "kind": "talk",
+      "target": {
+        "x": 84,
+        "y": 22,
+        "z": 150
+      },
+      "checkpoint": {
+        "x": 84,
+        "y": 21,
+        "z": 144
+      },
+      "hint": "Right-click King Edrin on the lower throne steps.",
+      "actor": "king",
+      "cutscene": {
+        "audienceRadius": 16,
+        "frames": [
+          {
+            "tick": 0,
+            "x": 85.5,
+            "y": 24.4,
+            "z": 146.2,
+            "yaw": 10,
+            "pitch": 11
+          },
+          {
+            "tick": 110,
+            "x": 90.0,
+            "y": 27.5,
+            "z": 145.4,
+            "yaw": 48,
+            "pitch": 15
+          },
+          {
+            "tick": 175,
+            "x": 88.5,
+            "y": 28.7,
+            "z": 146.1,
+            "yaw": 37,
+            "pitch": 5
+          }
+        ]
+      },
+      "decorate": [
+        {
+          "at": {
+            "x": 74,
+            "y": 24,
+            "z": 133
+          },
+          "block": "ochre_froglight"
+        },
+        {
+          "at": {
+            "x": 74,
+            "y": 24,
+            "z": 141
+          },
+          "block": "ochre_froglight"
+        },
+        {
+          "at": {
+            "x": 74,
+            "y": 24,
+            "z": 149
+          },
+          "block": "ochre_froglight"
+        },
+        {
+          "at": {
+            "x": 94,
+            "y": 24,
+            "z": 133
+          },
+          "block": "ochre_froglight"
+        },
+        {
+          "at": {
+            "x": 94,
+            "y": 24,
+            "z": 141
+          },
+          "block": "ochre_froglight"
+        },
+        {
+          "at": {
+            "x": 94,
+            "y": 24,
+            "z": 149
+          },
+          "block": "ochre_froglight"
+        }
+      ],
+      "outcome": {
+        "speaker": "King Edrin",
+        "text": "I thought keeping everyone out would keep them safe. You came back for me anyway. Let us go to Thornmere. I should be the one to open the doors this time.",
+        "voice": "kingdom2_speak_to_the_king_outcome",
+        "ticks": 191
+      }
+    }
+  ],
+  "secrets": [
+    {
+      "id": "memorial",
+      "at": {
+        "x": 86,
+        "y": 16,
+        "z": 69
+      },
+      "name": "The names in the stone",
+      "clue": {
+        "speaker": "Oren",
+        "text": "Those are the names of the old watch. Mara put them there so we would remember the people we were trying to save.",
+        "voice": "kingdom2_memorial",
+        "ticks": 143
+      }
+    },
+    {
+      "id": "tribute",
+      "at": {
+        "x": 87,
+        "y": 22,
+        "z": 121
+      },
+      "name": "The jar by the stairs",
+      "clue": {
+        "speaker": "Sir Aldren",
+        "text": "The king kept this little tribute from the village. It was a reminder of whom the castle was built to protect.",
+        "voice": "kingdom2_tribute",
+        "ticks": 147
+      }
+    }
+  ],
+  "trophy": "The Dawn Seal",
+  "score": "kingdom2_thornmere_at_dawn",
+  "scoreTicks": 960
+}

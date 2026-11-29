@@ -1,0 +1,89 @@
+{
+  "purpose": "smithy",
+  "theme": "timber-and-masonry",
+  "size": {
+    "x": 13,
+    "y": 11,
+    "z": 15
+  },
+  "footprint": {
+    "from": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "to": {
+      "x": 12,
+      "y": 0,
+      "z": 14
+    }
+  },
+  "entrance": {
+    "at": {
+      "x": 6,
+      "y": 1,
+      "z": 13
+    },
+    "facing": "south"
+  },
+  "rooms": [
+    {
+      "from": {
+        "x": 5,
+        "y": 1,
+        "z": 4
+      },
+      "to": {
+        "x": 7,
+        "y": 2,
+        "z": 12
+      }
+    }
+  ],
+  "roof": {
+    "from": {
+      "x": 0,
+      "y": 6,
+      "z": 0
+    },
+    "to": {
+      "x": 12,
+      "y": 9,
+      "z": 14
+    }
+  },
+  "clearance": 2,
+  "foundationDepth": 6,
+  "furniture": [
+    {
+      "x": 2,
+      "y": 1,
+      "z": 2
+    },
+    {
+      "x": 9,
+      "y": 1,
+      "z": 4
+    }
+  ],
+  "activity": [
+    {
+      "x": 6,
+      "y": 1,
+      "z": 5
+    }
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "landscaping": "Allow an apron and a path to the door.",
+  "neighbors": [
+    "yard",
+    "street",
+    "garden"
+  ],
+  "provenance": "Original Forever Adventures block plan"
+}

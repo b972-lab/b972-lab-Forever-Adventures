@@ -13,6 +13,8 @@ PRONUNCIATION = {
     'Mara': '[Mara](/ˈmɑɹə/)',
     'Oren': '[Oren](/ˈɔɹən/)',
     'Thornmere': '[Thornmere](/ˈθɔɹnmɪɹ/)',
+    'Crownkeep': '[Crownkeep](/kɹˈaʊnkiːp/)',
+    'ferryman': '[ferryman](/ˈfɛɹimən/)',
     'wardstones': '[wardstones](/ˈwɔɹdstOnz/)',
     'wardstone': '[wardstone](/ˈwɔɹdstOn/)',
 }
